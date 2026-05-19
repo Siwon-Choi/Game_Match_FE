@@ -1,5 +1,7 @@
 # GameMatch Frontend
 
+![GameMatch Preview](assets/readme/game_match.gif)
+
 > 게임 커뮤니티, 게임별 게시판, 친선 경기 매칭 기능을 사용하는 정적 웹 프론트엔드입니다.
 
 ## Project Info
