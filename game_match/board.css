@@ -1,0 +1,405 @@
+.board-table {
+    width: 820px;
+    margin: 22px auto 0 auto; /* 상단에서 100px 떨어지도록 설정 */
+    table-layout: fixed; /* 테이블 레이아웃을 고정 */
+    font-size: 1.1em;
+    border-collapse: collapse;
+    border-top: 3px solid #002060;
+}
+
+.board-table th, .board-table td {
+    text-align: center;
+    padding: 10px;
+    border-bottom: 1px solid lightgray;
+    word-wrap: break-word; /* 내용이 넘치지 않도록 단어 단위로 줄 바꿈 */
+}
+
+.board-table th {
+    font-weight: bold;
+}
+
+.board-table tr:nth-child(even) {
+    background-color: #f2f2f2;
+}
+
+/* 테이블 셀의 너비를 지정 */
+.board-table th:nth-child(1), .board-table td:nth-child(1) {
+    width: 8%;
+}
+
+.board-table th:nth-child(2), .board-table td:nth-child(2) {
+    width: 31%;  /* 이미 존재하는 설정 */
+    white-space: nowrap;  /* 텍스트가 줄 바꿈 없이 한 줄로 유지되도록 함 */
+    overflow: hidden;  /* 내용이 넘칠 경우 숨김 */
+    text-overflow: ellipsis;  /* 넘치는 텍스트는 '...'으로 표시 */
+}
+
+
+.board-table th:nth-child(3), .board-table td:nth-child(3) {
+    width: 15%;
+}
+
+.board-table th:nth-child(4), .board-table td:nth-child(4) {
+    width: 15%;
+}
+
+.board-table th:nth-child(5), .board-table td:nth-child(5) {
+    width: 15%;
+}
+
+.board-table th:nth-child(6), .board-table td:nth-child(6) {
+    width: 8%;
+}
+
+.board-table th:nth-child(7), .board-table td:nth-child(7) {
+    width: 8%;
+}
+
+ .clickable-row {
+     cursor: pointer;
+ }
+
+.clickable-row:hover td {
+    text-decoration: underline;
+}
+
+
+
+.post-details-container {
+    margin: 22px;
+    background-color: white;
+    border: 1px solid #ccc;
+}
+
+.post-title {
+    font-size: 24px;
+    font-weight: bold;
+    border-bottom: 1px solid #ccc;
+    padding-bottom: 10px;
+    padding-top: 10px;
+}
+
+
+.post-title div{
+    margin-left: 10px;
+}
+
+.post-info-top, .post-info-bottom {
+    display: flex;
+    justify-content: flex-start; /* 아이템들을 시작점에 배치 */
+    padding: 10px 0;
+}
+
+.post-info-top div, .post-info-bottom div {
+    margin-right: 10px; /* 요소들 간의 간격을 위해 오른쪽 마진 추가 */
+    margin-left: 10px;
+}
+
+.post-info-top {
+    border-bottom: 1px solid #ccc;
+}
+
+.post-info-bottom {
+    border-bottom: 1px solid #ccc;
+}
+
+.post-content {
+    padding: 10px;
+    height: 300px; /* 글 내용 부분 높이 */
+    border-bottom: 1px solid #ccc;
+}
+
+/* post-actions 수정 */
+.post-actions {
+    display: flex;
+    justify-content: center; /* 가로 중앙 정렬 */
+    align-items: center;     /* 세로 중앙 정렬 */
+    height: 81px; /* 부모 요소와 같은 높이로 설정 */
+    padding: 10px 0; /* 추가적인 패딩 설정 */
+}
+
+.post-actions div {
+    display: flex;
+    align-items: center;
+}
+
+
+
+.post-comments {
+    padding-top: 10px;
+    height: 200px; /* 댓글 부분 높이 */
+}
+
+
+#post-recommendBtn {
+    background-image: url('../assets/button/good.png'); /* 기본 이미지 */
+    width: 60px;
+    height: 60px;
+    background-size: cover;
+    border: none;
+    cursor: pointer;
+    display: inline-block;
+    margin: 10px;
+}
+
+#post-dislikeBtn {
+    background-image: url('../assets/button/bad.png'); /* 기본 이미지 */
+    width: 60px;
+    height: 60px;
+    background-size: cover;
+    border: none;
+    cursor: pointer;
+    display: inline-block;
+    margin: 10px;
+}
+
+#post-recommendBtn.clicked {
+    background-image: url('../assets/button/good_click.png'); /* 클릭된 상태의 이미지 */
+}
+
+#post-dislikeBtn.clicked {
+    background-image: url('../assets/button/bad_click.png'); /* 클릭된 상태의 이미지 */
+}
+
+
+#post-recommendBtn:hover {
+    background-color: #45a049; /* 예시 색상 */
+}
+
+#post-dislikeBtn:hover {
+    background-color: #45a049; /* 예시 색상 */
+}
+
+#backBtn {
+    text-align: center; /* 부모 요소에 중앙 정렬 적용 */
+}
+
+
+#post-backBtn {
+    padding: 10px 20px;
+    background-color: #008CBA; /* 예시 색상 */
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    display: inline-block; /* 중앙 정렬을 위해 추가 */
+    margin: 0 auto; /* 중앙 정렬을 위해 추가 */
+}
+
+
+
+
+#post-backBtn:hover {
+    background-color: #45a049; /* 예시 색상 */
+}
+
+
+.post-comments-container {
+    margin: 22px;
+    background-color: white;
+    border: 1px solid #ccc;
+}
+
+.pagination-container {
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+}
+/* 기본 페이지 버튼 스타일 */
+.page-button {
+    margin: 0 5px;
+    padding: 8px 16px;
+    border: none;
+    background-color: #f0f0f0;
+    cursor: pointer;
+    font-size: 16px;
+    border-radius: 4px;
+    transition: background-color 0.3s;
+}
+
+.page-button:hover {
+    background-color: #d0d0d0;
+}
+
+/* 클릭된 페이지 버튼 스타일 */
+.page-button.active {
+    background-color: #007bff;
+    color: white;
+    font-weight: bold;
+}
+
+/* 방향 및 처음/마지막 페이지 버튼 스타일 */
+.page-button-nav {
+    background-color: #e0e0e0;  /* 살짝 다른 색상 */
+}
+
+.page-button-nav:hover {
+    background-color: #c0c0c0;  /* 호버 시 색상 변경 */
+}
+
+
+.post-comments-container {
+    margin: 22px;
+    background-color: white;
+    border: 1px solid #ccc;
+}
+
+.comment-form {
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* 수평 중앙 정렬 */
+}
+
+#commentContent {
+    height: 150px; /* 높이를 고정 */
+    margin: 22px; /* 상하 22px 간격, 좌우 중앙 정렬 */
+    margin-bottom: 10px;
+    border: 1px solid #ddd; /* 테두리 설정 */
+    padding: 10px; /* 내부 여백 설정 */
+    box-sizing: border-box; /* padding과 border를 포함하여 크기 계산 */
+    resize: none; /* 사용자가 크기를 조절할 수 없도록 설정 */
+}
+
+.form-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.anonymous-check {
+    display: flex;
+    align-items: center;
+    margin-left: 22px;
+}
+
+.anonymous-check label {
+    margin-right: 5px;
+}
+
+
+.form-bottom-reply {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.anonymous-check-reply {
+    display: flex;
+    align-items: center;
+}
+
+.anonymous-check-reply label {
+    margin-right: 5px;
+}
+
+#submitCommentBtn {
+    padding: 8px 16px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    margin-right: 22px;
+}
+#submitCommentBtn:hover {
+    background-color: #0056b3;
+}
+/* 댓글 박스 스타일 */
+.comment-container {
+    background-color: #ffffff; /* 흰색 배경 */
+    padding: 10px;
+    border: 1px solid #ddd; /* 얇은 테두리 */
+}
+
+/* 답글 박스 스타일 */
+.reply-container {
+    background-color: #f7f7f7; /* 연한 회색 배경 */
+    padding: 10px;
+    border: 1px solid #ddd; /* 얇은 테두리 */
+}
+
+.reply-post-container {
+    background-color: #f7f7f7; /* 연한 회색 배경 */
+    padding: 10px;
+    border: 1px solid #ddd; /* 얇은 테두리 */
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* 수평 중앙 정렬 */
+}
+
+.reply-form-container {
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+.reply-form {
+    margin-bottom: 10px;
+}
+
+/* 기본 상태 */
+.toggle-replies-btn {
+    padding: 5px 10px;
+    margin-top: 10px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.toggle-replies-btn.active {
+    margin-bottom: 10px;
+}
+
+/* 마우스를 올렸을 때 */
+.toggle-replies-btn:hover {
+    background-color: #0056b3; /* 더 진한 파란색 */
+}
+
+
+.post-content {
+    max-height: none; /* 높이 제한 해제 */
+    min-height: 250px;
+    height: auto;     /* 콘텐츠에 따라 자동 높이 */
+    padding: 10px;
+    word-wrap: break-word;  /* 긴 텍스트가 자동으로 줄바꿈되도록 설정 */
+}
+
+
+.post-content img {
+    max-width: 100%; /* 이미지가 부모 요소의 너비를 넘지 않도록 설정 */
+    height: auto;    /* 이미지의 비율을 유지하며 높이를 자동으로 설정 */
+    display: block;  /* 이미지를 블록 요소로 처리하여 주변 여백을 없애기 위해 사용 */
+    margin: 0 auto;  /* 이미지를 가운데 정렬하고 싶다면 사용 (선택 사항) */
+}
+
+#reply-form-template {
+    display: flex;
+    flex-direction: column;
+    width: 100%; /* 부모 요소의 너비에 맞춤 */
+    margin: 0 auto; /* 수평 가운데 정렬 */
+}
+
+
+#replyContent {
+    width: 100%; /* 부모 요소의 너비에 맞춤 */
+    height: 80px; /* 높이 고정 */
+    margin-bottom: 10px;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    resize: none; /* 사용자가 크기 조절 불가능하도록 설정 */
+    box-sizing: border-box; /* 패딩과 테두리를 포함한 너비 계산 */
+}
+
+#submit-reply-btn {
+}
+
+#createPostBtn {
+    width: 70px;
+    height: 30px;
+    float: right;
+    margin: 22px;
+    margin-bottom: 10px;
+    margin-top: 10px;
+}
+

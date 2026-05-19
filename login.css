@@ -1,0 +1,299 @@
+:root {
+  --default-font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    Ubuntu, "Helvetica Neue", Helvetica, Arial, "PingFang SC",
+    "Hiragino Sans GB", "Microsoft Yahei UI", "Microsoft Yahei",
+    "Source Han Sans CN", sans-serif;
+}
+
+.main-container {
+  overflow: hidden;
+}
+
+.main-container,
+.main-container * {
+  box-sizing: border-box;
+}
+
+input,
+select,
+textarea,
+button {
+  outline: 0;
+}
+
+.main-container {
+  position: relative;
+  width: 1920px;
+  height: 1900px;
+  margin: 0 auto;
+  background: #ffffff;
+  overflow: hidden;
+}
+.border-box {
+  position: relative;
+  width: 522px;
+  height: 315.482px;
+  margin: 296.011px 0 0 699px;
+  background: #ffffff;
+  border: 2px solid #64c6ba;
+  z-index: 6;
+  overflow: visible auto;
+  border-radius: 4px;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+}
+.id-box {
+  position: relative;
+  width: 361.636px;
+  height: 46.964px;
+  margin: 30.873px 0 0 81.721px;
+  background: #ffffff;
+  border: 1px solid #64c6ba;
+  z-index: 16;
+  border-radius: 10px;
+}
+.input {
+  position: absolute;
+  width: 300px;
+  height: 46.964px;
+  top: 0;
+  left: 40px;
+  background: transparent;
+  border: none;
+  z-index: 18;
+  outline: none;
+  font-size: 16px;
+}
+.user {
+  position: relative;
+  left: -10px;
+  width: 28.863px;
+  height: 23.02px;
+  margin: 10.59px 0 0 18.277px;
+  background: url(./assets/images/ID.png)
+    no-repeat center;
+  background-size: cover;
+  z-index: 17;
+  overflow: hidden;
+}
+.password-box {
+  position: relative;
+  width: 361.636px;
+  height: 46.964px;
+  margin: 31.181px 0 0 81.721px;
+  background: #ffffff;
+  border: 1px solid #64c6ba;
+  z-index: 20;
+  border-radius: 10px;
+}
+.input-1 {
+  position: absolute;
+  width: 300px;
+  height: 46.964px;
+  top: 0;
+  left: 40px;
+  background: transparent;
+  border: none;
+  z-index: 22;
+  outline: none;
+  font-size: 16px;
+}
+.lock {
+  position: relative;
+  left: -10px;
+  width: 28.863px;
+  height: 23.02px;
+  margin: 9.669px 0 0 18.277px;
+  background: url(./assets/images/Password.png)
+    no-repeat center;
+  background-size: 100% 100%;
+  z-index: 21;
+  overflow: hidden;
+}
+.flex-row-ea {
+  position: relative;
+  width: 361.636px;
+  height: 51.887px;
+  margin: 31.181px 0 0 81.721px;
+  z-index: 14;
+}
+.login-button {
+  position: absolute;
+  width: 361.636px;
+  height: 47.11px;
+  top: 0;
+  left: 50%;
+  cursor: pointer;
+  background: #64c6ba;
+  border: 1px solid #64c6ba;
+  transform: translate(-50%, 0);
+  z-index: 13;
+  border-radius: 10px;
+}
+.login {
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-start;
+  position: absolute;
+  height: 27.98px;
+  top: 10px;
+  left: calc(50% - 40.54px);
+  color: #ffffff;
+  font-size: 25px;
+  font-weight: 400;
+  line-height: 27.98px;
+  text-align: left;
+  white-space: nowrap;
+  z-index: 14;
+}
+.flex-row-b {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  width: 348.316px;
+  height: 19.6px;
+  margin: 25.955px 0 0 88.829px;
+  z-index: 10;
+}
+.register {
+  flex-shrink: 0;
+  position: relative;
+  height: 18.9px;
+  color: #aeaeae;
+  font-family: Inter, var(--default-font-family);
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 18.9px;
+  text-align: left;
+  white-space: nowrap;
+  z-index: 8;
+  -webkit-text-stroke: 1px #aeaeae;
+}
+.find-id {
+  flex-shrink: 0;
+  position: relative;
+  height: 18.9px;
+  color: #aeaeae;
+  font-family: Inter, var(--default-font-family);
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 18.9px;
+  text-align: left;
+  white-space: nowrap;
+  z-index: 10;
+  -webkit-text-stroke: 1px #aeaeae;
+}
+.find-password {
+  flex-shrink: 0;
+  position: relative;
+  height: 18.509px;
+  color: #aeaeae;
+  font-family: Inter, var(--default-font-family);
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 18.509px;
+  text-align: left;
+  white-space: nowrap;
+  z-index: 9;
+  -webkit-text-stroke: 1px #aeaeae;
+}
+.kakao-login {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: nowrap;
+  position: relative;
+  width: 522px;
+  height: 59.778px;
+  margin: 38.729px 0 0 699px;
+  padding: 0 28px 0 28px;
+  cursor: pointer;
+  background: #fee500;
+  border: none;
+  z-index: 23;
+  overflow: hidden;
+  border-radius: 12px;
+}
+.large-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: nowrap;
+  flex-shrink: 0;
+  gap: 16px;
+  position: relative;
+  width: 554px;
+  padding: 0 164px 0 164px;
+  z-index: 24;
+  overflow: hidden;
+}
+
+.kakao-logo {
+  flex-shrink: 0;
+  position: relative;
+  width: 36px;
+  height: 36px;
+  background: url(./assets/images/LoginKakao.png)
+    no-repeat center;
+  background-size: cover;
+  z-index: 25;
+  overflow: hidden;
+}
+.label {
+  flex-shrink: 0;
+  flex-basis: auto;
+  position: relative;
+  height: 45px;
+  color: rgba(0, 0, 0, 0.85);
+  font-family: Apple SD Gothic Neo, var(--default-font-family);
+  font-size: 30px;
+  font-weight: 600;
+  line-height: 45px;
+  text-align: left;
+  white-space: nowrap;
+  z-index: 26;
+}
+.game {
+  position: absolute;
+  width: 174.127px;
+  height: 52.987px;
+  top: 50%;
+  left: 50%;
+  font-family: Knewave, var(--default-font-family);
+  font-size: 96px;
+  font-weight: 400;
+  line-height: 50px;
+  text-align: left;
+  text-overflow: initial;
+  white-space: nowrap;
+  transform: translate(-124.67%, -1446.37%);
+  z-index: 3;
+}
+.game-2 {
+  position: relative;
+  color: #64c6ba;
+  font-family: Knewave, var(--default-font-family);
+  font-size: 70px;
+  font-weight: 400;
+  line-height: 84px;
+  text-align: left;
+}
+.empty {
+  position: relative;
+  color: #64c6ba;
+  font-family: Knewave, var(--default-font-family);
+  font-size: 96px;
+  font-weight: 400;
+  line-height: 50px;
+  text-align: left;
+}
+.empty-4 {
+  position: relative;
+  color: #64c6ba;
+  font-family: Knewave, var(--default-font-family);
+  font-size: 96px;
+  font-weight: 400;
+  line-height: 50px;
+  text-align: left;
+}
+

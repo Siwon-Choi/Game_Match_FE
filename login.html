@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GM Login</title>
+    <script src="config.js"></script>
+<script src="api-compat.js"></script>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Knewave:wght@400&display=swap" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400&display=swap" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Javanese:wght@400&display=swap" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Apple+SD+Gothic+Neo:wght@600&display=swap" />
+    <link rel="stylesheet" href="login.css" />
+  </head>
+  <body>
+    <div class="main-container">
+      <div class="border-box">
+        <form action="/login" method="post">
+          <div class="id-box">
+            <div class="user"></div>
+            <input name="loginId" class="input" placeholder="아이디" />
+          </div>
+          <div class="password-box">
+            <div class="lock"></div>
+            <input name="loginPassword" class="input-1" placeholder="비밀번호"/>
+          </div>
+          <div class="flex-row-ea">
+            <button type="submit" class="login-button">
+              <span class="login">로그인</span>
+            </button>
+          </div>
+        </form>
+        <div class="flex-row-b">
+          <span class="register">회원가입</span
+          ><span class="find-id">아이디 찾기</span
+          ><span class="find-password">비밀번호 찾기</span>
+        </div>
+      </div>
+      <button class="kakao-login">
+        <div class="large-container">
+          <div class="kakao-logo"></div>
+          <span class="label">카카오 로그인</span>
+        </div>
+      </button>
+      <div class="game">
+        <span class="game-2">Game Manager</span><span class="empty"> </span>
+      </div>
+    </div>
+  </body>
+</html>
+
+<script>
+  const BASE_URL = window.BASE_URL;
+
+  function isLoggedIn() {
+    return fetch(`${BASE_URL}/isLoggedIn`, {
+      method: 'GET',
+      credentials: 'include',
+    })
+            .then(response => {
+              if (!response.ok) {
+                console.error('로그인 상태 확인 실패');
+                throw new Error('서버 오류');
+              }
+              return response.json();
+            })
+            .then(data => {
+              return data.loggedIn;  // data의 loggedIn 프로퍼티 값을 반환
+            })
+            .catch(error => {
+              console.error('오류 발생: ', error);
+              return false;
+            });
+  }
+
+  document.addEventListener('DOMContentLoaded', async () => {
+    try {
+      const loggedIn = await isLoggedIn();
+
+      if (loggedIn) {
+        alert('이미 로그인되어있습니다.');
+        window.location.href = 'index.html';
+      }
+    } catch (error) {
+      console.error('로그인 확인 중 오류 발생: ', error);
+    }
+  });
+  window.addEventListener('pageshow',  async () => {
+    try {
+      const loggedIn = await isLoggedIn();
+
+      if (loggedIn) {
+        alert('이미 로그인되어있습니다.');
+        window.location.href = 'index.html';
+      }
+    } catch (error) {
+      console.error('로그인 확인 중 오류 발생: ', error);
+    }
+  });
+  document.querySelector('form').addEventListener('submit', function(event) {
+    event.preventDefault();  // form의 기본 동작(페이지 새로고침)을 막습니다.
+
+    var loginId = document.querySelector('.input').value;
+    var loginPassword = document.querySelector('.input-1').value;
+
+    fetch(`${BASE_URL}/login`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      credentials: 'include',  // 요청에 쿠키 포함
+      body: JSON.stringify({
+        loginId: loginId,
+        loginPassword: loginPassword
+      })
+    }).then(function(response) {
+      if (!response.ok) {
+        // 서버에서 오류 응답을 받은 경우에 대한 처리
+        console.error('로그인 실패');
+        alert('로그인에 실패하였습니다.');  // 로그인 실패 알림 표시
+        return;
+      }
+
+      // 서버에서 정상 응답을 받은 경우, index.html로 페이지 이동
+      var prevUrl = sessionStorage.getItem('prevUrl');
+      if (prevUrl) {
+        window.location.href = prevUrl;
+      } else {
+        window.location.href = 'index.html';  // 만약 세션 스토리지에 URL이 저장되어 있지 않다면 기본 페이지로 이동
+      }
+
+
+    }).catch(function(error) {
+      // 네트워크 오류 등에 대한 처리
+      console.error('로그인 요청 실패:', error);
+    });
+  });
+
+
+  // Game Manager 클릭 시 index.html로 이동
+  document.querySelector('.game-2').addEventListener('click', function() {
+    window.location.href = 'index.html';
+  });
+
+  // 회원가입 클릭 시 join_intro.html로 이동
+  document.querySelector('.register').addEventListener('click', function() {
+    window.location.href = 'join_intro.html';
+  });
+
+
+</script>

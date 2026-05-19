@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>신청 상태</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Knewave:wght@400&display=swap" />
+  <link rel="stylesheet" href="friendly_complete.css">
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <div class="logo">GM</div>
+    <button type="button" class="close-top-button" onclick="window.close()">닫기</button>
+  </div>
+
+  <div class="status">
+    <div class="game-title" id="match-game">로딩 중...</div>
+    <img src="assets/button/mail.png" alt="신청 상태 아이콘" class="match-icon" id="match-icon">
+    <div class="match-text" id="status-text">로딩 중...</div>
+    <div class="match-message" id="status-message">로딩 중...</div>
+  </div>
+
+  <div class="buttons">
+    <button class="neutral-button" id="match-info-button" type="button">경기 정보</button>
+    <button class="action-button" id="secondary-action-button" type="button">로딩 중...</button>
+  </div>
+
+  <div class="details" id="matching-info">
+    <div>Date: <span id="match-date">로딩 중...</span></div>
+    <div>Time: <span id="match-time">로딩 중...</span></div>
+    <div>State: <span id="match-state">로딩 중...</span></div>
+    <div>Host: <span id="match-host">로딩 중...</span></div>
+    <div>Sort: <span id="match-sort">로딩 중...</span></div>
+    <div>Club: <span id="match-club">로딩 중...</span></div>
+    <div>Team Size: <span id="match-apply">로딩 중...</span></div>
+    <div>Applied Teams: <span id="match-registered">로딩 중...</span></div>
+  </div>
+</div>
+
+<script src="config.js"></script>
+<script src="api-compat.js"></script>
+<script>
+  const BASE_URL = window.BASE_URL;
+  const APPLIED_SEEN_STORAGE_KEY = 'gm.my_match.applied_seen.v1';
+  let currentRequest = null;
+  let currentMatchId = null;
+
+  document.addEventListener('DOMContentLoaded', () => {
+    loadRequestStatusPage();
+  });
+
+  async function loadRequestStatusPage() {
+    try {
+      const urlParams = new URLSearchParams(window.location.search);
+      const requestId = urlParams.get('requestId');
+      if (!requestId) {
+        throw new Error('신청 ID(requestId)가 없습니다.');
+      }
+
+      currentRequest = await fetchRequestDetail(requestId);
+      currentMatchId = currentRequest.matchId;
+
+      renderStatus(currentRequest);
+      await refreshMatchInfoPanel();
+      bindStaticActions();
+      markAppliedRequestAsSeen(currentRequest.requestId, currentRequest.updatedAt);
+      syncOpener();
+    } catch (error) {
+      console.error('신청 상태 로딩 실패:', error);
+      document.getElementById('status-text').textContent = '오류';
+      document.getElementById('status-message').textContent = error.message || '신청 상태를 불러오지 못했습니다.';
+      document.getElementById('secondary-action-button').textContent = '닫기';
+      document.getElementById('secondary-action-button').onclick = () => window.close();
+    }
+  }
+
+  async function fetchRequestDetail(requestId) {
+    const response = await fetch(`${BASE_URL}/match/request/${requestId}`, {
+      credentials: 'include'
+    });
+    if (!response.ok) {
+      throw new Error('신청 정보를 불러오지 못했습니다.');
+    }
+
+    return response.json();
+  }
+
+  async function fetchMatchInfo(matchId) {
+    const response = await fetch(`${BASE_URL}/friendly_match/match/${matchId}`, {
+      credentials: 'include'
+    });
+    if (!response.ok) {
+      throw new Error('경기 정보를 불러오지 못했습니다.');
+    }
+
+    return response.json();
+  }
+
+  async function fetchHostClub(matchId) {
+    const response = await fetch(`${BASE_URL}/friendly_match_Participation/group/${matchId}`, {
+      credentials: 'include'
+    });
+    if (!response.ok) {
+      return '정보 없음';
+    }
+
+    const text = await response.text();
+    return text || '정보 없음';
+  }
+
+  async function fetchActiveTeamCount(matchId) {
+    const response = await fetch(`${BASE_URL}/match/request/count?matchId=${matchId}`, {
+      credentials: 'include'
+    });
+    if (!response.ok) {
+      return 0;
+    }
+
+    return response.json();
+  }
+
+  function renderStatus(request) {
+    const statusIcon = document.getElementById('match-icon');
+    const statusText = document.getElementById('status-text');
+    const statusMessage = document.getElementById('status-message');
+    const secondaryActionButton = document.getElementById('secondary-action-button');
+
+    statusIcon.classList.remove('clickable');
+    statusIcon.onclick = null;
+    statusText.className = 'match-text';
+    secondaryActionButton.className = 'action-button';
+
+    if (request.status === 'approve') {
+      statusIcon.src = 'assets/button/complete_check.png';
+      statusText.textContent = '매칭 확정';
+      statusText.classList.add('status-approve');
+      statusMessage.textContent = '주최자가 승인을 완료했습니다. 이 신청은 바로 매칭 확정 상태로 처리됩니다.';
+      secondaryActionButton.textContent = '신청 취소';
+      secondaryActionButton.classList.add('danger-button');
+      secondaryActionButton.onclick = cancelCurrentRequest;
+      return;
+    }
+
+    if (request.status === 'reject') {
+      statusIcon.src = 'assets/button/fail.png';
+      statusText.textContent = '신청 거절';
+      statusText.classList.add('status-reject');
+      statusMessage.textContent = '주최자가 이 신청을 거절했습니다.';
+      secondaryActionButton.textContent = '닫기';
+      secondaryActionButton.onclick = () => window.close();
+      return;
+    }
+
+    if (request.status === 'cancel') {
+      statusIcon.src = 'assets/button/fail.png';
+      statusText.textContent = '신청 취소';
+      statusText.classList.add('status-cancel');
+      statusMessage.textContent = '내가 이 신청을 취소한 상태입니다.';
+      secondaryActionButton.textContent = '닫기';
+      secondaryActionButton.onclick = () => window.close();
+      return;
+    }
+
+    statusIcon.src = 'assets/button/mail.png';
+    statusText.textContent = '신청 완료';
+    statusText.classList.add('status-await');
+    statusMessage.textContent = '주최자의 승인을 기다리는 중입니다. 필요하면 지금 신청을 취소할 수 있습니다.';
+    secondaryActionButton.textContent = '신청 취소';
+    secondaryActionButton.classList.add('danger-button');
+    secondaryActionButton.onclick = cancelCurrentRequest;
+  }
+
+  function renderMatchInfo(matchInfo, hostClub, teamCount) {
+    const sortText = matchInfo.sort === 1 ? '개인전' : '팀전';
+    const stateText = matchInfo.state === 0 ? '모집 중' : '모집 마감';
+
+    setText('match-game', matchInfo.game.name || '정보 없음');
+    setText('match-date', matchInfo.date || '정보 없음');
+    setText('match-time', matchInfo.time ? String(matchInfo.time).slice(0, 5) : '정보 없음');
+    setText('match-state', stateText);
+    setText('match-host', matchInfo.host.nickname || '정보 없음');
+    setText('match-sort', sortText);
+    setText('match-club', hostClub || '정보 없음');
+    setText('match-apply', `${matchInfo.recruit}명`);
+    setText('match-registered', `${teamCount}팀`);
+  }
+
+  function bindStaticActions() {
+    document.getElementById('match-info-button').onclick = () => {
+      if (!currentMatchId) {
+        return;
+      }
+
+      const width = 500;
+      const height = 700;
+      const left = window.screenX + (window.outerWidth - width) / 2;
+      const top = window.screenY + (window.outerHeight - height) / 2;
+      window.open(`Friendly_match.html?id=${currentMatchId}`, '_blank', `width=${width},height=${height},scrollbars=yes,left=${left},top=${top}`);
+    };
+  }
+
+  async function refreshMatchInfoPanel() {
+    if (!currentMatchId) {
+      return;
+    }
+
+    const [matchInfo, hostClub, teamCount] = await Promise.all([
+      fetchMatchInfo(currentMatchId),
+      fetchHostClub(currentMatchId),
+      fetchActiveTeamCount(currentMatchId)
+    ]);
+
+    renderMatchInfo(matchInfo, hostClub, teamCount);
+  }
+
+  async function cancelCurrentRequest() {
+    if (!currentRequest) {
+      return;
+    }
+
+    if (!window.confirm('이 신청을 취소하시겠습니까?')) {
+      return;
+    }
+
+    try {
+      const response = await fetch(
+        `${BASE_URL}/match/request/${currentRequest.requestId}/cancel?requesterGameUserId=${currentRequest.requesterGameUserId}`,
+        {
+          method: 'POST',
+          credentials: 'include'
+        }
+      );
+
+      if (!response.ok) {
+        throw new Error('신청 취소에 실패했습니다.');
+      }
+
+      currentRequest = await response.json();
+      renderStatus(currentRequest);
+      await refreshMatchInfoPanel();
+      markAppliedRequestAsSeen(currentRequest.requestId, currentRequest.updatedAt);
+      syncOpener();
+    } catch (error) {
+      console.error('신청 취소 실패:', error);
+      alert(error.message || '신청 취소에 실패했습니다.');
+    }
+  }
+
+  function markAppliedRequestAsSeen(requestId, updatedAt) {
+    const timestamp = Date.parse(updatedAt);
+    if (Number.isNaN(timestamp)) {
+      return;
+    }
+
+    const storedState = parseStoredState(APPLIED_SEEN_STORAGE_KEY);
+    storedState[requestId] = timestamp;
+    writeStoredState(APPLIED_SEEN_STORAGE_KEY, storedState);
+  }
+
+  function parseStoredState(storageKey) {
+    try {
+      return JSON.parse(localStorage.getItem(storageKey) || '{}');
+    } catch (error) {
+      return {};
+    }
+  }
+
+  function writeStoredState(storageKey, value) {
+    localStorage.setItem(storageKey, JSON.stringify(value));
+  }
+
+  function syncOpener() {
+    if (window.opener && !window.opener.closed && typeof window.opener.refreshMyMatches === 'function') {
+      window.opener.refreshMyMatches();
+    }
+  }
+
+  function setText(id, text) {
+    const element = document.getElementById(id);
+    if (element) {
+      element.textContent = text;
+    }
+  }
+</script>
+</body>
+</html>

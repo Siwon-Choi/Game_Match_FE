@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apply Data</title>
+  <link rel="stylesheet" href="friendly_apply.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Knewave:wght@400&display=swap" />
+</head>
+<body>
+
+<div class="container">
+  <h1 id="Apply-text">Apply Data</h1>
+
+  <div class="info-box">
+    <p><strong>Client:</strong> <span id="client-name"></span></p>
+    <p><strong>Club:</strong> <span id="club-name"></span></p>
+  </div>
+
+  <div class="columns">
+    <!-- Roster -->
+    <div class="column" id="roster-column">
+      <h2>Roster</h2>
+      <p id="roster-status">0/0</p> <!-- 팀원 등록 현황 -->
+      <ul id="roster-list">
+        <div class="friend-container">
+          <div class="nickname-box2" id="game-user-nickname">본인 닉네임</div>
+          <input type="checkbox" id="game-user-checkbox" onchange="toggleUserParticipation()" />
+        </div>
+        <!-- Roster 리스트 동적 생성 -->
+      </ul>
+      <div class="add-player"></div>
+    </div>
+
+
+    <!-- Search -->
+    <div class="column" id="search-column">
+      <h2>Search</h2>
+      <div class="filter-buttons">
+        <button onclick="filterBy('friends')">친구</button>
+        <button onclick="filterBy('club')">클럽</button>
+      </div>
+      <!-- Search input -->
+      <div class="search-container">
+        <input type="text" id="search-input" placeholder="검색..." oninput="searchFilter()">
+      </div>
+      <ul id="filtered-list">
+        <!-- 필터된 리스트 출력 -->
+      </ul>
+    </div>
+  </div>
+
+  <div class="action-buttons">
+    <button class="apply-button" onclick="applyRequest()">신청</button>
+    <button class="submit-button">접기</button>
+  </div>
+</div>
+
+<script src="config.js"></script>
+<script src="api-compat.js"></script>
+<script>
+  const BASE_URL = window.BASE_URL;
+  let roster = [];
+  let client = {};
+  let friendsList = [];
+  let clubMembersList = [];
+
+  // URL에서 ID 값 추출
+  const urlParams = new URLSearchParams(window.location.search);
+  const matchId = urlParams.get('id'); // 여기서 id는 matchId임
+
+
+
+  (async function () {
+    // DOM이 완전히 준비될 때까지 대기
+    await new Promise(resolve => window.onload = resolve);
+
+    // ✅ URL에서 matchId 추출
+    const urlParams = new URLSearchParams(window.location.search);
+    const matchId = urlParams.get('id');
+    if (!matchId) {
+      alert("유효하지 않은 접근입니다.");
+      closeOrBack();
+      return;
+    }
+
+    try {
+      // ✅ userId 가져오기
+      const userId = await getUserIdFromSession();
+      if (!userId) {
+        alert("로그인이 필요합니다.");
+        closeOrBack();
+        return;
+      }
+
+      // ✅ matchId로 gameId 가져오기
+      const matchRes = await fetch(`${BASE_URL}/friendly_match/match/${matchId}`);
+      if (!matchRes.ok) {
+        alert("매치 정보를 불러올 수 없습니다.");
+        closeOrBack();
+        return;
+      }
+      const matchData = await matchRes.json();
+      if (matchData.state === 1) {
+        alert("모집이 마감된 경기입니다.");
+        closeOrBack();
+        return;
+      }
+      const gameId = matchData.game.id;
+
+      // ✅ userId + gameId로 game_user 정보 조회
+      const gameUserRes = await fetch(`${BASE_URL}/game_user/byUserAndGame?user_Id=${userId}&game_Id=${gameId}`, {
+        credentials: 'include'
+      });
+      if (!gameUserRes.ok) {
+        alert("이 경기에 신청할 수 있는 유저 정보가 없습니다.");
+        closeOrBack();
+        return;
+      }
+      const gameUser = await gameUserRes.json();
+
+      // ✅ DOM 조작 (이 시점엔 userId도 있고, DOM도 준비됨)
+      const userCheckbox = document.getElementById('game-user-checkbox');
+      const nicknameBox = document.getElementById('game-user-nickname');
+
+      userCheckbox.checked = false;
+      nicknameBox.classList.add('strikethrough');
+      nicknameBox.textContent = gameUser.nickname;
+
+      // ✅ 친구 목록 표시
+      filterBy('friends');
+
+      // ✅ 팀원 수 표시
+      fetchTeamSize(matchId);
+
+    } catch (err) {
+      console.error("오류 발생:", err);
+      alert("접근 중 문제가 발생했습니다.");
+      closeOrBack();
+    }
+
+    function closeOrBack() {
+      if (window.opener && !window.opener.closed) {
+        window.close();
+      } else {
+        history.back();
+      }
+    }
+  })();
+
+
+  function isLoggedIn() {
+    return fetch(`${BASE_URL}/isLoggedIn`, {
+      method: 'GET',
+      credentials: 'include',
+    })
+            .then(response => {
+              if (!response.ok) {
+                console.error('로그인 상태 확인 실패');
+                throw new Error('서버 오류');
+              }
+              return response.json();
+            })
+            .then(data => {
+              return data.loggedIn;  // data의 loggedIn 프로퍼티 값을 반환
+            })
+            .catch(error => {
+              console.error('오류 발생: ', error);
+              return false;
+            });
+  }
+
+  function getUserInfo() {
+    return isLoggedIn()
+            .then(isLoggedIn => {
+              if (!isLoggedIn) {
+                console.error('로그인이 필요합니다.');
+                return null;
+              }
+
+              return fetch(`${BASE_URL}/user`, {
+                method: 'GET',
+                credentials: 'include',
+              })
+                      .then(response => {
+                        if (!response.ok) {
+                          console.error('유저 정보를 가져오는데 실패했습니다.');
+                          throw new Error('서버 오류');
+                        }
+                        return response.json();
+                      })
+                      .catch(error => {
+                        console.error('오류 발생: ', error);
+                        return null;
+                      });
+            });
+  }
+
+  // 세션에서 userId를 가져오는 함수
+  function getUserIdFromSession() {
+    return fetch(`${BASE_URL}/user`, {
+      method: 'GET',
+      credentials: 'include',
+    })
+            .then(response => {
+              if (!response.ok) {
+                throw new Error('유저 정보를 가져오는 데 실패했습니다.');
+              }
+              return response.json();
+            })
+            .then(data => {
+              userId = data.id; // 세션에서 userId 설정
+              return userId;
+            })
+            .catch(error => {
+              console.error('오류 발생: ', error);
+              return null;
+            });
+  }
+
+  // userId와 gameId로 API 호출
+  function getGameUserByUserIdAndGameId(userId, gameId) {
+    return fetch(`${BASE_URL}/game_user/byUserAndGame?user_Id=${userId}&game_Id=${gameId}`, {
+      method: 'GET',
+      credentials: 'include',
+    })
+            .then(response => {
+              if (!response.ok) {
+                throw new Error('게임 유저 정보를 가져오는 데 실패했습니다.');
+              }
+              return response.json();
+            })
+            .then(data => {
+              if (!data.nickname) {
+                throw new Error("해당 게임에 유저 정보가 없습니다. 등록 후 다시 접근 바랍니다.");
+              }
+
+              client.nickname = data.nickname; // client 객체에 닉네임 저장
+              document.getElementById('client-name').textContent = client.nickname; // 클라이언트 이름에 닉네임 출력
+              return data; // data 객체를 반환
+            })
+            .catch(error => {
+              console.error('오류 발생: ', error);
+              alert("해당 게임에 유저 정보가 없습니다. 등록 후 다시 접근 바랍니다.z");
+              window.close(); // 오류 발생 시 창 닫기
+            });
+  }
+
+
+  // URL에서 matchId 값 추출
+
+
+  if (!matchId) {
+    alert("matchId 파라미터가 없습니다.");
+    throw new Error("matchId 파라미터가 없습니다.");
+  }
+
+  // matchId로부터 gameId 얻기
+  function getMatchById(matchId) {
+    return fetch(`${BASE_URL}/friendly_match/match/${matchId}`, {
+      method: 'GET',
+      credentials: 'include',
+    })
+            .then(response => {
+              if (!response.ok) {
+                throw new Error('매치 정보를 가져오는 데 실패했습니다.');
+              }
+              return response.json();
+            })
+            .then(data => {
+              const gameId = data.game.id; // gameId 추출
+              return gameId;
+            })
+            .catch(error => {
+              console.error('오류 발생: ', error);
+              return null;
+            });
+  }
+
+  // userId로 친구 목록 가져오기
+  // userId로 친구 ID 목록 가져오기
+  function getFriendsByUserId(userId) {
+    return fetch(`${BASE_URL}/friendships/user/${userId}/friends`, {
+      method: 'GET',
+      credentials: 'include',
+    })
+            .then(response => {
+              if (!response.ok) {
+                throw new Error('친구 목록을 가져오는 데 실패했습니다.');
+              }
+              return response.json();
+            })
+            .catch(error => {
+              console.error('오류 발생: ', error);
+              return [];
+            });
+  }
+
+  function getClubByUserId(userId) {
+    // 1단계: userId로 Game_User 정보에서 groupId 가져오기
+    return fetch(`${BASE_URL}/game_user/id?id=${userId}`, {
+      method: 'GET',
+      credentials: 'include',
+    })
+            .then(response => {
+              if (!response.ok) {
+                throw new Error('Game User 정보를 가져오는 데 실패했습니다.');
+              }
+              return response.json();
+            })
+            .then(gameUserResponse => {
+              const groupId = gameUserResponse.groupId;  // groupId를 받아옴
+              // 2단계: groupId로 해당 그룹의 클럽 정보 가져오기
+              return fetch(`${BASE_URL}/game_user/byGroupId?id=${groupId}`, {
+                method: 'GET',
+                credentials: 'include',
+              });
+            })
+            .then(response => {
+              if (!response.ok) {
+                throw new Error('클럽 정보를 가져오는 데 실패했습니다.');
+              }
+              return response.json();
+            })
+            .catch(error => {
+              console.error('오류 발생: ', error);
+              return [];
+            });
+  }
+
+  // 친구 닉네임을 가져오는 함수
+  // 친구 닉네임과 userId를 가져오는 함수
+  function getNicknameById(userId) {
+    return fetch(`${BASE_URL}/game_user/id?id=${userId}`, { // id를 쿼리 매개변수로 전달
+      method: 'GET',
+      credentials: 'include',
+    })
+            .then(response => {
+              if (!response.ok) {
+                throw new Error('닉네임을 가져오는 데 실패했습니다.');
+              }
+              return response.json();  // 전체 Game_User_ResponseDto 반환
+            })
+            .then(data => {
+              return { nickname: data.nickname, userId: data.user.id };  // nickname과 userId 반환
+            })
+            .catch(error => {
+              console.error('오류 발생: ', error);
+              return null;  // 실패 시 null 반환
+            });
+  }
+
+  function toggleUserParticipation() {
+    const userCheckbox = document.getElementById('game-user-checkbox');
+    const nicknameBox = document.getElementById('game-user-nickname');
+    const isChecked = userCheckbox.checked;
+
+    // 체크박스 상태에 따라 배경색 변경
+    userCheckbox.style.backgroundColor = isChecked ? 'black' : 'lightgray';
+
+    // 체크 상태에 따라 선 긋기 효과 추가/제거
+    if (isChecked) {
+      nicknameBox.classList.remove('strikethrough'); // 체크된 경우 선 제거
+    } else {
+      nicknameBox.classList.add('strikethrough'); // 체크 해제된 경우 선 추가
+    }
+
+    getUserIdFromSession()
+            .then(userId => {
+              return getMatchById(matchId);
+            })
+            .then(gameId => {
+              if (userId && gameId) {
+                return getGameUserByUserIdAndGameId(userId, gameId);
+              } else {
+                throw new Error("User ID 또는 Game ID가 유효하지 않습니다.");
+              }
+            })
+            .then(async gameUser => {
+              if (isChecked) {
+                const addToRosterResult = await checkMeAndAddToRoster(gameUser); // 비동기 호출 대기
+                if (addToRosterResult == "정원 초과" || addToRosterResult == "실패") {
+                  userCheckbox.checked = false;
+                  nicknameBox.classList.add('strikethrough'); // 체크 해제된 경우 선 추가
+                  userCheckbox.style.backgroundColor = "lightgray";
+                } else {
+                  nicknameBox.classList.remove('strikethrough'); // 체크된 경우 선 제거
+                  userCheckbox.style.backgroundColor = "black";
+                }
+              } else {
+                removeMeFromRoster(gameUser);
+                nicknameBox.classList.add('strikethrough'); // 체크 해제된 경우 선 추가
+                userCheckbox.style.backgroundColor = "lightgray";
+              }
+            })
+            .catch(error => {
+              console.error("Error occurred:", error);
+              alert("데이터를 불러오는 데 문제가 발생했습니다. 다시 시도해 주세요.");
+            });
+  }
+
+
+  // Roster에서 해당 사용자를 제거하는 함수
+  function removeFromRoster(friendId) {
+    // Roster에서 해당 사용자를 제거
+    roster = roster.filter(player => player.id !== friendId);
+    updateRosterStatus();
+    // Roster 리스트 UI에서 제거
+    const rosterItem = document.querySelector(`#roster-list .friend-container[data-id='${friendId}']`);
+    if (rosterItem) {
+      rosterItem.remove(); // 해당 요소 제거
+    }
+
+    // 초대 버튼을 원래 상태로 되돌림
+    const inviteButton = document.querySelector(`.invite-button[value='${friendId}']`);
+    if (inviteButton) {
+      inviteButton.disabled = false;
+      inviteButton.style.backgroundColor = ""; // 원래 상태로 복구
+      inviteButton.textContent = "초대"; // 텍스트를 다시 '초대'로 설정
+    }
+  }
+
+  function removeMeFromRoster(gameUser) {
+    // Roster에서 해당 사용자를 제거
+    roster = roster.filter(player => player.id !== gameUser.id);
+    updateRosterStatus();
+    // Roster 리스트 UI에서 제거
+  }
+
+  // Roster에 추가하는 함수
+  function addToRoster(friendId, nickname, button) {
+    // 팀원 수 제한 확인
+    if (roster.length >= totalTeamSize) {
+      alert(`팀원은 최대 ${totalTeamSize}명까지만 등록할 수 있습니다.`);
+      return;
+    }
+
+    if (roster.some(player => player.id === friendId)) {
+      // 이미 Roster에 있을 경우, 버튼을 회색으로 바꾸고 비활성화
+      button.disabled = true;
+      button.style.backgroundColor = "gray";
+      return;
+    }
+
+    // 새로운 player 객체를 Roster에 추가
+    roster.push({ id: friendId, nickname: nickname });
+    updateRosterStatus();
+
+    // Roster에 추가된 항목을 화면에 표시
+    const rosterList = document.getElementById('roster-list');
+    const rosterDiv = document.createElement('div');
+    rosterDiv.classList.add('friend-container'); // apply-column과 동일한 스타일
+    rosterDiv.setAttribute('data-id', friendId); // friendId를 데이터 속성으로 추가
+
+    // 닉네임 박스
+    const nicknameDiv = document.createElement('div');
+    nicknameDiv.classList.add('nickname-box2');
+    nicknameDiv.textContent = nickname;
+
+    // 'X' 버튼 추가
+    const removeButton = document.createElement('button');
+    removeButton.textContent = 'X';
+    removeButton.classList.add('remove-button');
+    removeButton.addEventListener('click', () => {
+      removeFromRoster(friendId);
+    });
+
+    // 닉네임과 'X' 버튼을 container에 추가
+    rosterDiv.appendChild(nicknameDiv);
+    rosterDiv.appendChild(removeButton);
+    rosterList.appendChild(rosterDiv); // Roster 리스트에 추가
+
+    // 초대 버튼을 회색으로 변경하고 비활성화
+    button.disabled = true;
+    button.style.backgroundColor = "gray";
+  }
+
+  function addMeToRoster(gameUser) {
+    if (roster.length >= totalTeamSize) {
+      alert(`팀원은 최대 ${totalTeamSize}명까지만 등록할 수 있습니다.`);
+      return "정원 초과";
+    }
+    // 새로운 player 객체를 Roster에 추가
+    roster.push({ id: gameUser.id, nickname: gameUser.nickname});
+    updateRosterStatus();
+  }
+
+  // 친구 선택 시 해당 친구의 ID로 Roster 추가 전에 중복 여부를 확인하는 함수
+  async function checkAndAddToRoster(friendId, nickname, userId, button) {
+    const matchId = urlParams.get('id');  // 현재 matchId를 URL에서 가져옴
+
+    try {
+      // 첫 번째 API 호출: /friendly_match_Participation/check
+      let response = await fetch(`${BASE_URL}/friendly_match_Participation/check?userId=${userId}&currentFriendlyMatchId=${matchId}`, {
+        method: 'GET',
+        credentials: 'include'
+      });
+
+      let message = await response.text();  // 첫 번째 응답 메시지
+
+      if (!response.ok) {
+        // 첫 번째 검사에서 충돌 발생 시 경고 메시지 출력
+        alert(message);
+        return;  // 더 이상 진행하지 않음
+      }
+
+      // 두 번째 API 호출: /request/participation/check
+      response = await fetch(`${BASE_URL}/request/participation/check?userId=${userId}&currentFriendlyMatchId=${matchId}`, {
+        method: 'GET',
+        credentials: 'include'
+      });
+
+      message = await response.text();  // 두 번째 응답 메시지
+
+      if (!response.ok) {
+        // 두 번째 검사에서 충돌 발생 시 경고 메시지 출력
+        alert(message);
+        return;  // 더 이상 진행하지 않음
+      }
+
+      // 모든 검사가 통과된 경우에만 Roster에 추가
+      addToRoster(friendId, nickname, button);
+
+    } catch (error) {
+      console.error('Error checking participation conflict:', error);
+      alert('참여 여부 확인 중 오류가 발생했습니다.');
+    }
+  }
+
+
+  async function checkMeAndAddToRoster(gameUser) {
+    const matchId = urlParams.get('id');  // 현재 matchId를 URL에서 가져옴
+    try {
+      // 첫 번째 API 호출: /friendly_match_Participation/check
+      let response = await fetch(`${BASE_URL}/friendly_match_Participation/check?userId=${gameUser.user.id}&currentFriendlyMatchId=${matchId}`, {
+        method: 'GET',
+        credentials: 'include'
+      });
+
+      let message = await response.text();  // 첫 번째 응답 메시지
+
+      if (!response.ok) {
+        // 첫 번째 검사에서 충돌 발생 시 경고 메시지 출력
+        alert(message);
+        return "실패";  // 더 이상 진행하지 않음
+      }
+
+      // 두 번째 API 호출: /request/participation/check
+      response = await fetch(`${BASE_URL}/request/participation/check?userId=${gameUser.user.id}&currentFriendlyMatchId=${matchId}`, {
+        method: 'GET',
+        credentials: 'include'
+      });
+
+      message = await response.text();  // 두 번째 응답 메시지
+
+      if (!response.ok) {
+        // 두 번째 검사에서 충돌 발생 시 경고 메시지 출력
+        alert(message);
+        return "실패";  // 더 이상 진행하지 않음
+      }
+
+      // 모든 검사가 통과된 경우에만 Roster에 추가
+      if(addMeToRoster(gameUser)=="정원 초과"){
+        return "정원 초과";
+      }
+    } catch (error) {
+      console.error('Error checking participation conflict:', error);
+      alert('참여 여부 확인 중 오류가 발생했습니다.');
+    }
+  }
+
+
+  // 친구 목록을 표시하고 초대 버튼 상태를 동적으로 처리
+  // 기존 함수 수정 (친구 목록을 로드한 후, 클릭 시 바로 검사를 수행)
+  // 친구 목록을 표시하고 초대 버튼 상태를 동적으로 처리
+  // 친구 목록 표시 (필터 적용)
+  async function displayFriends(friends) {
+    const filteredList = document.getElementById('filtered-list');
+    filteredList.innerHTML = ''; // 이전 목록 초기화
+
+    for (const friendId of friends) {
+      const friendData = await getNicknameById(friendId);
+      if (friendData) {
+        const { nickname, userId } = friendData;
+
+        const friendDiv = document.createElement('div');
+        friendDiv.classList.add('friend-container');
+
+        const nicknameDiv = document.createElement('div');
+        nicknameDiv.classList.add('nickname-box');
+        nicknameDiv.textContent = nickname;
+
+        const inviteButton = document.createElement('button');
+        inviteButton.textContent = '초대';
+        inviteButton.classList.add('invite-button');
+        inviteButton.value = friendId;
+
+        inviteButton.addEventListener('click', () => {
+          checkAndAddToRoster(friendId, nickname, userId, inviteButton);
+        });
+
+        friendDiv.appendChild(nicknameDiv);
+        friendDiv.appendChild(inviteButton);
+        filteredList.appendChild(friendDiv);
+      }
+    }
+
+    searchFilter(); // 필터 적용
+  }
+
+
+
+
+  // 친구 목록을 로드하는 함수
+  function loadFriendsIntoSearchBox(userId) {
+    getFriendsByUserId(userId)
+            .then(friendsList => {
+              if (friendsList.length > 0) {
+                displayFriends(friendsList); // 친구 목록 표시
+              } else {
+              }
+            })
+            .catch(error => {
+              console.error('친구 목록을 가져오는 데 실패했습니다: ', error);
+            });
+  }
+
+  function loadClubIntoSearchBox(userId) {
+    getClubByUserId(userId)
+            .then(clubList => {
+              if (clubList.length > 0) {
+                displayFriends(clubList); // 친구 목록 표시
+              } else {
+              }
+            })
+            .catch(error => {
+              console.error('친구 목록을 가져오는 데 실패했습니다: ', error);
+            });
+  }
+  // 필터 버튼 클릭 시 친구 또는 클럽 목록을 불러오는 함수
+  // 친구나 클럽 버튼 눌렀을 때 불러오는 함수
+  function filterBy(type) {
+    const friendButton = document.querySelector('button[onclick="filterBy(\'friends\')"]');
+    const clubButton = document.querySelector('button[onclick="filterBy(\'club\')"]');
+    let userId, gameId;
+
+    getUserIdFromSession()
+            .then(uid => {
+              userId = uid;
+              return getMatchById(matchId);
+            })
+            .then(gid => {
+              gameId = gid;
+              return getGameUserByUserIdAndGameId(userId, gameId);
+            })
+            .then(gameUser => {
+              if (type === 'friends') {
+                friendButton.style.backgroundColor = "#4CAF50";
+                clubButton.style.backgroundColor = "";
+                loadFriendsIntoSearchBox(gameUser.id);
+              } else if (type === 'club') {
+                clubButton.style.backgroundColor = "#4CAF50";
+                friendButton.style.backgroundColor = "";
+                loadClubIntoSearchBox(gameUser.id);
+              }
+            })
+            .catch(error => console.error("Error:", error));
+  }
+
+
+
+  // 검색 입력 필터링 함수
+
+  function searchFilter() {
+    const searchInput = document.getElementById('search-input').value.toLowerCase();
+    const filteredList = document.getElementById('filtered-list');
+
+    // 현재 표시된 리스트에서 검색 조건에 맞는 항목만 필터링
+    const allFriendContainers = filteredList.querySelectorAll('.friend-container');
+
+    allFriendContainers.forEach(friendContainer => {
+      const nicknameBox = friendContainer.querySelector('.nickname-box');
+      const nickname = nicknameBox.textContent.toLowerCase();
+
+      // 입력된 검색어가 닉네임에 포함되어 있는지 확인
+
+      if(nickname.includes(searchInput)) {
+        friendContainer.style.display = 'flex'; // 조건에 맞는 경우 표시
+      } else {
+        friendContainer.style.display = 'none'; // 조건에 맞지 않으면 숨김
+      }
+    });
+  }
+
+  function updateRosterStatus() {
+    const currentCount = roster.length;
+    const rosterStatus = document.getElementById('roster-status');
+    rosterStatus.textContent = `${currentCount}/${totalTeamSize}`; // 전체 인원과 현재 등록된 인원을 표시
+  }
+
+  // matchId로부터 팀원 수(예: 5)를 가져오는 함수
+  function fetchTeamSize(matchId) {
+    return fetch(`${BASE_URL}/friendly_match/match/${matchId}`, {
+      method: 'GET',
+      credentials: 'include'
+    })
+            .then(response => {
+              if (!response.ok) {
+                throw new Error('팀원 수를 가져오는 데 실패했습니다.');
+              }
+              return response.json();
+            })
+            .then(data => {
+              totalTeamSize = data.recruit; // API에서 필요한 팀원 수를 가져와 저장
+              updateRosterStatus(); // 초기 팀원 등록 상태 표시
+            })
+            .catch(error => {
+              console.error('오류 발생:', error);
+              alert("팀원 수를 불러올 수 없습니다.");
+            });
+  }
+
+
+  async function applyRequest() {
+    try {
+      const userId = await getUserIdFromSession();
+      const gameId = await getMatchById(matchId);
+
+      if (!userId || !gameId) {
+        throw new Error("User ID 또는 Game ID가 유효하지 않습니다.");
+      }
+
+      const gameUser = await getGameUserByUserIdAndGameId(userId, gameId);
+
+      // Roster 팀원 수 확인
+      if (roster.length !== totalTeamSize) {
+        alert(`팀원 수가 맞지 않습니다. ${totalTeamSize}명의 팀원을 추가해야 합니다.`);
+        return;
+      }
+
+      const rosterIds = roster.map(player => player.id);
+
+      // rosterIds 배열에 유효하지 않은 값이 있는지 검사
+      if (rosterIds.some(id => id === undefined || id === null)) {
+        console.error("오류: rosterIds 배열에 유효하지 않은 값이 포함되어 있습니다.", rosterIds);
+        alert("오류: 일부 팀원 ID가 유효하지 않습니다.");
+        return;
+      }
+
+      // URLSearchParams로 데이터 생성
+      const request = new URLSearchParams();
+      request.append('gameUserId', gameUser.id);
+      request.append('matchId', matchId);
+      request.append('comment', "신청 메모"); // 필요한 경우 메모 수정 가능
+      request.append('teamMemberIds', JSON.stringify(rosterIds)); // 배열을 JSON 문자열로 변환하여 추가
+
+      const response = await fetch(`${BASE_URL}/match/request/request/submit`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/x-www-form-urlencoded',
+        },
+        credentials: 'include',
+        body: request.toString(),
+      });
+
+      if (!response.ok) {
+        throw new Error('모집이 마감되었거나 이미 신청한 경기입니다.');
+      }
+
+      const data = await response.text();
+
+      if (!isNaN(data)) { // 숫자인지 확인
+        alert("신청이 성공적으로 접수되었습니다!");
+        window.location.href = `friendly_complete.html?requestId=${data}`; // requestId로 변경
+      } else {
+        alert("신청에 실패했습니다.")
+      }
+    } catch (error) {
+      console.error("오류 발생:", error);
+      alert("신청 중 오류가 발생했습니다. 다시 시도해 주세요.");
+    }
+  }
+
+
+
+  // 친선 경기 요청 제출 함수
+
+  // applyChanges 함수 수정
+  // applyrequest 함수 수정
+  async function applyrequest() {
+    try {
+      const userId = await getUserIdFromSession();
+      const gameId = await getMatchById(matchId);
+
+      if (!userId || !gameId) {
+        throw new Error("User ID 또는 Game ID가 유효하지 않습니다.");
+      }
+
+      const gameUser = await getGameUserByUserIdAndGameId(userId, gameId);
+
+      // Roster 팀원 수 확인
+      if (roster.length !== totalTeamSize) {
+        alert(`팀원 수가 맞지 않습니다. ${totalTeamSize}명의 팀원을 추가해야 합니다.`);
+        return;
+      }
+
+      const request = new URLSearchParams({
+        gameUserId: gameUser.id,
+        matchId: matchId,
+        comment: "신청 메모" // 필요한 경우 메모 수정 가능
+      });
+
+      const response = await fetch(`${BASE_URL}/match/request/submit`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/x-www-form-urlencoded',
+        },
+        credentials: 'include',
+        body: request.toString(),
+      });
+
+      const data = await response.text();
+
+      if (!isNaN(data)) {
+        alert("신청이 성공적으로 접수되었습니다!");
+        applyrequestmember(data);
+      } else {
+        alert("신청에 실패했습니다.");
+      }
+    } catch (error) {
+      console.error("오류 발생:", error);
+      alert("신청 중 오류가 발생했습니다. 다시 시도해 주세요.");
+    }
+  }
+
+
+  // checkAndAddToRoster 함수 수정
+  async function applyrequestmember(requestId) {
+    // requestId 값이 유효한지 검사
+    if (requestId === undefined || requestId === null) {
+      console.error("오류: requestId가 정의되지 않았습니다.");
+      alert("오류: requestId가 유효하지 않습니다.");
+      return; // 유효하지 않은 경우 함수 종료
+    }
+
+    const rosterIds = roster.map(player => player.id);
+
+    // rosterIds 배열에 유효하지 않은 값이 있는지 검사
+    if (rosterIds.some(id => id === undefined || id === null)) {
+      console.error("오류: rosterIds 배열에 유효하지 않은 값이 포함되어 있습니다.", rosterIds);
+      alert("오류: 일부 팀원 ID가 유효하지 않습니다.");
+      return; // 유효하지 않은 경우 함수 종료
+    }
+
+
+    try {
+      const requests = rosterIds.map(id => {
+        const params = new URLSearchParams();
+        params.append('friendlyMatchRequestId', requestId);
+        params.append('gameuserId', id);
+
+        return fetch(`${BASE_URL}/request/participation/submit`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/x-www-form-urlencoded',
+          },
+          credentials: 'include',
+          body: params.toString(),
+        });
+      });
+
+      const responses = await Promise.all(requests);
+      const results = await Promise.all(responses.map(response => response.text()));
+
+      if (results.every(result => result.includes("성공적으로 제출"))) {
+        window.location.href = 'friendly_complete.html'; // apply_complete.html로 이동
+        //alert('모든 팀원이 성공적으로 추가되었습니다.');
+      } else {
+        alert('일부 팀원 추가 실패: ' + results.filter(result => !result.includes("성공적으로 제출")).join(', '));
+      }
+    } catch (error) {
+      console.error('팀원 추가 중 오류 발생:', error);
+    }
+  }
+
+
+
+
+</script>
+
+</body>
+</html>

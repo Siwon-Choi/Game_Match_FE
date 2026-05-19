@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<!--HTML5 문서의 시작을 알리는 DOCTYPE 선언입니다.-->
+<html lang="ko">
+<!--HTML에서 lang 속성은 문서의 기본 언어를 정의하는 역할을 합니다. 이 속성은 웹 브라우저, 번역 도구, 검색 엔진 등에게 페이지의 언어를 알려줍니다. 이로 인해 검색 엔진의 검색 결과가 개선되었거나, 스크린 리더와 같은 보조 기술이 문서를 올바르게 해석하는 데 도움이 됩니다.
+
+기본 언어를 한국어로 설정하려면, lang 속성의 값을 "ko"로 변경하면 됩니다. 다음과 같이 수정하면 됩니다.-->
+  <head>
+    <!--웹 페이지의 메타데이터를 표시하는 heed파트-->
+
+    <meta charset="UTF-8" />
+    <!--문자 인코딩은 UTF-8-->
+    <!--<meta charset="UTF-8" />는 HTML 문서의 문자 인코딩을 UTF-8로 설정하는 태그입니다.
+
+문자 인코딩이란 컴퓨터가 문자를 숫자로 변환하고 다시 문자로 변환하는 방식을 의미합니다. 각 문자는 숫자 코드에 매핑되며, 이 코드는 컴퓨터가 문자를 인식하고 처리하는 데 사용됩니다.
+
+UTF-8은 유니코드라는 문자 집합을 인코딩하는 방법 중 하나입니다. 유니코드는 전 세계의 모든 문자를 컴퓨터에서 일관되게 표현하고 다루기 위한 산업 표준이며, 이를 이용하면 다양한 언어를 동일한 문서에 함께 사용할 수 있습니다.
+
+따라서 <meta charset="UTF-8" /> 태그는 웹 페이지가 다양한 언어의 문자를 정확하게 표현하고 인식할 수 있도록 돕는 역할을 합니다. 이 태그 없이는 특정 문자가 제대로 표현되지 않거나 완전히 다른 문자로 나타날 수 있습니다.
+-->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!--해당 웹페이지가 모바일 장치에서도 잘 보이도록 설정하는 메타 태그입니다.-->
+    <!--<meta name="viewport": 이 태그는 웹페이지의 viewport를 설정합니다. viewport는 웹페이지가 사용자에게 보여지는 영역을 의미하며, 특히 모바일 기기에서는 브라우저 창의 크기에 따라 변화합니다. -->
+    <!--content="width=device-width,: 이 부분은 viewport의 너비를 현재 기기의 화면 너비로 설정합니다. 이로 인해 웹페이지의 너비는 기기의 화면 너비에 맞게 자동 조절됩니다. -->
+    <!-- initial-scale=1.0": 이 부분은 웹페이지가 처음 로드될 때의 확대 레벨을 설정합니다. 1.0은 100% 확대, 즉 웹페이지가 원래 크기로 보여짐을 의미합니다.-->
+    <title>Game Match</title>
+    <!-- 웹 페이지 제목-->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Knewave:wght@400&display=swap" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400&display=swap" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend+Deca:wght@400&display=swap" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400&display=swap" />
+    <!-- 웹페이지 폰트 링크-->
+
+    <script src="config.js"></script>
+<script src="api-compat.js"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+
+
+    <!--css와 관련-->
+    <!--Lexend Deca 폰트를 찾아서 사용하려고 시도합니다. Lexend Deca도 없다면, Noto Sans을 찾아보고, 그것마저 없다면 마지막으로 sans-serif라는 기본 폰트 스타일을 사용하게 됩니다.-->
+    <link rel="icon" href="./assets/images/img.png" type="image/png">
+    <!--rel: 이 속성은 현재 문서와 연결된 외부 리소스와의 관계를 정의합니다. "icon" 값은 연결된 리소스가 Favicon임을 나타냅니다.-->
+    <!--type: 이 속성은 연결된 외부 리소스의 MIME 타입을 지정합니다. "image/png"는 리소스가 PNG 형식의 이미지임을 나타냅니다.-->
+    <link rel="stylesheet" href="index.css" />
+  </head>
+<body>
+<!-- 웹 페이지 본문 시작 -->
+
+    <div class="search">
+  <!-- 우측 상단 GAME MANAGER파트-->
+       <div class="wrapper"> <!-- wrapper 시작 -->
+            <span class="text">Game </span><span class="text-2">Manager </span>
+        </div> <!-- wrapper 끝 -->
+
+  <!-- 좌측 상단 GM 파트-->
+        <span class="text-3">GM</span>
+
+  <!--입력창 파트-->
+        <div class="img"> <!-- img 시작 -->
+          <div class="pic"></div>
+          <input type="text" class="text-4" placeholder="원하시는 게임을 입력해주세요.">
+        </div> <!-- img 끝 -->
+    </div>
+
+
+<div class="main-container"> <!-- main-container 시작 -->
+  <div class="column-left">
+  <div class="pic-3"></div>
+  <!-- 검색창 밑 광고 사진-->
+    <div class="games">
+    <div class="menu">
+      <div class="group-2"> <!-- group-2 시작 -->
+        <div class="sub-group active" onclick="fetchAllData()">
+          <span class="text-c">전체</span>
+        </div>
+        <div class="sub-group" onclick="fetchData('RPG')">
+          <span class="text-c">RPG</span>
+        </div>
+        <div class="sub-group" onclick="fetchData('액션')">
+          <span class="text-c">액션</span>
+        </div>
+        <div class="sub-group" onclick="fetchData('스포츠')">
+          <span class="text-c">스포츠</span>
+        </div>
+        <div class="sub-group" onclick="fetchData('전략')">
+          <span class="text-c">전략</span>
+        </div>
+        <div class="sub-group" onclick="fetchData('퍼즐')">
+          <span class="text-c">퍼즐</span>
+        </div>
+        <div class="sub-group" onclick="fetchData('시뮬레이션')">
+          <span class="text-c">시뮬레이션</span>
+        </div>
+        <div class="sub-group" onclick="fetchData('호러')">
+          <span class="text-c">호러</span>
+        </div>
+        <div class="sub-group" onclick="fetchData('레이싱')">
+          <span class="text-c">레이싱</span>
+        </div>
+        <div class="sub-group" onclick="fetchData('기타')">
+          <span class="text-c">기타</span>
+        </div>
+      </div> <!-- group-2 끝 -->
+      <div id="box3" class="box-3"> <!-- box-3 시작 -->
+        <!-- box-3의 내용은 JavaScript로 동적으로 생성 -->
+      </div> <!-- box-3 끝 -->
+    </div>
+    </div>
+  </div>
+  <div class="column-right">
+    <div class="flexlogin"> <!-- pic-4 시작 -->
+    </div> <!-- pic-4 끝 -->
+    <!--로그인 창-->
+
+    <div class="img-6"></div>
+    <div class="box-5"> <!-- box-5 시작 -->
+      <span class="text-1c">유저 검색</span>
+      <div class="pic-9">
+        <input type="text" class="text-1e" placeholder="유저명을 입력하세요.">
+        <div id="pic-a" class="pic-a" onclick="openWindow(document.querySelector('.text-1e').value)"></div>
+      </div>
+    </div> <!-- box-5 끝 -->
+
+
+
+    <div class="pic-c"></div> <!-- pic-c 요소를 box-6 요소 내로 이동 -->
+
+  </div>
+</div> <!-- main-container 끝 -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand-block">
+      <span class="footer-brand">GM</span>
+      <span class="footer-brand-copy">Game Match</span>
+    </div>
+    <div class="footer-copy">
+      <strong>Game Match Community</strong>
+      <p>등록된 게임 커뮤니티, 게시판, 친선경기 매칭을 하나의 흐름으로 연결하는 허브입니다.</p>
+    </div>
+    <div class="footer-meta">
+      <span>© 2026 Game Match. All rights reserved.</span>
+      <span>Community board, friendly match, profile and club management.</span>
+    </div>
+  </div>
+</footer>
+</body> <!-- 웹 페이지 본문 끝 -->
+</html>
+
+<script>
+  const BASE_URL = window.BASE_URL;
+
+  function isLoggedIn() {
+    return fetch(`${BASE_URL}/isLoggedIn`, {
+      method: 'GET',
+      credentials: 'include',
+    })
+            .then(response => {
+              if (!response.ok) {
+                console.error('로그인 상태 확인 실패');
+                throw new Error('서버 오류');
+              }
+              return response.json();
+            })
+            .then(data => {
+              return data.loggedIn;  // data의 loggedIn 프로퍼티 값을 반환
+            })
+            .catch(error => {
+              console.error('오류 발생: ', error);
+              return false;
+            });
+  }
+
+  function getUserInfo() {
+    return isLoggedIn()
+            .then(isLoggedIn => {
+              if (!isLoggedIn) {
+                console.error('로그인이 필요합니다.');
+                return null;
+              }
+
+              return fetch(`${BASE_URL}/user`, {
+                method: 'GET',
+                credentials: 'include',
+              })
+                      .then(response => {
+                        if (!response.ok) {
+                          console.error('유저 정보를 가져오는데 실패했습니다.');
+                          throw new Error('서버 오류');
+                        }
+                        return response.json();
+                      })
+                      .catch(error => {
+                        console.error('오류 발생: ', error);
+                        return null;
+                      });
+            });
+  }
+
+  async function updateUI() {
+    // .box-2 요소를 찾습니다.
+    var flexlogin = document.querySelector('.flexlogin');
+
+    const loggedIn = await isLoggedIn();
+
+    if (loggedIn) {
+      const userInfo = await getUserInfo();  // 유저 정보 가져오기
+      // 로그인한 경우
+      flexlogin.innerHTML = `
+    <div class="pic-10">
+    <div class="flex-login">
+        <div class="user-profile"></div>
+        <div class="logout-box">
+            <div class="logout-image"></div>
+            <span class="log-out">로그아웃</span>
+        </div>
+        <span class="user-name">${userInfo.name}<span class="honorific"> 님</span></span>
+    </div>
+    </div>
+
+    `;
+
+      if (userInfo.profile) {
+        var userProfile = document.querySelector('.user-profile');
+        userProfile.style.backgroundImage = 'url(assets/User_Images/' + userInfo.profile + ')';
+      }else{
+        var userProfile = document.querySelector('.user-profile');
+        userProfile.style.backgroundImage = 'url(assets/User_Images/basic.png)';
+      }
+
+
+      document.querySelector('.logout-box').addEventListener('click', logout);
+
+    } else {
+      // 로그인하지 않은 경우
+      flexlogin.innerHTML = `
+    <div class="pic-4"> <!-- pic-4 시작 -->
+    <span class="text-5">Game Manager를 로그인하여 이용해보세요.</span>
+    <div class="box-2">
+        <a href="login.html">
+            <button class="section"><span class="text-6">For GM</span></button>
+        </a>
+        <button class="section-2">
+            <span class="kakao">
+                <div class="kakao-logo"></div>
+                <div class="large-container">
+                    <span class="label">카카오 로그인</span>
+                </div>
+            </span>
+        </button>
+    </div>
+    <div class="group">
+        <a href="join_intro.html" class="text-8">회원가입</a>
+        <a href="#" class="text-9">아이디 찾기</a>
+        <a href="#" class="text-a">비밀번호 찾기</a>
+    </div>
+    </div>
+    `;
+    }
+  }
+
+
+  updateUI();
+
+  // 로그인 상태를 확인하는 함수
+  // 실제 구현에서는 서버에 로그인 상태를 확인하는 요청을 보내야 할 수 있습니다.
+
+  // 모든 sub-group 요소를 가져옵니다.
+
+  async function logout() {
+    try {
+      const response = await fetch(`${BASE_URL}/logout`, {
+        method: 'POST',
+        credentials: 'include',  // 쿠키를 포함시킵니다.
+      });
+
+      if (!response.ok) {
+        throw new Error('Logout failed');
+      }
+
+      // 로그아웃 성공 후 UI 업데이트
+      window.location.reload();
+    } catch (error) {
+      console.error('Error:', error);
+    }
+  }
+
+
+  var subGroups = document.querySelectorAll('.sub-group');
+
+  // 각 sub-group 요소에 클릭 이벤트 리스너를 추가합니다.
+  subGroups.forEach(function(subGroup) {
+    subGroup.addEventListener('click', function() {
+      // 클릭한 sub-group에 'active' 클래스를 추가합니다.
+      this.classList.add('active');
+      // 다른 sub-group 요소들의 'active' 클래스를 제거합니다.
+      subGroups.forEach(function(otherSubGroup) {
+        if (otherSubGroup !== this) {
+          otherSubGroup.classList.remove('active');
+        }
+      }, this);
+    });
+  });
+
+  function resolveGameImageUrl(rawUrl) {
+    const trimmedUrl = (rawUrl || '').trim();
+
+    if (!trimmedUrl) {
+      return 'assets/images/img.png';
+    }
+
+    if (/^(https?:)?\/\//i.test(trimmedUrl) || trimmedUrl.startsWith('/')) {
+      return trimmedUrl;
+    }
+
+    if (trimmedUrl.includes('/')) {
+      return encodeURI(trimmedUrl);
+    }
+
+    const fileName = /\.[a-z0-9]+$/i.test(trimmedUrl) ? trimmedUrl : `${trimmedUrl}.png`;
+    return `assets/images/${encodeURIComponent(fileName)}`;
+  }
+
+
+  function fetchAllData(sort) {
+    $.ajax({
+      type: "GET",
+      url: `${BASE_URL}/games/all`,
+      success: function(data) {
+        const box3 = document.getElementById('box3');
+        const gameCount = data.length;
+
+        // 가로에 4개씩 배치하므로 세로 줄 수는 게임 수를 4로 나눈 후 올림한 값
+        const rowCount = Math.ceil(gameCount / 3);
+
+        // 세로 줄 수에 따라 그룹의 높이 조절 (한 줄당 100px로 가정)
+        box3.style.height = (845.67/3)*rowCount + 'px';
+
+        // 기존의 세부 영역 삭제
+        while (box3.firstChild) {
+          box3.firstChild.remove();
+        }
+
+        // 게임 수에 맞게 세부 영역 생성
+        for (let i = 0; i < gameCount; i++) {
+          const gameBox = document.createElement('div');
+          gameBox.className = 'game-box';
+
+          const gameImage = document.createElement('div');
+          gameImage.className = 'game-image';
+          gameImage.style.backgroundImage = `url("${resolveGameImageUrl(data[i].url)}")`;
+
+          const gameName = document.createElement('div');
+          gameName.className = 'game-name';
+          gameName.innerText = data[i].name;
+
+          // 게임 이름을 클릭했을 때 페이지 이동 이벤트 추가
+          gameName.addEventListener('click', function() {
+            window.location.href = 'game_match.html?name=' + encodeURIComponent(data[i].name) + '&page=1&size=10#/board';
+          });
+          gameImage.addEventListener('click', function() {
+            window.location.href = 'game_match.html?name=' + encodeURIComponent(data[i].name) + '&page=1&size=10#/board';
+          });
+
+
+          gameBox.appendChild(gameImage);
+          gameBox.appendChild(gameName);
+
+          box3.appendChild(gameBox);
+        }
+
+      }
+    });
+  }
+
+
+
+
+
+  function fetchData(sort) {
+    $.ajax({
+      type: "GET",
+      url: `${BASE_URL}/games/sort/` + encodeURIComponent(sort),
+      success: function(data) {
+        const box3 = document.getElementById('box3');
+        const gameCount = data.length;
+
+        // 가로에 4개씩 배치하므로 세로 줄 수는 게임 수를 4로 나눈 후 올림한 값
+        const rowCount = Math.ceil(gameCount / 3);
+
+        // 세로 줄 수에 따라 그룹의 높이 조절 (한 줄당 100px로 가정)
+        box3.style.height = (845.67/3)*rowCount + 'px';
+
+        // 기존의 세부 영역 삭제
+        while (box3.firstChild) {
+          box3.firstChild.remove();
+        }
+
+        // 게임 수에 맞게 세부 영역 생성
+        for (let i = 0; i < gameCount; i++) {
+          const gameBox = document.createElement('div');
+          gameBox.className = 'game-box';
+
+          const gameImage = document.createElement('div');
+          gameImage.className = 'game-image';
+          gameImage.style.backgroundImage = `url("${resolveGameImageUrl(data[i].url)}")`;
+
+          const gameName = document.createElement('div');
+          gameName.className = 'game-name';
+          gameName.innerText = data[i].name;
+
+          gameName.addEventListener('click', function() {
+            window.location.href = 'game_match.html?name=' + encodeURIComponent(data[i].name) + '#/board';
+          });
+          gameImage.addEventListener('click', function() {
+            window.location.href = 'game_match.html?name=' + encodeURIComponent(data[i].name) + '#/board';
+          });
+
+
+          gameBox.appendChild(gameImage);
+          gameBox.appendChild(gameName);
+
+          box3.appendChild(gameBox);
+        }
+
+      }
+    });
+  }
+
+
+  window.onload = function() {
+
+    // 페이지 로드 시 바로 모든 게임 데이터를 불러옴
+    fetchAllData();
+  };
+
+  function openWindow(searchInput) {
+    var w = 500; // 팝업 창의 너비
+    var h = 850; // 팝업 창의 높이
+
+    // 화면 중앙에 위치시키기 위한 좌표 계산
+    var left = (screen.width/2)-(w/2);
+    var top = (screen.height/2)-(h/2);
+
+    top = top - 50;
+
+    // 검색어를 URL에 포함시킴
+    var url = 'user_select.html';
+    if (searchInput) {
+      url += '?search=' + encodeURIComponent(searchInput);
+    }
+
+    window.open(url, 'newWindow', 'width=' + w + ', height=' + h + ', top=' + top + ', left=' + left);
+  }
+
+
+  sessionStorage.setItem('prevUrl', window.location.href);
+
+</script>

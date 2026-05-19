@@ -1,0 +1,1261 @@
+.main-container {
+  overflow: hidden;
+}
+
+.main-container,
+.main-container * {
+  box-sizing: border-box;
+}
+
+.main-container {
+  position: relative;
+  width: 1920px;
+  height: auto;
+  margin: 0 auto;
+  background: #ffffff;
+  overflow: hidden;
+  display: flex;
+  margin-top: 10px; /* 수정된 코드 */
+}
+
+footer.footer {
+  width: 100%;
+  height: auto;
+  margin-top: 80px;
+  padding: 26px 0;
+  background: #f5f5f5;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+.footer-inner {
+  width: min(1220px, calc(100% - 40px));
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: center;
+}
+
+.footer-brand-block {
+  display: none;
+}
+
+.footer-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.footer-copy strong {
+  color: #111111;
+  font-family: Noto Sans, var(--default-font-family);
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.footer-copy p {
+  margin: 0;
+  color: #777777;
+  font-family: Noto Sans, var(--default-font-family);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.footer-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  color: #777777;
+  font-family: Noto Sans, var(--default-font-family);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+
+.search {
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  width: 1920px; /* .main-container와 같은 너비 */
+  margin: 0 auto; /* 양쪽에 빈 공간을 두고 중앙에 배치합니다. */
+}
+
+
+
+.wrapper {
+  position: relative;
+  width: 287.106px;
+  height: 77px;
+  margin: 0 0 0 1575px;
+  z-index: 2;
+}
+.text {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  position: relative;
+  height: 49px;
+  top: calc(50% - 38.5px);
+  left: calc(50% - 143.55px);
+  font-family: Knewave, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    Ubuntu, "Helvetica Neue", Helvetica, Arial, "PingFang SC",
+    "Hiragino Sans GB", "Microsoft Yahei UI", "Microsoft Yahei",
+    "Source Han Sans CN", sans-serif;
+  color: #ae27a8;
+  font-size: 40px;
+  font-weight: 400;
+  line-height: 49px;
+  text-align: left;
+  white-space: nowrap;
+  z-index: 1;
+}
+.text-2 {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  position: relative;
+  height: 49px;
+  top: calc(50% - 35.5px);
+  left: calc(50% - 55.87px);
+  font-family: Knewave, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    Ubuntu, "Helvetica Neue", Helvetica, Arial, "PingFang SC",
+    "Hiragino Sans GB", "Microsoft Yahei UI", "Microsoft Yahei",
+    "Source Han Sans CN", sans-serif;
+  color: #ae27a8;
+  font-size: 40px;
+  font-weight: 400;
+  line-height: 49px;
+  text-align: left;
+  white-space: nowrap;
+  z-index: 2;
+}
+.text-3 {
+  top:100px;
+  left:-20px;
+  display: block;
+  position: relative;
+  height: 96px;
+  margin: 7px 0 0 350px;
+  font-family: Knewave, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    Ubuntu, "Helvetica Neue", Helvetica, Arial, "PingFang SC",
+    "Hiragino Sans GB", "Microsoft Yahei UI", "Microsoft Yahei",
+    "Source Han Sans CN", sans-serif;
+  color: #63c5b9;
+  font-size: 60px;
+  font-weight: 400;
+  line-height: 70px;
+  text-align: left;
+  white-space: nowrap;
+  z-index: 77;
+}
+
+.img {
+  position: relative;
+  width: 856px;
+  height: 76px;
+  margin: 0 0 0 532px;
+  background: url(./assets/images/9ca99ff7-4e98-4241-be41-c62a2e93aafe.png)
+  no-repeat center;
+  background-size: contain; /* 변경된 부분 */
+  z-index: 74;
+}
+
+.pic {
+  position: relative;
+  width: 58.081px;
+  height: 39px;
+  top: 16px;
+  left: 761.964px;
+  background: url(./assets/images/2faff55bb1dbeb2001d521d79375a5515ca23f92.png)
+    no-repeat center;
+  background-size: cover;
+  z-index: 75;
+}
+
+.text-4 {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  position: absolute;
+  height: 39px;
+  width: 700px; /* 텍스트 입력 칸의 너비를 조정합니다. */
+  top: 19px;
+  left: calc(50% - 387.9px);
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+  Ubuntu, "Helvetica Neue", Helvetica, Arial, "PingFang SC",
+  "Hiragino Sans GB", "Microsoft Yahei UI", "Microsoft Yahei",
+  "Source Han Sans CN", sans-serif;
+  color: #000000; /* 직접 입력하는 텍스트의 색상을 검정색으로 변경합니다. */
+  font-size: 25px;
+  font-weight: 400;
+  line-height: 39px;
+  text-align: left;
+  white-space: nowrap;
+  z-index: 76;
+  border: none; /* 테두리 없애는 속성 추가 */
+  outline: none; /* 클릭했을 때 테두리가 보이지 않게 하도록 추가 */
+}
+
+.text-4::placeholder {
+  color: #e0e0e0; /* 플레이스홀더의 색상을 연한 회색으로 변경합니다. */
+}
+
+.column-left {
+  position: relative;
+  width: 50%;
+  margin-left: 10%;
+  align-self: flex-start;
+}
+
+
+.games {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+
+.menu {
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+.pic-3 {
+  margin-top: 50px; /* 수정된 코드 */
+  margin-bottom: 50px; /* 추가된 코드 */
+  position: relative;
+  width: 100%;
+  height: 150px;
+  background: url(./assets/images/de211b82430a57ba61e566c4e534e51dfcb5e881.png)
+  no-repeat center;
+  background-size: cover;
+  z-index: 80;
+}
+
+
+.text-5 {
+   display: block;
+   position: relative;
+   height: 35px;
+   margin: 40px 0 0 0px;
+   font-family: Noto Sans, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+   Ubuntu, "Helvetica Neue", Helvetica, Arial, "PingFang SC",
+   "Hiragino Sans GB", "Microsoft Yahei UI", "Microsoft Yahei",
+   "Source Han Sans CN", sans-serif; /* 폰트를 .text-b와 동일하게 수정 */
+   color: #000000; /* 색상을 .text-b와 동일하게 수정 */
+   font-size: 18px; /* 폰트 크기는 그대로 유지 */
+   font-weight: 400; /* 폰트 두께를 .text-b와 동일하게 수정 */
+   line-height: 25px; /* 줄 간격을 .text-b와 동일하게 수정 */
+   text-align: center;
+   white-space: nowrap;
+   z-index: 12;
+   -webkit-text-stroke: 0; /* 텍스트 테두리를 제거 (텍스트 테두리가 .text-b에 없음) */
+ }
+
+.box-2 {
+  position: relative;
+  width: 341.3px;
+  height: 61px;
+  margin: 8px auto;
+  z-index: 11;
+}
+
+button.section, button.section-2 {
+   position: absolute;
+   width: 200px;
+   height: 44.443px;
+   top: 6.1px;
+   left: 50%;
+   border: 1px solid #000000;
+   display: flex;
+   align-items: center;
+   justify-content: center;
+   padding: 0;
+   margin: 0;
+   border: none;
+   outline: none;
+ }
+
+button.section {
+  background: #001705;
+  transform: translate(-100%, 0);
+  z-index: 10;
+  border-radius: 5px 0 0 5px;
+}
+
+button.section-2 {
+  background: #ffe500;
+  transform: translate(0%, 0);
+  z-index: 7;
+  border-radius: 0 5px 5px 0;
+}
+
+button.section .text-6, button.section-2 .text-7 {
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+  Ubuntu, "Helvetica Neue", Helvetica, Arial, "PingFang SC",
+  "Hiragino Sans GB", "Microsoft Yahei UI", "Microsoft Yahei",
+  "Source Han Sans CN", sans-serif;
+  font-size: 20px;
+  font-weight: 400;
+  text-align: center;
+  white-space: nowrap;
+  -webkit-text-stroke: 1px;
+  padding: 0 10px;
+}
+
+button.section .text-6 {
+  color: #ffffff;
+  -webkit-text-stroke-color: #ffffff;
+}
+
+button.section-2 .text-7 {
+  color: #000000;
+  -webkit-text-stroke-color: #000000;
+}
+
+button.section:hover {
+  background: #808080;
+}
+
+
+button.section-2:hover {
+  background: #d5d598;
+}
+
+.group {
+   display: flex;
+   justify-content: center; /* 수정된 코드 */
+ }
+
+.text-8, .text-9, .text-a {
+  flex-shrink: 0;
+  position: relative;
+  height: 27px;
+  font-family: Noto Sans, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+  Ubuntu, "Helvetica Neue", Helvetica, Arial, "PingFang SC",
+  "Hiragino Sans GB", "Microsoft Yahei UI", "Microsoft Yahei",
+  "Source Han Sans CN", sans-serif;
+  color: #000000;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 27px;
+  text-align: center;
+  white-space: nowrap;
+  -webkit-text-stroke: 0;
+  text-decoration: none;
+  margin: 0 10px; /* 수정된 코드 */
+}
+
+.text-8:hover, .text-9:hover, .text-a:hover {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-position: 0% 90%;
+  background-repeat: no-repeat;
+  background-size: 100% 1px;
+  cursor: pointer;
+}
+
+.text-8 {
+  z-index: 14;
+}
+
+.text-9 {
+  z-index: 16;
+}
+
+.text-a {
+  z-index: 15;
+}
+
+.group-2 {
+  height: 51px;
+  background: #ffffff;
+  border: 1px solid #e0e0e0;
+  z-index: 26;
+  border-radius: 10px 10px 0 0;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 10px;
+  width: 100%;
+}
+
+#box3 {
+  height: 547.976px;
+  background: #f8f9fa;
+  border: 1px solid #e0e0e0;
+  border-radius: 0 0 10px 10px;
+  z-index: 24;
+  display: flex;
+  flex-wrap: wrap;
+  width: 100%;
+  justify-content: flex-start; /* 자식 요소들을 왼쪽으로 정렬 */
+}
+
+.box-3 {
+  height: 547.976px;
+  background: #f8f9fa;
+  border: 1px solid #e0e0e0;
+  z-index: 24;
+  border-radius: 10px;
+  width: 100%;
+  justify-content: flex-start; /* 자식 요소들을 왼쪽으로 정렬 */
+}
+
+
+
+.game-box {
+  display: flex;
+  flex-direction: column;
+  flex: 0 0 33.3%; /* flex-grow를 0으로 설정 */
+  height: 270px;
+  background-color: #f8f9fa;
+  border: none;
+  padding: 10px;
+  box-sizing: border-box;
+  margin-right: calc((100% - (33.3% * 3)) / 2); /* 오른쪽에 마진 추가 */
+}
+
+.game-box:nth-of-type(3n) {
+  margin-right: 0; /* 3의 배수인 요소들에게는 margin-right 제거 */
+}
+
+.game-image {
+  flex: 8;
+  background-size: cover; /* 이미지가 요소를 완전히 덮도록 설정 */
+  background-position: center;
+  background-repeat: no-repeat;
+  background-color: #ffffff; /* 이미지 부분의 배경을 흰색으로 설정 */
+}
+.game-name {
+  flex: 1;
+  background-size: 100%;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background-color: #ffffff; /* 게임 이름 부분의 배경을 흰색으로 설정 */
+  padding: 10px 10px;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Ubuntu, "Helvetica Neue", Helvetica, Arial, "PingFang SC", "Hiragino Sans GB", "Microsoft Yahei UI", "Microsoft Yahei", "Source Han Sans CN", sans-serif;
+  font-size: 17px;
+  font-weight: 400;
+  text-align: center;
+  white-space: nowrap;
+  -webkit-text-stroke: 1px;
+}
+
+.sub-group {
+  flex-grow: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  box-sizing: border-box;
+  border-radius: 20px; /* 모서리를 더 둥글게 */
+  color: #000; /* 기본 글씨 색을 검정색으로 설정 */
+  transition: background-color 0.3s, color 0.3s; /* 배경색과 글씨색이 0.3초 동안 부드럽게 변경되도록 설정 */
+  padding: 5px; /* 박스 내부의 패딩을 더 작게 조절 */
+  margin: 7px; /* 박스 간의 간격을 조절 */
+}
+
+.sub-group.active {
+  background-color: #000;
+  color: #fff; /* 클릭 시 글씨 색을 흰색으로 변경 */
+}
+
+
+.text-c {
+  display: inline-block; /* 변경된 부분 */
+  align-items: center;
+  font-family: Noto Sans, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+  Ubuntu, "Helvetica Neue", Helvetica, Arial, "PingFang SC",
+  "Hiragino Sans GB", "Microsoft Yahei UI", "Microsoft Yahei",
+  "Source Han Sans CN", sans-serif;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 29.703px;
+  text-align: center; /* 텍스트를 가운데 정렬합니다. */
+  white-space: nowrap;
+  z-index: 33;
+}
+
+
+
+.text-c:hover {
+  color: #888888; /* 마우스 커서가 올라갔을 때의 색상, 원하시는 색상으로 변경하세요 */
+}
+
+.column-right {
+  position: relative;
+  width: 30%;
+  margin-right: 10%;
+  align-self:flex-start;
+}
+
+.pic-4{
+  position: relative;
+  width: 500px;
+  height: 223px;
+  margin-top: 50px;
+  left: 50px;
+  font-size: 0px;
+  background: #ffffff;
+  border: 1px solid #f5f5f5;
+  z-index: 17;
+  border-radius: 10px;
+  box-shadow: 0 4px 4px 0 rgba(0, 0, 0, 0.25);
+}
+
+.pic-10{
+  position: relative;
+  width: 500px;
+  height: 190px;
+  margin-top: 50px;
+  left: 50px;
+  font-size: 0px;
+  background: #ffffff;
+  border: 1px solid #f5f5f5;
+  z-index: 17;
+  border-radius: 10px;
+  box-shadow: 0 4px 4px 0 rgba(0, 0, 0, 0.25);
+}
+
+
+.img-6 {
+  position: relative;
+  width: 500px;
+  height: 190px;
+  margin-top: 58px;
+  left: 50px;
+  background: url(./assets/images/60ee59d119be4ec411e75baa743bb30b673b29d3.png) no-repeat center;
+  background-size: cover;
+  z-index: 81;
+}
+
+.box-5 {
+  position: relative;
+  width: 500px;
+  height: 162px;
+  margin-top: 33px;
+  left: 50px;
+  background: #ffffff;
+  border: 1px solid #f5f5f5;
+  border-radius: 10px;
+  box-shadow: 0 4px 4px 0 rgba(0, 0, 0, 0.25);
+  z-index: 64;
+}
+
+.box-6 {
+  position: relative;
+  width: 500px;
+  height: 162px;
+  margin-top: 50px;
+  left: 50px;
+  background: #ffffff;
+  border: 1px solid #f5f5f5;
+  border-radius: 10px;
+  box-shadow: 0 4px 4px 0 rgba(0, 0, 0, 0.25);
+  z-index: 64;
+}
+
+.pic-c {
+  position: relative;
+  width: 500px;
+  height: 600px;
+  margin-top: 50px;
+  left: 50px;
+  background: url(./assets/images/58cfa7e827c935c4adab8bc0b6c67df358a0d552.png) no-repeat center;
+  background-size: cover;
+  z-index: 62;
+}
+
+
+.section-3 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  width: 739.627px;
+  height: 94.231px;
+  margin: 110px 0 0 48.034px;
+  z-index: 48;
+}
+.img-2 {
+  flex-shrink: 0;
+  position: relative;
+  width: 120.552px;
+  height: 94.231px;
+  background: url(./assets/images/9b1912eca999edcb73ba9fee35ca9e5edb042d25.png)
+    no-repeat center;
+  background-size: cover;
+  z-index: 39;
+  border-radius: 5px;
+}
+.pic-5 {
+  flex-shrink: 0;
+  position: relative;
+  width: 126.897px;
+  height: 87.733px;
+  background: url(./assets/images/279fae4edb00fd22d0fda7bc05454cd8ad3a5e45.png)
+    no-repeat center;
+  background-size: cover;
+  z-index: 42;
+}
+
+
+.pic-6 {
+  flex-shrink: 0;
+  position: relative;
+  width: 123.271px;
+  height: 88.086px;
+  background: url(./assets/images/007d3b3fa2b4f18be79b426685e026fe87457bf9.png)
+    no-repeat center;
+  background-size: cover;
+  z-index: 45;
+}
+.pic-7 {
+  flex-shrink: 0;
+  position: relative;
+  width: 135.054px;
+  height: 91.159px;
+  background: url(./assets/images/90eab60c693d01071dd0182d1d1fdf54a4883746.png)
+    no-repeat center;
+  background-size: cover;
+  z-index: 48;
+}
+.box-4 {
+  position: relative;
+  width: 783.355px;
+  height: 40.97px;
+  margin: 13.315px 0 0 39.656px;
+  z-index: 49;
+}
+.text-14 {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  position: absolute;
+  height: 40.97px;
+  top: 0;
+  left: 0;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    Ubuntu, "Helvetica Neue", Helvetica, Arial, "PingFang SC",
+    "Hiragino Sans GB", "Microsoft Yahei UI", "Microsoft Yahei",
+    "Source Han Sans CN", sans-serif;
+  color: #000000;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 40.97px;
+  text-align: left;
+  white-space: nowrap;
+  z-index: 40;
+}
+.text-15 {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  position: absolute;
+  height: 40.97px;
+  top: 0;
+  left: 238.605px;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    Ubuntu, "Helvetica Neue", Helvetica, Arial, "PingFang SC",
+    "Hiragino Sans GB", "Microsoft Yahei UI", "Microsoft Yahei",
+    "Source Han Sans CN", sans-serif;
+  color: #000000;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 40.97px;
+  text-align: left;
+  white-space: nowrap;
+  z-index: 43;
+}
+.text-16 {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  position: absolute;
+  height: 40.97px;
+  top: 0;
+  left: 440.734px;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    Ubuntu, "Helvetica Neue", Helvetica, Arial, "PingFang SC",
+    "Hiragino Sans GB", "Microsoft Yahei UI", "Microsoft Yahei",
+    "Source Han Sans CN", sans-serif;
+  color: #000000;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 40.97px;
+  text-align: left;
+  white-space: nowrap;
+  z-index: 46;
+}
+.text-17 {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  position: absolute;
+  height: 40.97px;
+  top: 0;
+  left: 641.956px;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    Ubuntu, "Helvetica Neue", Helvetica, Arial, "PingFang SC",
+    "Hiragino Sans GB", "Microsoft Yahei UI", "Microsoft Yahei",
+    "Source Han Sans CN", sans-serif;
+  color: #000000;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 40.97px;
+  text-align: left;
+  white-space: nowrap;
+  z-index: 49;
+}
+.section-4 {
+  position: relative;
+  width: 739.627px;
+  height: 94.231px;
+  margin: 67.601px 0 0 48.034px;
+  z-index: 60;
+}
+.img-3 {
+  position: absolute;
+  width: 120.552px;
+  height: 94.231px;
+  top: 0;
+  left: 0;
+  background: url(./assets/images/238fa8c7aae412ae6a8d74b158c2e8a069937b43.png)
+    no-repeat center;
+  background-size: cover;
+  z-index: 51;
+}
+.img-4 {
+  position: absolute;
+  width: 125.084px;
+  height: 94.231px;
+  top: 0;
+  left: 208.473px;
+  background: url(./assets/images/b649ec04c56852d62dbd4146aa654f7b5804cb1a.png)
+    no-repeat center;
+  background-size: cover;
+  z-index: 54;
+}
+.img-5 {
+  position: absolute;
+  width: 127.803px;
+  height: 94.231px;
+  top: 0;
+  left: 405.163px;
+  background: url(./assets/images/fd912c3450945e8d214f92fac0d1c45bfe275ab6.png)
+    no-repeat center;
+  background-size: cover;
+  z-index: 57;
+}
+.pic-8 {
+  position: absolute;
+  width: 135.054px;
+  height: 94.231px;
+  top: 0;
+  left: 604.573px;
+  background: url(./assets/images/fe469d227c27412c3e7489778b8afa240a2e549d.png)
+    no-repeat center;
+  background-size: cover;
+  z-index: 60;
+}
+.group-3 {
+  position: relative;
+  width: 775.883px;
+  height: 40.97px;
+  margin: 12.291px 0 0 67.068px;
+  z-index: 61;
+}
+.text-18 {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  position: absolute;
+  height: 40.97px;
+  top: 0;
+  left: 0;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    Ubuntu, "Helvetica Neue", Helvetica, Arial, "PingFang SC",
+    "Hiragino Sans GB", "Microsoft Yahei UI", "Microsoft Yahei",
+    "Source Han Sans CN", sans-serif;
+  color: #000000;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 40.97px;
+  text-align: left;
+  white-space: nowrap;
+  z-index: 52;
+}
+.text-19 {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  position: absolute;
+  height: 40.97px;
+  top: 0;
+  left: 221.163px;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    Ubuntu, "Helvetica Neue", Helvetica, Arial, "PingFang SC",
+    "Hiragino Sans GB", "Microsoft Yahei UI", "Microsoft Yahei",
+    "Source Han Sans CN", sans-serif;
+  color: #000000;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 40.97px;
+  text-align: left;
+  white-space: nowrap;
+  z-index: 55;
+}
+.text-1a {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  position: absolute;
+  height: 40.97px;
+  top: 0;
+  left: 413.321px;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    Ubuntu, "Helvetica Neue", Helvetica, Arial, "PingFang SC",
+    "Hiragino Sans GB", "Microsoft Yahei UI", "Microsoft Yahei",
+    "Source Han Sans CN", sans-serif;
+  color: #000000;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 40.97px;
+  text-align: left;
+  white-space: nowrap;
+  z-index: 58;
+}
+.text-1b {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  position: absolute;
+  height: 40.97px;
+  top: 0;
+  left: 634.484px;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    Ubuntu, "Helvetica Neue", Helvetica, Arial, "PingFang SC",
+    "Hiragino Sans GB", "Microsoft Yahei UI", "Microsoft Yahei",
+    "Source Han Sans CN", sans-serif;
+  color: #000000;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 40.97px;
+  text-align: left;
+  white-space: nowrap;
+  z-index: 61;
+}
+
+
+.text-1c {
+  display: block;
+  position: relative;
+  height: 32px;
+  margin: 31px 0 0 0px;
+  font-family: Lexend Deca, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    Roboto, Ubuntu, "Helvetica Neue", Helvetica, Arial, "PingFang SC",
+    "Hiragino Sans GB", "Microsoft Yahei UI", "Microsoft Yahei",
+    "Source Han Sans CN", sans-serif;
+  color: #000000;
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 30px;
+  text-align: center;
+  white-space: nowrap;
+  z-index: 66;
+}
+
+
+.pic-9 {
+  position: relative;
+  width: 280.409px;
+  height: 42.685px;
+  top: 20px;
+  margin: auto;
+  background: url(./assets/images/b39b8984-2b13-4a7e-b514-e0de3e4b8202.png)
+  no-repeat center;
+  background-size: cover;
+  z-index: 65;
+  overflow: hidden;
+}
+
+.pic-a {
+  position: relative;
+  width: 33.689px;
+  height: 32px;
+  margin: 5.369px 0 0 234.83px;
+  background: url(./assets/images/2faff55bb1dbeb2001d521d79375a5515ca23f92.png)
+    no-repeat center;
+  background-size: cover;
+  z-index: 67;
+  top: -21px;
+  left: 5px;
+}
+
+
+
+.text-1d {
+  display: block;
+  position: relative;
+  height: 32px;
+  margin: 31px 0 0 0px;
+  font-family: Lexend Deca, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    Roboto, Ubuntu, "Helvetica Neue", Helvetica, Arial, "PingFang SC",
+    "Hiragino Sans GB", "Microsoft Yahei UI", "Microsoft Yahei",
+    "Source Han Sans CN", sans-serif;
+  color: #000000;
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 30px;
+  text-align: center;
+  white-space: nowrap;
+  z-index: 71;
+}
+
+.text-1e {
+  width: 78%;
+  border: none;
+  outline: none;
+  overflow: hidden; /* 넘치는 부분을 숨깁니다. */
+  white-space: nowrap; /* 텍스트를 한 줄로 표시합니다. */
+  margin-left: 10px; /* 요소를 오른쪽으로 10px 옮깁니다. */
+  position: relative; /* 상대적 위치를 설정합니다. */
+  top: 10px; /* 텍스트를 중앙보다 10px 아래에 배치합니다. */
+}
+
+
+
+
+.text-1e::placeholder {
+  color: #e0e0e0; /* 플레이스홀더의 색상을 연한 회색으로 변경합니다. */
+}
+
+.pic-b {
+  position: relative;
+  width: 281.763px;
+  height: 42.685px;
+  top: 20px;
+  margin: auto;
+  background: url(./assets/images/22c83502-cc24-4342-a7c0-5f6f3d7faef9.png)
+    no-repeat center;
+  background-size: cover;
+  z-index: 70;
+  overflow: hidden; /*넘치는 부분을 숨깁니다.*/
+}
+
+.wrapper-2 {
+  position: absolute;
+  width: 1233px;
+  height: 505px;
+  top: 1132px;
+  left: 342px;
+  z-index: 62;
+}
+
+
+
+.kakao {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: nowrap;
+  position: relative;
+  width: 200px;
+  height: 44.443px;
+  margin: 0;
+  padding: 0 28px 0 28px;
+  background: #fee500;
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+.large-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: nowrap;
+  flex-shrink: 0;
+  gap: 16px;
+  position: relative;
+  width: 150px;
+  padding: 0 56px 0 56px;
+  z-index: 1;
+  overflow: hidden;
+}
+.label {
+  flex-shrink: 0;
+  flex-basis: auto;
+  position: relative;
+  height: 45px;
+  color: rgba(0, 0, 0, 0.85);
+  font-family: Apple SD Gothic Neo, var(--default-font-family);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 45px;
+  text-align: left;
+  white-space: nowrap;
+  z-index: 2;
+}
+.kakao-logo {
+  flex-shrink: 0;
+  position: relative;
+  width: 20px;
+  height: 20px;
+  background: url(./assets/images/카카오로고.png)
+  no-repeat center;
+  background-size: cover;
+  overflow: hidden;
+}
+.kakao:hover {
+  background: #d5d598; /* 마우스를 가져다 대었을 때의 배경색 */
+}
+
+
+input,
+select,
+textarea,
+button {
+  outline: 0;
+}
+
+.flex-login {
+  position: relative;
+  top: 30px;
+  width: 455.489px;
+  height: 90px;
+  margin: 31.5px 0 0 26.705px;
+  z-index: 16;
+}
+.user-profile {
+  position: absolute;
+  width: 89.021px;
+  height: 90px;
+  top: 0;
+  left: 0;
+  background: url(./assets/User_Images/basic.png)
+  no-repeat center;
+  background-size: cover;
+  z-index: 9;
+  border-radius: 100px;
+}
+
+.honorific {
+  color: #000000;
+  font-size: 20px;
+  position: relative;
+  bottom: -0.1em;  // 이 값을 조절하여 위치를 맞춥니다.
+}
+
+
+.logout-box {
+  position: absolute;
+  width: 133.531px;
+  height: 60px;
+  top: 15px;
+  left: 321.958px;
+  background: #ffffff;
+  border: 1px solid #e0e0e0;
+  z-index: 16;
+  border-radius: 10px;
+}
+.logout-box:hover {
+  background-color: #f1f1f1; /* 마우스를 올렸을 때의 배경색을 회색으로 변경합니다 */
+}
+.logout-image {
+  position: absolute;
+  width: 44.51px;
+  height: 45px;
+  top: 8px;
+  left: 4.936px;
+  background: url(./assets/images/logout.png)
+  no-repeat center;
+  background-size: cover;
+  z-index: 19;
+  overflow: hidden;
+}
+.log-out {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  position: absolute;
+  height: 21px;
+  top: 17px;
+  left: 55.381px;
+  color: #000000;
+  font-family: Plus Jakarta Sans, var(--default-font-family);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 28px;
+  text-align: left;
+  white-space: nowrap;
+  letter-spacing: -0.2px;
+  z-index: 18;
+}
+.user-name {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  position: absolute;
+  width: 77.151px;
+  height: 36px;
+  top: 21px;
+  left: 115.727px;
+  color: #14121e;
+  font-family: Plus Jakarta Sans, var(--default-font-family);
+  font-size: 25px;
+  font-weight: 600;
+  line-height: 24px;
+  text-align: left;
+  white-space: nowrap;
+  letter-spacing: -0.32px;
+  z-index: 10;
+}
+.my-info {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  position: absolute;
+  top: 66px;
+  left: 115.728px;
+  color: #bfbfbf;
+  font-family: Plus Jakarta Sans, var(--default-font-family);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 15px;
+  text-align: left;
+  white-space: nowrap;
+  letter-spacing: -0.2px;
+  z-index: 12;
+}
+.settings {
+  position: absolute;
+  top: 66px;
+  left: 169.14px;
+  cursor: pointer;
+  color: #bfbfbf;
+  font-family: Plus Jakarta Sans, var(--default-font-family);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 15px;
+  letter-spacing: -0.2px;
+  background: transparent;
+  border: none;
+  z-index: 13;
+}
+.account {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  position: absolute;
+  top: 66px;
+  left: 209.748px;
+  color: #bfbfbf;
+  font-family: Plus Jakarta Sans, var(--default-font-family);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 15px;
+  text-align: left;
+  white-space: nowrap;
+  letter-spacing: -0.2px;
+  z-index: 14;
+}
+.flex-login-buttom {
+  display: flex;
+  justify-content: center; /* 가로 중앙 */
+  top: 40px;
+  width: 430.267px;
+  height: 36px;
+  margin: 49.5px 0 0 40.06px;
+  z-index: 6;
+}
+
+
+.messenger {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  position: absolute;
+  width: 65.282px;
+  height: 36px;
+  top: 5px;
+  left: 0;
+  color: #14121e;
+  font-family: Plus Jakarta Sans, var(--default-font-family);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 21px;
+  text-align: left;
+  letter-spacing: -0.28px;
+  z-index: 3;
+}
+.activity-game {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  position: absolute;
+  height: 28.5px;
+  top: 5px;
+  left: 105.341px;
+  color: #14121e;
+  font-family: Plus Jakarta Sans, var(--default-font-family);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 21px;
+  text-align: left;
+  white-space: nowrap;
+  letter-spacing: -0.28px;
+  z-index: 4;
+}
+.friendly-match {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  position: absolute;
+  height: 28.5px;
+  top: 5px;
+  left: 241.839px;
+  color: #14121e;
+  font-family: Plus Jakarta Sans, var(--default-font-family);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 21px;
+  text-align: left;
+  white-space: nowrap;
+  letter-spacing: -0.28px;
+  z-index: 5;
+}
+.inquiry {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  position: absolute;
+  height: 28.5px;
+  top: 5px;
+  left: 378.338px;
+  color: #14121e;
+  font-family: Plus Jakarta Sans, var(--default-font-family);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 21px;
+  text-align: left;
+  white-space: nowrap;
+  letter-spacing: -0.28px;
+  z-index: 6;
+}
+.group-1 {
+  position: relative;
+  width: 500px;
+  height: 236px;
+  margin-top: 50px;
+  left: 50px;
+  background: url(./assets/images/mybox.png)
+  no-repeat center;
+  background-size: cover;
+}
+

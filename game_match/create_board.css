@@ -1,0 +1,177 @@
+.create-post-container {
+    max-width: 100%;
+    margin: 22px;
+    padding: 20px;
+    background-color: #f9f9f9;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.create-post-container h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #333;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.file-and-anonymous {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.file-upload {
+    flex: 1;
+}
+
+.anonymous-check {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+}
+
+.anonymous-check input {
+    margin-right: 5px;
+}
+
+.form-group input[type="text"]#postTitle,
+.form-group textarea#postContent {
+    width: 100%;
+    padding: 10px;
+    font-size: 16px;
+    border: 1px solid #ccc;
+    border-radius: 3px;
+    box-sizing: border-box;
+}
+
+.form-group textarea#postContent {
+    min-height: 300px;
+    max-height: 600px;
+    overflow-y: auto;
+    resize: none;
+}
+.button-container {
+    display: flex;
+    justify-content: center;
+    gap: 20px; /* 버튼 사이 간격 조정 */
+    margin-top: 20px;
+}
+
+.action-button {
+    padding: 10px 20px; /* 버튼 크기 조정 */
+    font-size: 16px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+/* 등록 버튼 색상 변경 */
+#submitPostBtn {
+    background-color: #4CAF50; /* 버튼 배경색: 녹색 */
+    color: white; /* 버튼 텍스트 색상: 흰색 */
+}
+
+#submitPostBtn:hover {
+    background-color: #45a049; /* 호버 시 배경색 변경 */
+}
+
+/* 취소 버튼 스타일 변경 (배경색 유지) */
+#cancelPostBtn {
+    color: black; /* 버튼 텍스트 색상: 흰색 */
+}
+
+#cancelPostBtn:hover {
+    opacity: 0.9; /* 호버 시 약간의 투명도 적용 */
+}
+
+
+.custom-upload-button {
+    padding: 5px 8px; /* 패딩을 조절하여 크기 조정 */
+    font-size: 12px;   /* 글꼴 크기 */
+    border-radius: 4px; /* 모서리를 둥글게 */
+    background-color: #007bff; /* 기본 배경색 */
+    color: white; /* 글자 색 */
+    border: none; /* 테두리 제거 */
+    cursor: pointer; /* 커서 모양을 포인터로 */
+    width: 10ch; /* '이미지 선택' 6글자에 맞춘 너비 */
+    text-align: center; /* 텍스트를 가운데 정렬 */
+    display: inline-block; /* 내용에 맞춰 크기 조절 */
+}
+
+
+.custom-upload-button:hover {
+    background-color: #0056b3; /* 호버 시 배경색 */
+}
+
+/* 드래그 앤 드롭 안내 문구 스타일 */
+.drag-and-drop-text {
+    color: #aaa;
+    text-align: center;
+    font-size: 14px;
+    padding: 30px 0;
+}
+
+/* 파일 목록을 감싸는 박스 스타일 */
+.file-list {
+    display: flex;
+    flex-direction: column;  /* 세로로 정렬 */
+    gap: 10px;  /* 각 항목 간의 간격 */
+    padding: 10px;
+    border: 2px dashed #ccc;  /* 드래그 앤 드롭을 위한 대시드 라인 */
+    border-radius: 5px;
+    background-color: #f9f9f9;
+    max-height: 300px; /* 필요에 따라 높이 조절 */
+    overflow-y: auto;
+    margin-top: 10px;
+    position: relative;
+}
+
+.file-list.dragging {
+    background-color: #e0f7fa; /* 드래그 시 배경색 변경 */
+    border-color: #0288d1; /* 드래그 시 테두리 색상 변경 */
+}
+
+/* 각 파일 항목을 박스 형태로 스타일링 */
+.file-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: #fff;
+    padding: 3px 5px;
+    border-radius: 5px;
+    border: 1px solid #ddd;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    min-height: 40px; /* 항목 높이 조정 */
+}
+
+.file-name {
+    margin-right: 10px;
+    flex-grow: 1;
+}
+
+.remove-file-button {
+    background-color: #f44336;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 5px 10px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.remove-file-button:hover {
+    background-color: #d32f2f;
+}
+
+
+

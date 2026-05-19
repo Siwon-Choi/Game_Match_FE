@@ -1,0 +1,108 @@
+.c-box {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    align-self: stretch;
+    flex-wrap: nowrap;
+    flex-shrink: 0;
+    position: relative;
+    top: 10px;
+    flex-direction: column; /* 추가 */
+}
+
+.c-head {
+    display: flex;
+    flex-direction: row;  /* 자식 요소들을 수평으로 나열 */
+    align-items: center;  /* 자식 요소들을 수직 중앙에 배치 */
+    justify-content: flex-start;  /* 자식 요소들을 수평 시작점에 배치 */
+}
+.chevron, .chevron-2 {
+    /* display: flex; 제거 */
+    align-items: center; /* 버튼 내의 텍스트를 수직 중앙에 배치 */
+    width: 30px;
+    position: relative;
+}
+button.chevron, button.chevron-2 {
+    border: none;        /* 테두리 제거 */
+    background: none;    /* 배경 제거 */
+    cursor: pointer;     /* 마우스 포인터를 손가락 모양으로 변경 */
+    outline: none;       /* 클릭 시 나타나는 테두리 제거 */
+}
+
+
+.may-text {
+    /* left: 10px; 제거 */
+    height: 29px;
+    color: #000000;
+    font-family: Inter, var(--default-font-family);
+    font-size: 20px;
+    font-weight: 900;
+    line-height: 29px;
+    text-align: center; /* 텍스트를 수평 중앙에 배치 */
+    white-space: nowrap;
+}
+
+.days {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex-wrap: nowrap;
+    flex-shrink: 0;
+    gap: -1px;
+    position: relative;
+    width: 380px;
+    z-index: 6;
+    overflow: hidden;
+}
+.row-wrapper {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+}
+
+.row {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+    flex-shrink: 0;
+    gap: -1px;
+    position: relative;
+    width: fit-content;
+}
+.cell.other-month {
+    color: #cbcaca;  // 색상 변경
+}
+
+
+.cell {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: nowrap;
+    flex-shrink: 0;
+    position: relative;
+    width: 50px;
+    height: 50px;
+    padding: 10px;
+}
+
+.cell.selected::before {
+    content: "";
+    display: block;
+    width: 70%;
+    height: 70%;
+    background-color: #8585fa;
+    border-radius: 50%;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: -1;
+}
+
+
+.cell.today {
+    color: #9be0cf;
+}

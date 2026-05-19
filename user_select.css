@@ -1,0 +1,469 @@
+:root {
+  --default-font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    Ubuntu, "Helvetica Neue", Helvetica, Arial, "PingFang SC",
+    "Hiragino Sans GB", "Microsoft Yahei UI", "Microsoft Yahei",
+    "Source Han Sans CN", sans-serif;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background: #edf3f8; /* 배경색을 main-container와 같이 설정 */
+  display: flex;
+  justify-content: center;
+  align-items: start;
+}
+
+.main-container {
+  position: relative;
+  margin-bottom: 50px;
+  font-size: 0px;
+  background: #edf3f8;
+  overflow: hidden;
+}
+
+.main-container,
+.main-container * {
+  box-sizing: border-box;
+}
+
+input,
+select,
+textarea,
+button {
+  outline: 0;
+}
+
+
+
+.gm {
+  display: block;
+  position: relative;
+  height: 38px;
+  margin: 6px 0 0 15px;
+  color: rgba(117, 105, 176, 0.63);
+  font-family: Knewave, var(--default-font-family);
+  font-size: 32px;
+  font-weight: 400;
+  line-height: 38px;
+  text-align: left;
+  white-space: nowrap;
+  z-index: 47;
+}
+.user {
+  display: block;
+  position: relative;
+  height: 49px;
+  margin: 7px 0 0 160px;
+  color: #000000;
+  font-family: Nico Moji, var(--default-font-family);
+  font-size: 40px;
+  font-weight: 400;
+  line-height: 49px;
+  text-align: left;
+  white-space: nowrap;
+  z-index: 1;
+  text-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
+}
+.rectangle {
+  position: relative;
+  width: 327px;
+  height: 40px;
+  margin: 14px 0 0 37px;
+  border: 1px solid #acb1c6;
+  z-index: 3;
+}
+.search-input {
+  position: absolute;
+  width: 327px;
+  height: 40px;
+  top: 0;
+  left: 0;
+  background: transparent;
+  border: none;
+  z-index: 7;
+  outline: none;
+}
+.rectangle-1 {
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  top: 0;
+  left: 286px;
+  background: #5179ef;
+  z-index: 5;
+}
+.group {
+  position: relative;
+  width: 22.837px;
+  height: 18.159px;
+  margin: 10.999px 0 0 4.528px;
+  background: url(assets/images/1810c8ec-c2ab-4ab6-9703-e119fc178c3b.png)
+    no-repeat center;
+  background-size: 100% 100%;
+  z-index: 6;
+}
+.search-user {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  position: absolute;
+  height: 17px;
+  top: 12px;
+  left: 16.35px;
+  color: #acb1c6;
+  font-family: Inter, var(--default-font-family);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 16.943px;
+  text-align: left;
+  white-space: nowrap;
+  z-index: 4;
+}
+.user-card-first {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  flex-wrap: nowrap;
+  gap: 12px;
+  position: relative;
+  width: 327px;
+  height: 60px;
+  margin: -10px 0 0 37px;
+  z-index: 8;
+}
+.user-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  flex-wrap: nowrap;
+  gap: 12px;
+  position: relative;
+  width: 327px;
+  height: 60px;
+  margin: 29px 0 0 37px;
+  z-index: 8;
+}
+.frame {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: nowrap;
+  flex-shrink: 0;
+  position: relative;
+  width: 327px;
+  z-index: 9;
+}
+.frame-2 {
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  flex-shrink: 0;
+  gap: 12px;
+  position: relative;
+  width: 111px;
+  z-index: 10;
+}
+.game-url {
+  flex-shrink: 0;
+  position: relative;
+  width: 48px;
+  height: 48px;
+  no-repeat: center;
+  background-size: cover;
+  z-index: 11;
+  border-radius: 100px;
+}
+.frame-3 {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  flex-wrap: nowrap;
+  flex-shrink: 0;
+  gap: 4px;
+  position: relative;
+  width: 51px;
+  z-index: 12;
+}
+.game-nickname {
+  flex-shrink: 0;
+  flex-basis: auto;
+  position: relative;
+  height: 24px;
+  color: #14121e;
+  font-family: Plus Jakarta Sans, var(--default-font-family);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 24px;
+  text-align: left;
+  white-space: nowrap;
+  letter-spacing: -0.32px;
+  z-index: 13;
+}
+.game-name {
+  flex-shrink: 0;
+  flex-basis: auto;
+  position: relative;
+  height: 18px;
+  color: #7c7c7c;
+  font-family: Plus Jakarta Sans, var(--default-font-family);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 18px;
+  text-align: left;
+  white-space: nowrap;
+  letter-spacing: -0.24px;
+  z-index: 14;
+}
+.group-4 {
+  flex-shrink: 0;
+  position: relative;
+  width: 59px;
+  height: 60px;
+  z-index: 15;
+  border-radius: 10px;
+}
+.rectangle-5 {
+  position: absolute;
+  width: 59px;
+  height: 60px;
+  top: 0;
+  left: 0;
+  background: #edf3f8;
+  z-index: 17;
+  border-radius: 10px;
+}
+.rectangle-6 {
+  position: absolute;
+  width: 39.333px;
+  height: 40px;
+  top: 50%;
+  left: 50%;
+  background: #dbe9f6;
+  transform: translate(-50%, -50%);
+  z-index: 18;
+  border-radius: 10px;
+  box-shadow: -4px -4px 4px 0 #ffffff;
+}
+.talk {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  position: absolute;
+  height: 24px;
+  top: calc(50% - 12px);
+  left: calc(50% - 14.75px);
+  color: #000000;
+  font-family: Plus Jakarta Sans, var(--default-font-family);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 24px;
+  text-align: left;
+  white-space: nowrap;
+  letter-spacing: -0.32px;
+  z-index: 19;
+}
+.vector {
+  flex-shrink: 0;
+  position: relative;
+  width: 263px;
+  height: 1px;
+  background: url(assets/images/8b5c1809-0d70-47ab-9695-08cff4a3a3a9.png)
+    no-repeat center;
+  background-size: cover;
+  z-index: 20;
+}
+
+.pic-a {
+  position: relative;
+  width: 33.689px;
+  height: 30px;
+  margin: 5.369px 0 0 234.83px;
+  background: url(./assets/images/2faff55bb1dbeb2001d521d79375a5515ca23f92.png)
+  no-repeat center;
+  background-size: cover;
+  z-index: 67;
+  top: -40px;
+  left: 90px;
+}
+
+
+
+.pagination-button {
+  width: 40px;
+  height: 30px;
+  background-color: white;
+}
+
+.pagination-button2 {
+  width: 40px;
+  height: 30px;
+}
+
+
+.pagination-container {
+  width: 100%;
+  text-align: center;
+  margin-top: 30px; /* 원하는 픽셀값으로 변경 */
+}
+
+
+.no-results {
+  color: red;
+  font-size: 16px;
+  text-align: center;
+  margin-top: 20px;
+  display: block; /* 텍스트를 보이도록 설정 */
+}
+
+/* Popup layout cleanup: keep the original colors, but center the popup
+   controls without relying on scattered relative offsets. */
+html,
+body {
+  min-height: 100%;
+  height: auto;
+  display: block;
+  background: #edf3f8;
+  overflow-x: hidden;
+}
+
+.new-container {
+  width: min(430px, calc(100vw - 32px));
+  margin: 0 auto;
+  padding: 28px 0 36px;
+}
+
+.main-container {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  overflow: visible;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.gm {
+  height: auto;
+  margin: 0;
+  font-size: 34px;
+  line-height: 1.1;
+  text-align: center;
+}
+
+.user {
+  height: auto;
+  margin: 18px 0 26px;
+  font-size: 42px;
+  line-height: 1;
+  text-align: center;
+}
+
+.rectangle {
+  width: min(360px, 100%);
+  height: 44px;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  background: #edf3f8;
+  border: 1px solid #acb1c6;
+}
+
+.search-input {
+  position: static;
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  padding: 0 10px;
+  color: #111111;
+  font-size: 16px;
+}
+
+.pic-a {
+  position: static;
+  flex: 0 0 44px;
+  width: 44px;
+  height: 36px;
+  margin: 0 4px 0 0;
+  border: 0;
+  border-left: 1px solid transparent;
+  background-color: #ffffff;
+  background-position: center;
+  background-size: 30px 28px;
+  cursor: pointer;
+}
+
+.pic-a:hover {
+  background-color: #f7f9ff;
+}
+
+.user-card-first,
+.user-card {
+  width: min(360px, 100%);
+  height: auto;
+  min-height: 60px;
+  margin: 18px auto 0;
+  align-items: stretch;
+}
+
+.user-card-first {
+  margin-top: 26px;
+}
+
+.frame {
+  width: 100%;
+}
+
+.frame-2 {
+  width: auto;
+  min-width: 0;
+}
+
+.frame-3 {
+  width: auto;
+  min-width: 0;
+}
+
+.game-nickname,
+.game-name {
+  max-width: 190px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#pagination-container {
+  width: min(360px, 100%);
+  margin: 28px auto 0;
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.pagination-button,
+.pagination-button2 {
+  min-width: 44px;
+  height: 34px;
+  padding: 0 8px;
+  border: 1px solid #8f8f8f;
+  border-radius: 4px;
+  background: #ffffff;
+  color: #000000;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.pagination-button:hover,
+.pagination-button2:hover {
+  background: #f4f4f4;
+}
+
+.no-results {
+  width: min(360px, 100%);
+  margin: 28px auto 0;
+  color: #555555;
+}

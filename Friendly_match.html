@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Popup Layout</title>
+  <link rel="stylesheet" href="Friendly_match.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Knewave:wght@400&display=swap" />
+</head>
+<body>
+<div class="popup-container">
+  <!-- 매칭 데이터 섹션 (처음부터 보이는 부분) -->
+  <div class="popup-section" id="matching-data">
+    <h2 id = "matching-data-text">MATCHING DATA</h2><!-- 매칭 정보 박스 -->
+    <div class="matching-info-box">
+      <div class="game-title-box">
+        <span class="game-title">Game Name</span>
+      </div>
+      <div class="matching-info" id="matching-info">
+        <!-- 기존 매칭 정보들 -->
+      </div>
+    </div>
+    <!-- 로스터 섹션 -->
+    <div class="roster-box" id="roster-box">
+
+    </div>
+
+
+    <!-- 신청 버튼 -->
+    <button class="apply-btn">신청</button>
+  </div>
+</div>
+<script src="config.js"></script>
+<script src="api-compat.js"></script>
+<script>
+  const BASE_URL = window.BASE_URL;
+
+  function fetchMatchingData(Id){
+    return fetch(`/friendly_match/match/${Id}`, {
+      method: 'GET',
+    })
+            .then(response => response.json())
+            .catch((error) => {
+              console.error('Error:', error);
+            });
+  }
+
+  function fetchRoster(Id) {
+    return fetch(`/friendly_match_Participation/participation/${Id}`, {
+      method: 'GET',
+    })
+            .then(response => response.json())
+            .catch((error) => {
+              console.error('Error:', error);
+            });
+  }
+
+  // 로스터 데이터를 받아와서 ul에 추가하는 함수
+  function populateMatchingData() {
+    const urlParams = new URLSearchParams(window.location.search);
+    const friendlyMatchId = urlParams.get('id');
+
+    fetchMatchingData(friendlyMatchId)
+            .then((matchData) => {
+              const matchingInfoElement = document.getElementById('matching-info');
+              const gameTitleElement = document.querySelector('.game-title'); // 🔹 getElementById 대신 querySelector 사용
+              const applyButton = document.querySelector('.apply-btn');
+
+              // 🔹 게임명 추가
+              gameTitleElement.textContent = matchData.game.name || '정보 없음';
+
+              if (applyButton) {
+                const isClosed = matchData.state === 1;
+                applyButton.disabled = isClosed;
+                applyButton.textContent = isClosed ? '모집 마감' : '신청';
+              }
+
+              // 🔹 기존 매칭 정보 삭제 후 새로 추가
+              matchingInfoElement.innerHTML = '';
+
+              // 🔹 현재까지 신청된 팀 수 가져오기
+              fetch(`/match/request/count?matchId=${friendlyMatchId}`)
+                      .then((response) => response.json())
+                      .then((teamCount) => {
+                        // 🔹 클럽 이름 가져오기
+                        fetch(`/friendly_match_Participation/group/${friendlyMatchId}`)
+                                .then((response) => response.text())
+                                .then((groupName) => {
+                                  const clubName = groupName || '없음';
+
+                                  const matchDetails = [
+                                    { label: 'Host', value: matchData.host.nickname || '정보 없음', isHost: true },
+                                    { label: 'Date', value: matchData.date || '정보 없음' },
+                                    { label: 'Sort', value: matchData.sort === 0 ? '팀전' : matchData.sort === 1 ? '개인전' : '정보 없음' },
+                                    { label: 'Time', value: matchData.time || '정보 없음' },
+                                    { label: 'State', value: matchData.state === 0 ? '모집 중' : matchData.state === 1 ? '모집 마감' : '정보 없음' },
+                                    { label: 'Club', value: clubName },
+                                    { label: 'Team Size', value: `${matchData.recruit}명` || '정보 없음' },
+                                    { label: 'Applied Teams', value: `${teamCount}팀` || '정보 없음' } // 🔹 신청된 팀 수 추가
+                                  ];
+
+                                  matchDetails.forEach((detail) => {
+                                    const infoItem = document.createElement('div');
+                                    infoItem.classList.add('info-item');
+
+                                    // 🔹 Host 클릭 시 팝업 띄우기
+                                    if (detail.isHost) {
+                                      infoItem.innerHTML = `<p><strong>${detail.label}:</strong> <a href="#" class="host-link">${detail.value}</a></p>`;
+                                      const hostLink = infoItem.querySelector('.host-link');
+                                      hostLink.addEventListener('click', (event) => {
+                                        event.preventDefault(); // 기본 동작 방지
+
+                                        const currentLeft = window.screenX;
+                                        const currentTop = window.screenY;
+
+                                        const popupUrl = `user_select.html?gameuser=${encodeURIComponent(matchData.host.id)}`;
+
+                                        window.open(
+                                                popupUrl,
+                                                'userPopup',
+                                                `width=500,height=700,scrollbars=yes,left=${currentLeft - window.outerWidth},top=${currentTop}`
+                                        );
+                                      });
+                                    } else {
+                                      infoItem.innerHTML = `<p><strong>${detail.label}:</strong> ${detail.value}</p>`;
+                                    }
+
+                                    matchingInfoElement.appendChild(infoItem);
+                                  });
+                                })
+                                .catch((error) => {
+                                  console.error('Error fetching club name:', error);
+                                });
+                      })
+                      .catch((error) => {
+                        console.error('Error fetching team count:', error);
+                      });
+            })
+            .catch((error) => {
+              console.error('Error fetching match data:', error);
+            });
+  }
+
+
+
+
+  function populateRoster() {
+    const urlParams = new URLSearchParams(window.location.search);
+    const friendlyMatchId = urlParams.get('id');
+
+    fetchMatchingData(friendlyMatchId).then(Data => {
+      const sort = Data.sort; // sort 값 확인 (0: 팀전, 1: 개인전)
+      const rosterBoxElement = document.getElementById('roster-box');
+      rosterBoxElement.innerHTML = ''; // 기존 내용을 초기화
+
+      const rosterTitle = document.createElement('h3');
+      rosterTitle.id = 'roster-text';
+      rosterTitle.textContent = 'Roster';
+      rosterBoxElement.appendChild(rosterTitle);
+
+      if (sort === 0) {
+        // 팀전인 경우, 두 개의 small roster box 생성
+        const rosterBoxInner = document.createElement('div');
+        rosterBoxInner.classList.add('roster-box-inner');
+
+        const homeRoster = createSmallRosterBox('Home', 'green');
+        const awayRoster = createSmallRosterBox('Away', 'blue');
+
+        rosterBoxInner.appendChild(homeRoster);
+        rosterBoxInner.appendChild(awayRoster);
+        rosterBoxElement.appendChild(rosterBoxInner);
+
+        // Home/Away 팀 나누기
+        const homeRosterList = homeRoster.querySelector('ul');
+        const awayRosterList = awayRoster.querySelector('ul');
+
+        // fetchRoster로 participation 데이터 가져오기
+        fetchRoster(friendlyMatchId)
+                .then((participationData) => {
+                  let hasClient = false; // client (Away 팀) 여부 추적
+
+                  participationData.forEach(participant => {
+                    const liElement = document.createElement('li');
+                    const linkElement = document.createElement('a');
+                    linkElement.href = '#'; // 기본 이동을 막기 위해 링크를 '#'로 설정
+                    linkElement.textContent = participant.gameUser.nickname;
+                    linkElement.onclick = (e) => {
+                      e.preventDefault(); // 기본 링크 클릭 동작 방지
+                      // 현재 창의 왼쪽에 팝업 위치 설정
+                      // 현재 창의 위치 가져오기
+                      const currentLeft = window.screenX;
+                      const currentTop = window.screenY;
+
+                      const popupUrl = `user_select.html?gameuser=${encodeURIComponent(participant.gameUser.id)}`;
+
+// 왼쪽으로 이동시키는 대신 browserGap 만큼 띄우기
+                      window.open(popupUrl, 'userPopup', `width=500,height=700,scrollbars=yes,left=${currentLeft - window.outerWidth},top=${currentTop}`);
+                    };
+                    liElement.appendChild(linkElement);
+
+                    // role에 따라 Home 또는 Away 리스트에 추가
+                    if (participant.role === 'host') {
+                      homeRosterList.appendChild(liElement);
+                    } else if (participant.role === 'client') {
+                      awayRosterList.appendChild(liElement);
+                      hasClient = true;
+                    }
+                  });
+
+                  // 클라이언트가 없으면 "?" 중앙에 표시
+                  if (!hasClient) {
+                    awayRosterList.style.display = 'none'; // 리스트 숨기기
+
+                    const noClientDiv = document.createElement('div');
+                    noClientDiv.textContent = '?';
+                    noClientDiv.style.display = 'flex';
+                    noClientDiv.style.justifyContent = 'center';
+                    noClientDiv.style.alignItems = 'center';
+                    noClientDiv.style.height = '100%'; // 박스의 전체 높이
+                    noClientDiv.style.width = '100%';  // 박스의 전체 너비
+                    noClientDiv.style.position = 'absolute'; // 박스 내에서 중앙 위치
+                    noClientDiv.style.top = '0';
+                    noClientDiv.style.left = '0';
+                    noClientDiv.style.fontSize = '24px';
+
+                    awayRoster.style.position = 'relative'; // 부모 박스를 relative로 설정
+                    awayRoster.appendChild(noClientDiv); // 중앙에 ? 추가
+                  }
+                })
+                .catch(error => {
+                  console.error('Error fetching roster data:', error);
+                });
+
+      } else if (sort === 1) {
+        // 개인전인 경우, 제목 없이 하나의 small roster box 생성
+        const singleRoster = createSmallRosterBoxWithoutTitle('red');
+        rosterBoxElement.appendChild(singleRoster);
+
+        const rosterList = singleRoster.querySelector('ul');
+
+        // fetchRoster로 모든 참가자 데이터 가져오기
+        fetchRoster(friendlyMatchId)
+                .then((participationData) => {
+                  if (participationData.length === 0) {
+                    // 참가자가 없으면 ?를 중앙에 표시
+                    rosterList.style.display = 'none'; // 리스트 숨기기
+
+                    const noPlayerDiv = document.createElement('div');
+                    noPlayerDiv.textContent = '?';
+                    noPlayerDiv.style.display = 'flex';
+                    noPlayerDiv.style.justifyContent = 'center';
+                    noPlayerDiv.style.alignItems = 'center';
+                    noPlayerDiv.style.height = '100%'; // 박스의 전체 높이
+                    noPlayerDiv.style.width = '100%';  // 박스의 전체 너비
+                    noPlayerDiv.style.position = 'absolute'; // 박스 내에서 중앙 위치
+                    noPlayerDiv.style.top = '0';
+                    noPlayerDiv.style.left = '0';
+                    noPlayerDiv.style.fontSize = '24px';
+
+                    singleRoster.style.position = 'relative'; // 부모 박스를 relative로 설정
+                    singleRoster.appendChild(noPlayerDiv); // 중앙에 ? 추가
+                  } else {
+                    // 참가자가 있으면 모든 참가자를 리스트에 추가
+                    participationData.forEach(player => {
+                      const liElement = document.createElement('li');
+                      const linkElement = document.createElement('a');
+                      linkElement.href = '#'; // 기본 이동을 막기 위해 링크를 '#'로 설정
+                      linkElement.textContent = player.gameUser.nickname;
+                      linkElement.onclick = (e) => {
+                        e.preventDefault(); // 기본 링크 클릭 동작 방지
+                        const popupUrl = `user_select.html?nickname=${encodeURIComponent(player.gameUser.nickname)}`;
+                        const popupOptions = 'width=600,height=400,left=100,top=100';
+                        window.open(popupUrl, 'userPopup', popupOptions); // 팝업 창 열기
+                      };
+                      liElement.appendChild(linkElement);
+                      rosterList.appendChild(liElement);
+                    });
+                  }
+                })
+                .catch(error => {
+                  console.error('Error fetching roster data:', error);
+                });
+      }
+    });
+  }
+
+
+
+  // small roster box를 생성하는 함수
+  function createSmallRosterBox(title, color) {
+    const rosterBox = document.createElement('div');
+    rosterBox.classList.add('small-roster-box');
+    rosterBox.innerHTML = `<h3 class="roster-font" style="color:${color}; text-align: center; margin-top: 0; margin-bottom: 10px;">${title}</h3><ul></ul>`;
+    return rosterBox;
+  }
+
+  // 제목 없는 small roster box를 생성하는 함수
+  function createSmallRosterBoxWithoutTitle(color) {
+    const rosterBox = document.createElement('div');
+    rosterBox.classList.add('small-roster-box');
+    rosterBox.innerHTML = `<ul></ul>`; // 제목 없이 목록만 추가
+    return rosterBox;
+  }
+
+
+
+  // 페이지 로드 시 로스터 채우기
+  document.addEventListener('DOMContentLoaded', function(){
+    populateMatchingData();
+    populateRoster();
+  });
+
+
+  // 신청 버튼 클릭 시 match_apply.html 팝업 열기
+  // 단, 로그인 된 상태 + 해당 게임의 유저 정보를 등록했어야 신청이 가능하다.
+  // 구조: getUserIdFromSession으로 userId를 가져오고
+  // fetch friendly_match/match/{}로 gameId를 가져온 후 (friendly_match 컨트롤러)
+  // userId가 없으면, 로그인이 안 된 상태로 간주
+  // 그리고 userId와 gameId를 조합해서 game_user를
+  // ${BASE_URL}/game_user/byUserAndGame?user_Id=${userId}&game_Id=${gameId} 이 정보로 확인을 한다. (game_user 컨트롤러)
+  document.querySelector('.apply-btn').addEventListener('click', async function () {
+    const urlParams = new URLSearchParams(window.location.search);
+    const matchId = urlParams.get('id');
+    try {
+      // 1. 세션에서 userId 가져오기
+      const userId = await getUserIdFromSession();
+      if (!userId) {
+        alert("로그인이 필요합니다.");
+        return;
+      }
+
+      // 2. matchId로 gameId 조회
+      const matchRes = await fetch(`${BASE_URL}/friendly_match/match/${matchId}`);
+      if (!matchRes.ok) {
+        alert("매치 정보를 불러오지 못했습니다.");
+        return;
+      }
+      const matchData = await matchRes.json();
+      if (matchData.state === 1) {
+        alert("모집이 마감된 경기입니다.");
+        return;
+      }
+      const gameId = matchData.game.id;
+
+      // 3. userId와 gameId로 game_user 확인
+      const gameUserRes = await fetch(`${BASE_URL}/game_user/byUserAndGame?user_Id=${userId}&game_Id=${gameId}`, {
+        credentials: 'include'
+      });
+
+      if (!gameUserRes.ok) {
+        alert("이 경기에 신청할 수 있는 유저 정보가 없습니다.");
+        return;
+      }
+
+      // 4. 모든 조건 통과 시 팝업 열기
+      const currentLeft = window.screenX;
+      const currentTop = window.screenY;
+      const popupUrl = `friendly_apply.html?id=${matchId}`;
+      window.open(popupUrl, '_blank', `width=500,height=700,scrollbars=yes,left=${currentLeft + window.outerWidth},top=${currentTop}`);
+
+    } catch (err) {
+      console.error("오류 발생:", err);
+      alert("신청 중 문제가 발생했습니다. 다시 시도해주세요.");
+    }
+  });
+
+  // 세션에서 userId를 가져오는 함수
+  // `${BASE_URL}/user`로 확인을 한다. (User 컨트롤러)
+  function getUserIdFromSession() {
+    return fetch(`${BASE_URL}/user`, {
+    method: 'GET',
+            credentials: 'include',
+  })
+  .then(response => {
+    if (!response.ok) {
+      throw new Error('유저 정보를 가져오는 데 실패했습니다.');
+    }
+    return response.json();
+  })
+          .then(data => {
+            return data.id;
+          })
+          .catch(error => {
+            console.error('오류 발생: ', error);
+            return null;
+          });
+  }
+
+
+
+</script>
+</body>
+</html>

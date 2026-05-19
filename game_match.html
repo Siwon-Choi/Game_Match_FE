@@ -1,0 +1,1131 @@
+<!DOCTYPE html>
+<!-- 현재 문서가 html5로 작성된 문서임을 알려줌-->
+<html lang="ko">
+<!-- 이 페이지가 한국어로 된 페이지임을 알려줌-->
+<head>
+    <script src="config.js"></script>
+<script src="api-compat.js?v=20260513-2"></script>
+    <!-- 메타데이터와 스타일시트를 정의 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta charset="UTF-8" />
+    <link rel="stylesheet" type="text/css" href="game_match/calendar.css">
+    <link rel="stylesheet" type="text/css" href="game_match/board.css">
+    <link rel="stylesheet" type="text/css" href="game_match.css?v=20260513-2">
+    <link rel="stylesheet" type="text/css" href="game_match/entry.css">
+    <link rel="stylesheet" type="text/css" href="game_match/create_board.css">
+    <link rel="stylesheet" type="text/css" href="game_match/my_match.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" />
+    <link rel="stylesheet" href="game_match/clock.css" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Knewave:wght@400&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend+Deca:wght@400&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hi+Melody&display=swap" />
+</head>
+<body>
+<div class="page-shell">
+    <div class="header-shell">
+        <div class="header">
+            <div class="header-brand-area">
+                <a href="index.html" class="brand-link">
+                    <span class="text-3">GM</span>
+                </a>
+                <div class="header-copy">
+                    <span class="header-eyebrow">Game Match Community</span>
+                    <strong class="header-title">등록된 게임 커뮤니티와 친선경기를 한 화면에서 관리하세요.</strong>
+                </div>
+            </div>
+            <div class="img">
+                <button type="button" class="pic" aria-label="등록된 게임 검색"></button>
+                <input type="text" class="text-4" placeholder="등록된 게임 이름을 검색하세요.">
+            </div>
+            <div class="header-utility">
+                <div class="wrapper">
+                    <span class="text">Game </span><span class="text-2">Manager</span>
+                </div>
+                <div class="header-utility-row">
+                    <div class="community-chip">
+                        <span class="community-chip-label">Current Community</span>
+                        <p class="game-manager" data-game-name=""></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="header-border"></div>
+        <div class="top-menu">
+            <a href="#" class="menuLink" onclick="toggleMenu(event)">
+                <img id="menuImg" src="assets/button/menu.png" alt="">
+                <span class="menu-link-label">메뉴</span>
+            </a>
+        </div>
+    </div>
+
+    <div id="menuWrapper" onclick="if (event.target === this) hideMenu()">
+        <div id="menu">
+            <div class="drawer-header">
+                <strong>빠른 메뉴</strong>
+                <button id="closeButton" type="button" onclick="hideMenu()">×</button>
+            </div>
+            <div class="drawer-section">
+                <p class="drawer-copy">현재 커뮤니티의 게시판, 친선, 내 친선경기를 빠르게 오갈 수 있습니다.</p>
+                <div class="drawer-links">
+                    <button type="button" class="drawer-link" onclick="updateUrlAndContent('/board', getCurrentGameName()); hideMenu();">게시판</button>
+                    <button type="button" class="drawer-link" onclick="updateUrlAndContent('/friendly-match', getCurrentGameName()); hideMenu();">친선</button>
+                    <button type="button" class="drawer-link" onclick="updateUrlAndContent('/my-match', getCurrentGameName()); hideMenu();">내 친선경기</button>
+                </div>
+            </div>
+            <div class="drawer-section drawer-games-section">
+                <div class="drawer-section-header">
+                    <strong>등록된 게임</strong>
+                    <span id="gameListCount" class="rail-badge">0</span>
+                </div>
+                <p class="drawer-copy">게임을 누르면 해당 커뮤니티로 이동합니다.</p>
+                <div id="gameCommunityList" class="game-community-list"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="main" id="main">
+        <section class="column-left">
+            <section class="community-hero">
+                <div class="community-hero-copy">
+                    <span class="community-eyebrow">Community</span>
+                    <h1 class="community-title"><span id="communityTitleName">커뮤니티</span></h1>
+                    <p class="community-description">게시판, 친선, 내 친선경기를 확인하는 커뮤니티 공간입니다.</p>
+                </div>
+            </section>
+
+            <section class="community-rail">
+                <section class="rail-card rail-card-menu">
+                    <div class="community-toolbar">
+                        <div class="menu">
+                            <div class="sub-group" data-path="/board">
+                                <span class="text-c">게시판</span>
+                            </div>
+                            <div class="sub-group" data-path="/friendly-match">
+                                <span class="text-c">친선</span>
+                            </div>
+                            <div class="sub-group" data-path="/my-match">
+                                <span class="text-c">내 친선경기</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </section>
+
+            <div id="contentArea" class="content-area"></div>
+        </section>
+
+        <aside class="column-right">
+            <div class="flexlogin"></div>
+
+            <section class="promo-card promo-card-primary">
+                <div class="promo-copy">
+                    <span class="promo-kicker">Spotlight</span>
+                    <strong>오늘의 커뮤니티 둘러보기</strong>
+                    <p>등록된 게임 커뮤니티를 빠르게 이동하면서 게시판과 친선경기 상태를 한 번에 확인하세요.</p>
+                </div>
+                <div class="img-6"></div>
+            </section>
+
+            <div class="box-5">
+                <div class="box-5-header">
+                    <span class="text-1c">유저 검색</span>
+                    <p class="user-search-description">닉네임으로 유저 프로필을 빠르게 확인할 수 있습니다.</p>
+                </div>
+                <div class="pic-9">
+                    <input type="text" class="text-1e" placeholder="유저명을 입력하세요.">
+                    <button id="pic-a" class="pic-a" type="button" onclick="openWindow(document.querySelector('.text-1e').value)" aria-label="유저 검색"></button>
+                </div>
+            </div>
+
+            <section class="promo-card promo-card-secondary">
+                <div class="promo-copy">
+                    <span class="promo-kicker">Community Feed</span>
+                    <strong>등록된 게임 둘러보기</strong>
+                    <p>왼쪽 게임 목록에서 원하는 타이틀을 골라 커뮤니티, 게시판, 친선경기 화면으로 바로 이동할 수 있습니다.</p>
+                </div>
+                <div class="pic-c"></div>
+            </section>
+        </aside>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-inner">
+            <div class="footer-brand-block">
+                <span class="footer-brand">GM</span>
+                <span class="footer-brand-copy">Game Match</span>
+            </div>
+            <div class="footer-copy">
+                <strong>Game Match Community</strong>
+                <p>등록된 게임 커뮤니티, 게시판, 친선경기 매칭을 하나의 흐름으로 연결하는 허브입니다.</p>
+            </div>
+            <div class="footer-meta">
+                <span>© 2026 Game Match. All rights reserved.</span>
+                <span>Community board, friendly match, profile and club management.</span>
+            </div>
+        </div>
+    </footer>
+</div>
+<div id="game-profile-modal" class="game-profile-modal" aria-hidden="true">
+    <div class="game-profile-modal-backdrop" onclick="closeProfileModal()"></div>
+    <div class="game-profile-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="game-profile-modal-title">
+        <button type="button" class="game-profile-modal-close" onclick="closeProfileModal()" aria-label="닫기">×</button>
+        <h3 id="game-profile-modal-title" class="game-profile-modal-title"></h3>
+        <div id="game-profile-modal-body" class="game-profile-modal-body"></div>
+        <div id="game-profile-modal-footer" class="game-profile-modal-footer"></div>
+    </div>
+</div>
+<script src="game_match/calendar.js"></script>
+<script src="game_match/friendly_match.js?v=20260513-2"></script>
+<script src="game_match/clock.js"></script>
+<script src="game_match/entry.js"></script>
+<script src="game_match/board.js"></script>
+<script src="game_match/create_board.js"></script>
+<script src="game_match/my_match.js"></script>
+<script>
+    const BASE_URL = window.BASE_URL;
+    let currentUserInfo = null;
+    let currentGameInfo = null;
+    let currentGameUserInfo = null;
+    let registeredGamesCache = [];
+
+    function escapeHtml(value) {
+        return String(value ?? '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+    }
+
+    function getParameterByName(name) {
+        name = name.replace(/[\[]/, "\\[").replace(/[\]]/, "\\]");
+        var regex = new RegExp("[\\?&]" + name + "=([^&#]*)"),
+            results = regex.exec(location.search);
+        return results === null ? "" : decodeURIComponent(results[1].replace(/\+/g, " "));
+    }
+
+    function getCurrentGameName() {
+        const urlParams = new URLSearchParams(window.location.search);
+        const gameNameFromUrl = urlParams.get('name');
+        if (gameNameFromUrl) {
+            return gameNameFromUrl;
+        }
+
+        const gameManagerElement = document.querySelector('.game-manager');
+        if (!gameManagerElement) {
+            return '';
+        }
+
+        return gameManagerElement.dataset.gameName || '';
+    }
+
+    function syncCurrentGameContext() {
+        const gameName = getParameterByName('name').trim();
+        const communityChip = document.querySelector('.game-manager');
+        const communityTitle = document.getElementById('communityTitleName');
+        const displayName = gameName || '게임을 선택하세요';
+
+        if (communityChip) {
+            communityChip.dataset.gameName = gameName;
+            communityChip.textContent = displayName;
+        }
+
+        if (communityTitle) {
+            communityTitle.textContent = gameName ? `${gameName} 커뮤니티` : '커뮤니티를 선택하세요';
+        }
+
+        document.title = gameName ? `${gameName} Community | Game Match` : 'Game Match Community';
+    }
+
+    function resolveGameImageUrl(url) {
+        if (!url) {
+            return '';
+        }
+
+        const trimmedUrl = String(url).trim();
+        if (!trimmedUrl) {
+            return '';
+        }
+
+        if (/^(https?:)?\/\//i.test(trimmedUrl) || trimmedUrl.startsWith('data:')) {
+            return trimmedUrl;
+        }
+
+        if (trimmedUrl.includes('/')) {
+            return encodeURI(trimmedUrl);
+        }
+
+        const fileName = /\.[a-z0-9]+$/i.test(trimmedUrl) ? trimmedUrl : `${trimmedUrl}.png`;
+        return `assets/images/${encodeURIComponent(fileName)}`;
+    }
+
+    function normalizeGameKeyword(value) {
+        return String(value ?? '').trim().toLowerCase();
+    }
+
+    function navigateToGameCommunity(gameName) {
+        if (!gameName) {
+            return;
+        }
+
+        window.location.href = `game_match.html?name=${encodeURIComponent(gameName)}&page=1&size=10#/board`;
+    }
+
+    function renderGameCommunityList(games, keyword = '') {
+        const gameList = document.getElementById('gameCommunityList');
+        const gameListCount = document.getElementById('gameListCount');
+
+        if (!gameList || !gameListCount) {
+            return;
+        }
+
+        gameList.innerHTML = '';
+        const totalCount = registeredGamesCache.length;
+        gameListCount.textContent = totalCount ? `${games.length}/${totalCount}` : '0';
+
+        if (!games.length) {
+            const emptyState = document.createElement('p');
+            emptyState.className = 'game-community-empty';
+            emptyState.textContent = keyword
+                ? '조건에 맞는 게임이 없습니다.'
+                : '등록된 게임이 없습니다.';
+            gameList.appendChild(emptyState);
+            return;
+        }
+
+        const currentGameName = getCurrentGameName();
+
+        games.forEach(game => {
+            const item = document.createElement('button');
+            item.type = 'button';
+            item.className = 'game-community-item';
+
+            if (game.name === currentGameName) {
+                item.classList.add('current');
+            }
+
+            const thumb = document.createElement('span');
+            thumb.className = 'game-community-thumb';
+            const imageUrl = resolveGameImageUrl(game.url);
+            if (imageUrl) {
+                thumb.style.backgroundImage = `url("${imageUrl}")`;
+            } else {
+                thumb.classList.add('no-image');
+            }
+
+            const copy = document.createElement('span');
+            copy.className = 'game-community-copy';
+
+            const title = document.createElement('strong');
+            title.textContent = game.name;
+
+            const meta = document.createElement('span');
+            meta.textContent = game.name === currentGameName
+                ? '현재 보고 있는 커뮤니티'
+                : '커뮤니티로 이동';
+
+            const arrow = document.createElement('span');
+            arrow.className = 'game-community-arrow';
+            arrow.textContent = '›';
+
+            copy.appendChild(title);
+            copy.appendChild(meta);
+            item.appendChild(thumb);
+            item.appendChild(copy);
+            item.appendChild(arrow);
+            item.addEventListener('click', () => navigateToGameCommunity(game.name));
+
+            gameList.appendChild(item);
+        });
+    }
+
+    function filterRegisteredGames(keyword = '') {
+        const normalizedKeyword = normalizeGameKeyword(keyword);
+
+        if (!normalizedKeyword) {
+            renderGameCommunityList(registeredGamesCache);
+            return;
+        }
+
+        const filteredGames = registeredGamesCache.filter(game =>
+            normalizeGameKeyword(game.name).includes(normalizedKeyword)
+        );
+
+        renderGameCommunityList(filteredGames, keyword);
+    }
+
+    async function loadRegisteredGames() {
+        try {
+            const response = await fetch(`${BASE_URL}/games/all`, {
+                method: 'GET',
+                credentials: 'include',
+            });
+
+            if (!response.ok) {
+                throw new Error('게임 목록을 불러오지 못했습니다.');
+            }
+
+            registeredGamesCache = (await response.json()).slice().sort((a, b) =>
+                String(a.name ?? '').localeCompare(String(b.name ?? ''), 'ko')
+            );
+            filterRegisteredGames(document.querySelector('.text-4')?.value || '');
+        } catch (error) {
+            console.error(error);
+            renderGameCommunityList([], '');
+        }
+    }
+
+    function performGameSearch() {
+        const searchInput = document.querySelector('.text-4');
+        if (!searchInput) {
+            return;
+        }
+
+        const keyword = searchInput.value.trim();
+        filterRegisteredGames(keyword);
+
+        if (!keyword) {
+            return;
+        }
+
+        const exactMatch = registeredGamesCache.find(game =>
+            normalizeGameKeyword(game.name) === normalizeGameKeyword(keyword)
+        );
+
+        if (exactMatch) {
+            navigateToGameCommunity(exactMatch.name);
+        }
+    }
+
+    function setupGameSearch() {
+        const searchInput = document.querySelector('.text-4');
+        const searchButton = document.querySelector('.pic');
+
+        if (!searchInput || !searchButton) {
+            return;
+        }
+
+        searchInput.addEventListener('input', () => {
+            filterRegisteredGames(searchInput.value);
+        });
+
+        searchInput.addEventListener('keydown', event => {
+            if (event.key === 'Enter') {
+                event.preventDefault();
+                performGameSearch();
+            }
+        });
+
+        searchButton.addEventListener('click', performGameSearch);
+    }
+
+    window.onload = function() {
+        if (!window.location.hash) {
+            window.location.hash = '#board';
+        }
+        syncCurrentGameContext();
+    };
+
+
+    var subGroups = document.querySelectorAll('.sub-group');
+
+    // 각 sub-group 요소에 클릭 이벤트 리스너를 추가합니다.
+    subGroups.forEach(function(subGroup) {
+        subGroup.addEventListener('click', function() {
+            // 클릭한 sub-group에 'active' 클래스를 추가합니다.
+            this.classList.add('active');
+            // 다른 sub-group 요소들의 'active' 클래스를 제거합니다.
+            subGroups.forEach(function(otherSubGroup) {
+                if (otherSubGroup !== this) {
+                    otherSubGroup.classList.remove('active');
+                }
+            }, this);
+        });
+    });
+
+
+    function isLoggedIn() {
+        return fetch(`${BASE_URL}/isLoggedIn`, {
+            method: 'GET',
+            credentials: 'include',
+        })
+            .then(response => {
+                if (!response.ok) {
+                    console.error('로그인 상태 확인 실패');
+                    throw new Error('서버 오류');
+                }
+                return response.json();
+            })
+            .then(data => {
+                return data.loggedIn;  // data의 loggedIn 프로퍼티 값을 반환
+            })
+            .catch(error => {
+                console.error('오류 발생: ', error);
+                return false;
+            });
+    }
+
+    function getUserInfo() {
+        return isLoggedIn()
+            .then(isLoggedIn => {
+                if (!isLoggedIn) {
+                    console.error('로그인이 필요합니다.');
+                    return null;
+                }
+
+                return fetch(`${BASE_URL}/user`, {
+                    method: 'GET',
+                    credentials: 'include',
+                })
+                    .then(response => {
+                        if (!response.ok) {
+                            console.error('유저 정보를 가져오는데 실패했습니다.');
+                            throw new Error('서버 오류');
+                        }
+                        return response.json();
+                    })
+                    .catch(error => {
+                        console.error('오류 발생: ', error);
+                        return null;
+                    });
+            });
+    }
+    async function getGameByName() {
+        const gameName = getCurrentGameName();
+
+        if (!gameName) {
+            console.error("게임 이름이 URL에 없습니다.");
+            return null;  // 오류가 발생한 경우 null 반환
+        }
+
+        // 게임 정보 가져오기
+        const gameResponse = await fetch(`${BASE_URL}/games/page/${encodeURIComponent(gameName)}`, {
+            method: 'GET',
+            credentials: 'include',
+        });
+
+        if (gameResponse.ok) {
+            return await gameResponse.json();
+        } else {
+            console.error("게임 정보를 가져오는 데 실패했습니다.");
+            return null;
+        }
+    }
+    async function getGameUserByUserIdAndGameId(userId, gameId) {
+        const gameUserResponse = await fetch(`${BASE_URL}/game_user/byUserAndGame?user_Id=${userId}&game_Id=${gameId}`, {
+            method: 'GET',
+            credentials: 'include',
+        });
+
+        if (gameUserResponse.ok) {
+            return await gameUserResponse.json();
+        } else {
+            console.warn("game_user 정보를 가져오지 못했습니다.");
+            return null;
+        }
+    }
+
+    function openProfileModal(title, bodyHtml, footerHtml = '') {
+        const modal = document.getElementById('game-profile-modal');
+        document.getElementById('game-profile-modal-title').textContent = title;
+        document.getElementById('game-profile-modal-body').innerHTML = bodyHtml;
+        document.getElementById('game-profile-modal-footer').innerHTML = footerHtml;
+        modal.classList.add('show');
+        modal.setAttribute('aria-hidden', 'false');
+        document.body.classList.add('modal-open');
+    }
+
+    function closeProfileModal() {
+        const modal = document.getElementById('game-profile-modal');
+        modal.classList.remove('show');
+        modal.setAttribute('aria-hidden', 'true');
+        document.body.classList.remove('modal-open');
+    }
+
+    function renderProfileName(showingUserInfo) {
+        const nicknameElement = document.querySelector('.nickname');
+        if (!nicknameElement || !currentUserInfo) {
+            return;
+        }
+
+        const displayName = showingUserInfo
+            ? currentUserInfo.name
+            : (currentGameUserInfo ? currentGameUserInfo.nickname : '추가하기');
+
+        nicknameElement.textContent = displayName;
+        nicknameElement.classList.toggle('nickname-empty', !showingUserInfo && !currentGameUserInfo);
+        nicknameElement.onclick = !showingUserInfo && !currentGameUserInfo ? openGameProfileModal : null;
+        nicknameElement.title = !showingUserInfo && !currentGameUserInfo ? '클릭해서 게임 프로필을 등록하세요.' : '';
+    }
+
+    function openMyInfoModal() {
+        if (!currentUserInfo || !currentGameInfo) {
+            return;
+        }
+
+        const nickname = currentGameUserInfo ? currentGameUserInfo.nickname : '미등록';
+        const clubName = currentGameUserInfo && currentGameUserInfo.groupName
+            ? currentGameUserInfo.groupName
+            : '클럽 없음';
+
+        openProfileModal(
+            '내 정보',
+            `
+                <div class="profile-summary-grid">
+                    <div class="profile-summary-item">
+                        <span class="profile-summary-label">회원명</span>
+                        <strong>${escapeHtml(currentUserInfo.name)}</strong>
+                    </div>
+                    <div class="profile-summary-item">
+                        <span class="profile-summary-label">현재 게임</span>
+                        <strong>${escapeHtml(currentGameInfo.name)}</strong>
+                    </div>
+                    <div class="profile-summary-item">
+                        <span class="profile-summary-label">게임 닉네임</span>
+                        <strong>${escapeHtml(nickname)}</strong>
+                    </div>
+                    <div class="profile-summary-item">
+                        <span class="profile-summary-label">클럽</span>
+                        <strong>${escapeHtml(clubName)}</strong>
+                    </div>
+                </div>
+            `,
+            `
+                <button type="button" class="profile-modal-secondary" onclick="closeProfileModal()">닫기</button>
+                <button type="button" class="profile-modal-primary" onclick="openGameProfileModal()">
+                    ${currentGameUserInfo ? '프로필 수정' : '프로필 등록'}
+                </button>
+            `
+        );
+    }
+
+    function openGameProfileModal() {
+        if (!currentGameInfo) {
+            return;
+        }
+
+        openProfileModal(
+            currentGameUserInfo ? '게임 프로필 수정' : '게임 프로필 등록',
+            `
+                <div class="profile-form-field">
+                    <label for="game-profile-game-name">게임</label>
+                    <input id="game-profile-game-name" type="text" value="${escapeHtml(currentGameInfo.name)}" disabled />
+                </div>
+                <div class="profile-form-field">
+                    <label for="game-profile-nickname">게임 닉네임</label>
+                    <input
+                        id="game-profile-nickname"
+                        type="text"
+                        maxlength="30"
+                        value="${escapeHtml(currentGameUserInfo ? currentGameUserInfo.nickname : '')}"
+                        placeholder="게임에서 사용할 닉네임을 입력하세요."
+                    />
+                    <p class="profile-help-text">현재 게임에서 중복되지 않는 닉네임이어야 합니다.</p>
+                    <p id="game-profile-error" class="profile-error-message"></p>
+                </div>
+            `,
+            `
+                <button type="button" class="profile-modal-secondary" onclick="closeProfileModal()">취소</button>
+                <button type="button" class="profile-modal-primary" onclick="submitGameProfile()">저장</button>
+            `
+        );
+
+        setTimeout(() => {
+            const nicknameInput = document.getElementById('game-profile-nickname');
+            if (nicknameInput) {
+                nicknameInput.focus();
+                nicknameInput.select();
+            }
+        }, 0);
+    }
+
+    async function fetchGameUserById(gameUserId) {
+        const response = await fetch(`${BASE_URL}/game_user/id?id=${gameUserId}`, {
+            method: 'GET',
+            credentials: 'include',
+        });
+
+        if (!response.ok) {
+            throw new Error('게임 유저 정보를 불러오지 못했습니다.');
+        }
+
+        return response.json();
+    }
+
+    async function openClubModal() {
+        if (!currentGameInfo) {
+            return;
+        }
+
+        if (!currentGameUserInfo) {
+            openProfileModal(
+                '클럽',
+                '<p class="profile-empty-text">게임 프로필을 등록해야 클럽 정보를 확인할 수 있습니다.</p>',
+                `
+                    <button type="button" class="profile-modal-secondary" onclick="closeProfileModal()">닫기</button>
+                    <button type="button" class="profile-modal-primary" onclick="openGameProfileModal()">프로필 등록</button>
+                `
+            );
+            return;
+        }
+
+        if (!currentGameUserInfo.groupId) {
+            openProfileModal(
+                '클럽',
+                '<p class="profile-empty-text">현재 소속된 클럽이 없습니다.</p>',
+                '<button type="button" class="profile-modal-secondary" onclick="closeProfileModal()">닫기</button>'
+            );
+            return;
+        }
+
+        openProfileModal('클럽', '<p class="profile-loading-text">클럽 정보를 불러오는 중입니다...</p>');
+
+        try {
+            const response = await fetch(`${BASE_URL}/game_user/byGroupId?id=${currentGameUserInfo.groupId}`, {
+                method: 'GET',
+                credentials: 'include',
+            });
+
+            if (!response.ok) {
+                throw new Error('클럽 정보를 불러오지 못했습니다.');
+            }
+
+            const memberIds = await response.json();
+            const members = await Promise.all(
+                memberIds.map(memberId => fetchGameUserById(memberId).catch(() => null))
+            );
+
+            const memberItems = members
+                .filter(member => member)
+                .map(member => `
+                    <li>
+                        <strong>${escapeHtml(member.nickname)}</strong>
+                        <span>${escapeHtml(member.user && member.user.name ? member.user.name : '')}</span>
+                    </li>
+                `)
+                .join('');
+
+            openProfileModal(
+                '클럽',
+                `
+                    <div class="profile-summary-grid">
+                        <div class="profile-summary-item">
+                            <span class="profile-summary-label">게임</span>
+                            <strong>${escapeHtml(currentGameInfo.name)}</strong>
+                        </div>
+                        <div class="profile-summary-item">
+                            <span class="profile-summary-label">클럽명</span>
+                            <strong>${escapeHtml(currentGameUserInfo.groupName || '이름 없음')}</strong>
+                        </div>
+                    </div>
+                    <div class="club-member-section">
+                        <span class="profile-summary-label">클럽 멤버</span>
+                        <ul class="club-member-list">
+                            ${memberItems || '<li class="club-member-empty">표시할 멤버가 없습니다.</li>'}
+                        </ul>
+                    </div>
+                `,
+                '<button type="button" class="profile-modal-secondary" onclick="closeProfileModal()">닫기</button>'
+            );
+        } catch (error) {
+            openProfileModal(
+                '클럽',
+                `<p class="profile-error-message visible">${escapeHtml(error.message || '클럽 정보를 불러오지 못했습니다.')}</p>`,
+                '<button type="button" class="profile-modal-secondary" onclick="closeProfileModal()">닫기</button>'
+            );
+        }
+    }
+
+    async function submitGameProfile() {
+        const nicknameInput = document.getElementById('game-profile-nickname');
+        const errorElement = document.getElementById('game-profile-error');
+
+        if (!nicknameInput || !currentGameInfo) {
+            return;
+        }
+
+        const nickname = nicknameInput.value.trim();
+        if (!nickname) {
+            errorElement.textContent = '게임 닉네임을 입력해주세요.';
+            return;
+        }
+
+        errorElement.textContent = '';
+
+        const response = await fetch(
+            currentGameUserInfo ? `${BASE_URL}/game-users/${currentGameUserInfo.id}` : `${BASE_URL}/game_user`,
+            {
+            method: currentGameUserInfo ? 'PATCH' : 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            credentials: 'include',
+            body: JSON.stringify(currentGameUserInfo
+                ? {
+                    nickname,
+                    groupId: currentGameUserInfo.groupId ?? null,
+                }
+                : {
+                    gameId: currentGameInfo.id,
+                    nickname,
+                    groupId: null,
+                }),
+            }
+        );
+
+        if (!response.ok) {
+            const errorMessage = await response.text();
+            errorElement.textContent = errorMessage || '게임 프로필 저장에 실패했습니다.';
+            return;
+        }
+
+        currentGameUserInfo = await response.json();
+        closeProfileModal();
+        await updateUI();
+    }
+
+    // 회전 애니메이션과 텍스트 변경을 처리하는 함수
+    function applyFlipEffect(element, updateContentCallback) {
+        const button = document.querySelector('.change-button'); // 버튼 요소
+        // 회전 클래스 추가
+        element.classList.add('flip');
+
+        // 애니메이션 중간 시점에 업데이트
+        setTimeout(() => {
+            updateContentCallback(); // 내용 업데이트
+        }, 1000); // 중간 시점 (애니메이션이 2초일 때)
+
+        // 애니메이션 끝나고 클래스 제거
+        setTimeout(() => {
+            button.disabled = false;
+            element.classList.remove('flip');
+        }, 2000); // 애니메이션 종료 시점
+    }
+
+    async function updateUI() {
+        var flexlogin = document.querySelector('.flexlogin');
+        const loggedIn = await isLoggedIn();
+        let showingUserInfo = false; // 처음에는 nickname 먼저 표시
+
+        if (loggedIn) {
+            const userInfo = await getUserInfo();
+            const game = await getGameByName();
+
+            if (!game) {
+                console.error("해당 게임을 찾을 수 없습니다.");
+                return;
+            }
+
+            let gameUser = await getGameUserByUserIdAndGameId(userInfo.id, game.id);
+            currentUserInfo = userInfo;
+            currentGameInfo = game;
+            currentGameUserInfo = gameUser;
+
+
+            flexlogin.innerHTML = `
+<div class="pic-10">
+  <div class="flex-login">
+    <div class="profile-main">
+      <div class="user-profile"></div>
+      <div class="profile-copy">
+        <span class="user-name">
+            <span class="nickname"></span><span class="honorific">님</span>
+        </span>
+        <div class="profile-actions">
+          <button type="button" class="my-info">내 정보</button>
+          <button type="button" class="settings">프로필</button>
+          <button type="button" class="account">클럽</button>
+          <button type="button" class="change-button" title="회원 프로필과 게임 프로필을 전환합니다.">전환</button>
+        </div>
+      </div>
+    </div>
+    <div class="profile-side">
+      <div class="logout-box">
+        <div class="logout-image"></div>
+        <span class="log-out">로그아웃</span>
+      </div>
+    </div>
+  </div>
+</div>
+        `;
+
+            // 사용자 프로필 이미지 처리
+            const userProfile = document.querySelector('.user-profile');
+            userProfile.style.backgroundImage = userInfo.profile
+                ? `url(assets/User_Images/${userInfo.profile})`
+                : 'url(assets/User_Images/basic.png)';
+            renderProfileName(showingUserInfo);
+
+            // 로그아웃 이벤트 처리
+            document.querySelector('.logout-box').addEventListener('click', logout);
+            document.querySelector('.my-info').addEventListener('click', openMyInfoModal);
+            document.querySelector('.settings').addEventListener('click', openGameProfileModal);
+            document.querySelector('.account').addEventListener('click', openClubModal);
+
+                // Change 버튼 클릭 시
+// Change 버튼 클릭 시
+            document.querySelector('.change-button').addEventListener('click', () => {
+                const groupElement = document.querySelector('.pic-10');
+                const button = document.querySelector('.change-button'); // 버튼 요소
+                // 버튼 비활성화
+                button.disabled = true;
+                applyFlipEffect(groupElement, () => {
+                    showingUserInfo = !showingUserInfo;
+                    renderProfileName(showingUserInfo);
+                });
+            });
+        } else {
+            currentUserInfo = null;
+            currentGameInfo = null;
+            currentGameUserInfo = null;
+            flexlogin.innerHTML = `
+          <div class="pic-4">
+            <span class="text-5">Game Manager를 로그인하여 이용해보세요.</span>
+            <div class="box-2">
+              <a href="login.html">
+                <button class="section"><span class="text-6">For GM</span></button>
+              </a>
+              <button class="section-2">
+                <span class="kakao">
+                  <div class="kakao-logo"></div>
+                  <div class="large-container">
+                    <span class="label">카카오 로그인</span>
+                  </div>
+                </span>
+              </button>
+            </div>
+            <div class="group">
+              <a href="#" class="text-8">회원가입</a>
+              <a href="#" class="text-9">아이디 찾기</a>
+              <a href="#" class="text-a">비밀번호 찾기</a>
+            </div>
+          </div>
+        `;
+        }
+    }
+
+
+
+
+
+
+
+
+    updateUI();
+
+    // 로그인 상태를 확인하는 함수
+    // 실제 구현에서는 서버에 로그인 상태를 확인하는 요청을 보내야 할 수 있습니다.
+
+    // 모든 sub-group 요소를 가져옵니다.
+
+    async function logout() {
+        try {
+            const response = await fetch(`${BASE_URL}/logout`, {
+                method: 'POST',
+                credentials: 'include',  // 쿠키를 포함시킵니다.
+            });
+
+            if (!response.ok) {
+                throw new Error('Logout failed');
+            }
+
+            // 로그아웃 성공 후 UI 업데이트
+            window.location.reload();
+        } catch (error) {
+            console.error('Error:', error);
+        }
+    }
+
+    sessionStorage.setItem('prevUrl', window.location.href);
+
+    function toggleMenu(event) {
+        event.preventDefault();
+        var menuWrapper = document.getElementById('menuWrapper');
+        if (menuWrapper.classList.contains('show')) {
+            hideMenu();
+        } else {
+            showMenu();
+        }
+    }
+
+    function showMenu() {
+        var menuWrapper = document.getElementById('menuWrapper');
+        var menu = document.getElementById('menu');
+        menuWrapper.classList.add('show');
+        menu.classList.add('show');
+        document.body.classList.add('menu-open');
+    }
+
+    function hideMenu() {
+        document.getElementById('menuWrapper').classList.remove('show');
+        document.getElementById('menu').classList.remove('show');
+        document.body.classList.remove('menu-open');
+    }
+
+    function openWindow(searchInput) {
+        var w = 650; // 팝업 창의 너비
+        var h = 850; // 팝업 창의 높이
+
+        // 화면 중앙에 위치시키기 위한 좌표 계산
+        var left = (screen.width/2)-(w/2);
+        var top = (screen.height/2)-(h/2);
+
+        top = top - 50;
+
+        // 검색어를 URL에 포함시킴
+        var url = 'user_select.html';
+        if (searchInput) {
+            url += '?search=' + encodeURIComponent(searchInput);
+        }
+
+        window.open(url, 'newWindow', 'width=' + w + ', height=' + h + ', top=' + top + ', left=' + left);
+    }
+    document.addEventListener("DOMContentLoaded", function() {
+        clearAll();
+        setupGameSearch();
+        loadRegisteredGames();
+        var menuItems = document.querySelectorAll('.sub-group');
+        var contentArea = document.getElementById('contentArea');
+
+        function loadContent(path)
+        {
+            const searchParams = new URLSearchParams(window.location.search);
+            const postId = searchParams.get("postId");
+
+            if (postId && path === '/board') {
+                fetchPostDetails(postId);
+                return;
+            }
+
+            switch (path) {
+                case '/board':
+                    contentArea.innerHTML = '<div id="boardContent"></div>';
+                    boardFunction();
+                    break;
+                //case '/party-recruit':
+                   // contentArea.innerHTML = '파티 구인';
+                    //break;
+                case '/friendly-match':
+                    contentArea.innerHTML = `
+                    <div id="friendly-match_Content"></div>`;
+                    matchFunction();
+                    calendarFunction();
+                    clockFunction();
+                    entryFunction();
+                    break;
+                case '/my-match':
+                    contentArea.innerHTML = '<div id="my-match-content"></div>';
+                    myMatchFunction();
+                    break;
+                default:
+                    contentArea.innerHTML = '';
+            }
+        }
+        window.updateUrlAndContent = function(pathname, name) {
+            var currentUrl = new URL(window.location.href);
+            currentUrl.pathname = '/game_match.html'; // 기본 파일 이름 유지
+            var urlParams = new URLSearchParams(currentUrl.search);
+            var resolvedGameName = name || getCurrentGameName() || urlParams.get('name');
+            if (resolvedGameName) {
+                urlParams.set('name', resolvedGameName);
+            } else {
+                urlParams.delete('name');
+            }
+            currentUrl.hash = pathname; // #뒤에 경로를 설정
+
+            // 클릭 시 'postId' 파라미터를 제거합니다.
+            urlParams.delete('postId');
+            urlParams.delete('page');
+            urlParams.delete('size');
+            urlParams.delete('action');
+            if (pathname === '/board') {
+                urlParams.set('page', '1');
+                urlParams.set('size', '10');
+            }
+            // 현재 URL을 업데이트하여 postId 파라미터를 제거
+            history.pushState({}, '', currentUrl.pathname + '?' + urlParams.toString() + '#' + pathname);
+            syncCurrentGameContext();
+            clearAll();
+            loadContent(pathname);
+        };
+
+
+
+        menuItems.forEach(function(menuItem) {
+            menuItem.addEventListener('click', function (e) {
+                // 모든 메뉴의 active 클래스를 제거하고 클릭한 메뉴에만 추가합니다.
+                menuItems.forEach(function(item) {
+                    item.classList.remove('active');
+                });
+                e.currentTarget.classList.add('active');
+
+                var path = e.currentTarget.getAttribute('data-path');
+                var currentGameName = getCurrentGameName();
+
+
+                // 수정된 URL 파라미터를 사용하여 updateUrlAndContent 호출
+                updateUrlAndContent(path, currentGameName);
+            });
+        });
+
+
+        // 페이지 로드 시 URL의 해시를 확인하고 콘텐츠를 설정합니다.
+        var hash = window.location.hash.substring(1) || '/board';
+
+        if (!window.location.hash) {
+            // URL에 해시가 없는 경우 기본으로 /board로 설정
+            updateUrlAndContent('/board', new URLSearchParams(window.location.search).get('name'));
+        } else {
+            loadContent(hash);
+        }
+
+        // 메뉴의 활성 상태를 설정합니다.
+        menuItems.forEach(function(menuItem) {
+            if (menuItem.getAttribute('data-path') === hash) {
+                menuItem.classList.add('active');
+            }
+        });
+
+        // 브라우저 뒤로 가기/앞으로 가기 시 콘텐츠 로드를 처리합니다.
+        window.addEventListener('popstate', function(event) {
+            clearAll();
+            var hash = window.location.hash.substring(1) || '/board';
+            loadContent(hash);
+            // 메뉴의 활성 상태를 설정합니다.
+            menuItems.forEach(function(menuItem) {
+                menuItem.classList.remove('active');
+                if (menuItem.getAttribute('data-path') === hash) {
+                    menuItem.classList.add('active');
+                }
+            });
+            const state = event.state;
+            const searchParams = new URLSearchParams(window.location.search);
+            const postId = searchParams.get("postId");
+            if (state && postId) {
+                fetchPostDetails(postId);
+            } else {
+            }
+        });
+    });
+
+    window.addEventListener('beforeunload', function(event) {
+        clearAll();
+    });
+
+    document.addEventListener('keydown', function(event) {
+        if (event.key === 'Escape') {
+            closeProfileModal();
+            hideMenu();
+        }
+    });
+
+</script>
+
+
+
+</body>
+</html>

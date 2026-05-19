@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>친선 신청 관리</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Knewave:wght@400&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" />
+  <link rel="stylesheet" href="friendly_manage.css">
+</head>
+<body>
+<div class="manage-shell">
+  <header class="manage-header">
+    <div>
+      <div class="manage-logo">GM</div>
+      <h1>친선 신청 관리</h1>
+      <p id="manage-subtitle">신청 목록을 불러오는 중입니다.</p>
+    </div>
+    <button type="button" class="close-button" onclick="window.close()">닫기</button>
+  </header>
+
+  <section class="match-summary" id="matchSummary">
+    <div class="summary-card loading-card">경기 정보를 불러오는 중입니다.</div>
+  </section>
+
+  <section class="request-section">
+    <div class="request-section-header">
+      <h2>들어온 신청</h2>
+      <span id="requestCount">0건</span>
+    </div>
+    <div id="requestList" class="request-list">
+      <div class="empty-state">신청 목록을 불러오는 중입니다.</div>
+    </div>
+  </section>
+</div>
+
+<script src="config.js"></script>
+<script src="api-compat.js"></script>
+<script>
+  const BASE_URL = window.BASE_URL;
+  const HOSTED_SEEN_STORAGE_KEY = 'gm.my_match.hosted_seen.v1';
+  const urlParams = new URLSearchParams(window.location.search);
+  const matchId = urlParams.get('matchId');
+  let currentHostGameUserId = null;
+  let currentMatch = null;
+  let currentRequests = [];
+
+  document.addEventListener('DOMContentLoaded', () => {
+    loadManageData();
+  });
+
+  async function loadManageData() {
+    if (!matchId) {
+      renderError('유효한 경기 ID가 없습니다.');
+      return;
+    }
+
+    try {
+      currentMatch = await fetchMatch(matchId);
+      currentHostGameUserId = await resolveCurrentGameUserId(currentMatch.game.id);
+      currentRequests = await fetchRequests(matchId, currentHostGameUserId);
+      renderMatchSummary(currentMatch, currentRequests);
+      renderRequests(currentMatch, currentRequests);
+      markHostedMatchAsSeen(matchId, currentRequests);
+      syncOpener();
+    } catch (error) {
+      console.error('친선 신청 관리 로딩 실패:', error);
+      renderError(error.message || '신청 관리 정보를 불러오지 못했습니다.');
+    }
+  }
+
+  async function fetchMatch(currentMatchId) {
+    const response = await fetch(`${BASE_URL}/friendly_match/match/${currentMatchId}`, {
+      credentials: 'include'
+    });
+    if (!response.ok) {
+      throw new Error('경기 정보를 불러오지 못했습니다.');
+    }
+
+    return response.json();
+  }
+
+  async function resolveCurrentGameUserId(gameId) {
+    const userResponse = await fetch(`${BASE_URL}/user`, {
+      credentials: 'include'
+    });
+    if (!userResponse.ok) {
+      throw new Error('로그인이 필요합니다.');
+    }
+
+    const user = await userResponse.json();
+    const gameUserResponse = await fetch(`${BASE_URL}/game_user/byUserAndGame?user_Id=${user.id}&game_Id=${gameId}`, {
+      credentials: 'include'
+    });
+    if (!gameUserResponse.ok) {
+      throw new Error('현재 게임 프로필을 찾지 못했습니다.');
+    }
+
+    const gameUser = await gameUserResponse.json();
+    return gameUser.id;
+  }
+
+  async function fetchRequests(currentMatchId, hostGameUserId) {
+    const response = await fetch(
+      `${BASE_URL}/match/request/match/${currentMatchId}?hostGameUserId=${hostGameUserId}`,
+      { credentials: 'include' }
+    );
+    if (!response.ok) {
+      throw new Error('신청 목록을 불러오지 못했습니다.');
+    }
+
+    return response.json();
+  }
+
+  function renderMatchSummary(match, requests) {
+    const pendingCount = requests.filter(request => request.status === 'await').length;
+    const approvedCount = requests.filter(request => request.status === 'approve').length;
+    const activeCount = requests.filter(request => isActiveRequestStatus(request.status)).length;
+
+    document.getElementById('manage-subtitle').textContent =
+      `${match.game.name} | ${formatDateTime(match.date, match.time)} | ${formatSort(match.sort)}`;
+
+    document.getElementById('matchSummary').innerHTML = `
+      <div class="summary-card">
+        <div class="summary-title-row">
+          <div>
+            <span class="summary-badge ${match.state === 1 ? 'badge-closed' : 'badge-open'}">${match.state === 1 ? '모집 마감' : '모집 중'}</span>
+            <h3>${escapeHtml(match.game.name)}</h3>
+            <p class="summary-note">${escapeHtml(toMatchSummaryNote(match, approvedCount))}</p>
+          </div>
+          <button type="button" class="info-button" onclick="openMatchInfoPopup()">경기 정보</button>
+        </div>
+        <div class="summary-grid">
+          <div><span>Host</span><strong>${escapeHtml(match.host.nickname)}</strong></div>
+          <div><span>Date</span><strong>${escapeHtml(match.date)}</strong></div>
+          <div><span>Time</span><strong>${escapeHtml(String(match.time).slice(0, 5))}</strong></div>
+          <div><span>Sort</span><strong>${escapeHtml(formatSort(match.sort))}</strong></div>
+          <div><span>모집 인원</span><strong>${escapeHtml(String(match.recruit))}명</strong></div>
+          <div><span>신청</span><strong>${activeCount}팀</strong></div>
+          <div><span>대기</span><strong>${pendingCount}팀</strong></div>
+          <div><span>매칭 확정</span><strong>${approvedCount}팀</strong></div>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderRequests(match, requests) {
+    document.getElementById('requestCount').textContent = `${requests.length}건`;
+
+    if (requests.length === 0) {
+      document.getElementById('requestList').innerHTML = '<div class="empty-state">아직 들어온 신청이 없습니다.</div>';
+      return;
+    }
+
+    const hasSelectedRequest = requests.some(request => request.status === 'approve');
+
+    document.getElementById('requestList').innerHTML = requests.map(request => {
+      const canReject = request.status === 'await' || request.status === 'approve';
+      const canApprove = request.status === 'await' && !hasSelectedRequest && match.state !== 1;
+      const rejectLabel = request.status === 'approve' ? '승인 취소' : '거절';
+      const rejectButtonClass = request.status === 'approve' ? 'ghost-button revoke-button' : 'ghost-button';
+
+      return `
+        <article class="request-card">
+          <div class="request-card-top">
+            <div>
+              <span class="request-badge ${toStatusClass(request.status)}">${toStatusLabel(request.status)}</span>
+              <h3>${escapeHtml(request.requesterNickname)}</h3>
+              <p>${escapeHtml(request.requesterGroupName || '클럽 없음')}</p>
+              <p class="request-state-note">${escapeHtml(toStatusDescription(request.status, match, hasSelectedRequest))}</p>
+            </div>
+            <div class="request-meta">
+              <span>팀원 ${request.teamMembers.length}명</span>
+              <span>${escapeHtml(formatDateTime(request.date, request.time))}</span>
+            </div>
+          </div>
+          <div class="request-body">
+            <div class="request-field">
+              <span>메모</span>
+              <strong>${escapeHtml(request.comment || '메모 없음')}</strong>
+            </div>
+            <div class="request-field">
+              <span>팀 구성</span>
+              <div class="member-chips">
+                ${request.teamMembers.map(member => `
+                  <button type="button" class="member-chip" onclick="openGameUserPopup(${member.gameUserId})">
+                    ${escapeHtml(member.nickname)}
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+          <div class="request-actions">
+            <button type="button" class="${rejectButtonClass}" ${canReject ? '' : 'disabled'} onclick="updateRequestStatus(${request.requestId}, 'reject')">
+              ${rejectLabel}
+            </button>
+            <button type="button" class="primary-button" ${canApprove ? '' : 'disabled'} onclick="updateRequestStatus(${request.requestId}, 'approve')">
+              승인
+            </button>
+          </div>
+        </article>
+      `;
+    }).join('');
+  }
+
+  async function updateRequestStatus(requestId, status) {
+    const targetRequest = currentRequests.find(request => request.requestId === requestId);
+    const isRevokingApproval = status === 'reject' && targetRequest && targetRequest.status === 'approve';
+
+    if (isRevokingApproval && !window.confirm('승인을 취소하고 다시 대기 상태로 되돌릴까요?')) {
+      return;
+    }
+
+    try {
+      const response = await fetch(
+        `${BASE_URL}/match/request/${requestId}/status?hostGameUserId=${currentHostGameUserId}&status=${status}`,
+        {
+          method: 'POST',
+          credentials: 'include'
+        }
+      );
+
+      if (!response.ok) {
+        throw new Error(status === 'approve'
+          ? '신청 승인 처리에 실패했습니다.'
+          : isRevokingApproval
+            ? '승인 취소에 실패했습니다.'
+            : '신청 상태 변경에 실패했습니다.');
+      }
+
+      await loadManageData();
+    } catch (error) {
+      console.error('신청 상태 변경 실패:', error);
+      alert(error.message || '신청 상태 변경에 실패했습니다.');
+    }
+  }
+
+  function openMatchInfoPopup() {
+    openPopup(`Friendly_match.html?id=${matchId}`, 500, 700);
+  }
+
+  function openGameUserPopup(gameUserId) {
+    openPopup(`user_select.html?gameuser=${gameUserId}`, 500, 700);
+  }
+
+  function openPopup(url, width, height) {
+    const left = window.screenX + (window.outerWidth - width) / 2;
+    const top = window.screenY + (window.outerHeight - height) / 2;
+    window.open(url, '_blank', `width=${width},height=${height},scrollbars=yes,left=${left},top=${top}`);
+  }
+
+  function syncOpener() {
+    if (window.opener && !window.opener.closed && typeof window.opener.refreshMyMatches === 'function') {
+      window.opener.refreshMyMatches();
+    }
+  }
+
+  function renderError(message) {
+    document.getElementById('manage-subtitle').textContent = '오류가 발생했습니다.';
+    document.getElementById('matchSummary').innerHTML = `<div class="summary-card loading-card">${escapeHtml(message)}</div>`;
+    document.getElementById('requestList').innerHTML = `<div class="empty-state">${escapeHtml(message)}</div>`;
+  }
+
+  function markHostedMatchAsSeen(currentMatchId, requests) {
+    const timestamps = requests
+      .map(request => Date.parse(request.updatedAt))
+      .filter(timestamp => !Number.isNaN(timestamp));
+    if (timestamps.length === 0) {
+      return;
+    }
+
+    const latestTimestamp = Math.max(...timestamps);
+    const storedState = parseStoredState(HOSTED_SEEN_STORAGE_KEY);
+    storedState[currentMatchId] = latestTimestamp;
+    writeStoredState(HOSTED_SEEN_STORAGE_KEY, storedState);
+  }
+
+  function parseStoredState(storageKey) {
+    try {
+      return JSON.parse(localStorage.getItem(storageKey) || '{}');
+    } catch (error) {
+      return {};
+    }
+  }
+
+  function writeStoredState(storageKey, value) {
+    localStorage.setItem(storageKey, JSON.stringify(value));
+  }
+
+  function isActiveRequestStatus(status) {
+    return status === 'await' || status === 'approve';
+  }
+
+  function toMatchSummaryNote(match, approvedCount) {
+    if (approvedCount > 0) {
+      return '승인된 팀이 있습니다. 필요하면 승인 취소할 수 있습니다.';
+    }
+    if (match.state === 1) {
+      return '모집이 끝난 경기입니다.';
+    }
+    return '들어온 신청을 검토 중입니다.';
+  }
+
+  function toStatusLabel(status) {
+    if (status === 'approve') {
+      return '매칭 확정';
+    }
+    if (status === 'reject') {
+      return '거절';
+    }
+    if (status === 'cancel') {
+      return '신청 취소';
+    }
+    return '대기';
+  }
+
+  function toStatusClass(status) {
+    if (status === 'approve') {
+      return 'badge-approve';
+    }
+    if (status === 'reject') {
+      return 'badge-reject';
+    }
+    if (status === 'cancel') {
+      return 'badge-cancel';
+    }
+    return 'badge-await';
+  }
+
+  function toStatusDescription(status, match, hasSelectedRequest) {
+    if (status === 'approve') {
+      return '현재 선택된 팀입니다.';
+    }
+    if (status === 'reject') {
+      return '거절된 신청입니다.';
+    }
+    if (status === 'cancel') {
+      return '신청자가 직접 취소했습니다.';
+    }
+    if (match.state === 1 && !hasSelectedRequest) {
+      return '모집이 끝난 경기입니다.';
+    }
+    if (hasSelectedRequest) {
+      return '다른 팀이 승인되어 있습니다.';
+    }
+    return '승인을 기다리는 신청입니다.';
+  }
+
+  function formatSort(sort) {
+    return sort === 1 ? '개인전' : '팀전';
+  }
+
+  function formatDateTime(date, time) {
+    return `${date || '날짜 미정'} ${time ? String(time).slice(0, 5) : ''}`.trim();
+  }
+
+  function escapeHtml(value) {
+    return String(value ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+</script>
+</body>
+</html>

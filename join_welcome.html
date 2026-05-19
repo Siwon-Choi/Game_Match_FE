@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>회원 페이지</title>
+  <script src="config.js"></script>
+<script src="api-compat.js"></script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Knewave:wght@400&display=swap"/>
+  <link rel="stylesheet" href="join_welcome.css" />
+</head>
+<body>
+<header class="header">
+  <h1 class="game-manager">Game Manager</h1>
+</header>
+<div class="container">
+  <div class="welcome-box">
+  </div>
+  <button class="welcome-button">Welcome to GM</button>
+</div>
+<script>
+  const BASE_URL = window.BASE_URL;
+  // 페이지 로드 시 세션 스토리지 확인
+  document.addEventListener('DOMContentLoaded', () => {
+    const joinToFinal = sessionStorage.getItem('joinToFinal');
+    const navigationEntries = performance.getEntriesByType('navigation');
+    const isReload = navigationEntries.length > 0 && navigationEntries[0].type === 'reload';
+
+    if (!joinToFinal || joinToFinal !== 'true') {
+      if (!isReload) {
+        alert('비정상적 접근 경로입니다.');
+        window.location.href = 'index.html';
+      }
+    }
+  });
+
+  window.addEventListener('pageshow', (event) => {
+    if (event.persisted) {
+      const joinToFinal = sessionStorage.getItem('joinToFinal');
+      const previousPageReloaded = sessionStorage.getItem('previousPageReloaded') === 'true';
+
+      if (!joinToFinal || joinToFinal !== 'true') {
+        if (!previousPageReloaded) {
+          alert('비정상적 접근 경로입니다.');
+          window.location.href = 'index.html';
+        }
+      }
+    }
+  });
+
+  // 페이지가 새로 로드될 때 이전 페이지가 새로 고침됐는지 저장합니다.
+  window.addEventListener('beforeunload', () => {
+    sessionStorage.setItem('previousPageReloaded', 'true');
+  });
+
+  // 페이지가 새로 로드되면 상태를 초기화합니다.
+  window.addEventListener('load', () => {
+    sessionStorage.removeItem('previousPageReloaded');
+  });
+
+  function isLoggedIn() {
+    return fetch(`${BASE_URL}/isLoggedIn`, {
+      method: 'GET',
+      credentials: 'include',
+    })
+            .then(response => {
+              if (!response.ok) {
+                console.error('로그인 상태 확인 실패');
+                throw new Error('서버 오류');
+              }
+              return response.json();
+            })
+            .then(data => {
+              return data.loggedIn;  // data의 loggedIn 프로퍼티 값을 반환
+            })
+            .catch(error => {
+              console.error('오류 발생: ', error);
+              return false;
+            });
+  }
+
+  function getUserInfo() {
+    return isLoggedIn()
+            .then(isLoggedIn => {
+              if (!isLoggedIn) {
+                console.error('로그인이 필요합니다.');
+                return null;
+              }
+
+              return fetch(`${BASE_URL}/user`, {
+                method: 'GET',
+                credentials: 'include',
+              })
+                      .then(response => {
+                        if (!response.ok) {
+                          console.error('유저 정보를 가져오는데 실패했습니다.');
+                          throw new Error('서버 오류');
+                        }
+                        return response.json();
+                      })
+                      .catch(error => {
+                        console.error('오류 발생: ', error);
+                        return null;
+                      });
+            });
+  }
+
+
+  async function updateUI() {
+    // .box-2 요소를 찾습니다.
+    var flexlogin = document.querySelector('.welcome-box');
+
+    const loggedIn = await isLoggedIn();
+
+    if (loggedIn) {
+      const userInfo = await getUserInfo();  // 유저 정보 가져오기
+      // 로그인한 경우
+      flexlogin.innerHTML = `
+      <p>안녕하세요 <span id="username">${userInfo.name}</span>님, <span class="highlight">GM</span>의 총괄 매니저 <span class="highlight">CSW</span>입니다.</p>
+      <p><span class="highlight">Game Manager</span>의 구성원이 되신 것을 진심으로 환영합니다.</p>
+      <p><span class="highlight">GM</span>을 통해서 여러 유저분들과의 원활한 교류</p>
+      <p>환영인사를 마무리하도록 하겠습니다.</p>
+      `;
+    } else {
+      // 로그인하지 않은 경우
+      alert('로그인이 필요합니다.');
+      window.location.href = 'index.html';
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', updateUI);
+
+  window.onbeforeunload = function() {
+    sessionStorage.clear();
+  }
+
+  // Game Manager 클릭 시 index.html로 이동
+  document.querySelector('.game-manager').addEventListener('click', function() {
+    window.location.href = 'index.html';
+  });
+
+  // Welcome to GM 클릭 시 index.html로 이동
+  document.querySelector('.welcome-button').addEventListener('click', function() {
+    window.location.href = 'index.html';
+  });
+</script>
+</body>
+</html>

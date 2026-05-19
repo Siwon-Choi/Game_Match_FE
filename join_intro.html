@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>회원가입</title>
+    <script src="config.js"></script>
+<script src="api-compat.js"></script>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Knewave:wght@400&display=swap"/>
+    <link rel="stylesheet" href="join_intro.css" />
+    <style>
+        p {
+            font-size: 16px; /* 글꼴 크기 */
+            color: #333; /* 글자 색상 */
+            line-height: 1.6; /* 줄 간격 */
+            margin-bottom: 1em; /* 아래쪽 여백 */
+            margin-left: 15px !important; /* 왼쪽 여백 */
+            margin-right: 15px !important;
+        }
+    </style>
+</head>
+<body>
+<header class="header">
+    <!-- 헤더 내용 -->
+</header>
+<div class="container">
+    <aside class="sidebar-left">
+        <!-- 좌측 사이드바 내용 -->
+    </aside>
+    <main class="main-content">
+        <a href = "index.html" class="title" >
+            <span class="game">Game</span> <span class="manager">Manager</span>
+        </a>
+        <form class="agreement">
+            <div class="checkbox">
+                <input type="checkbox" id="agree-all" />
+                <label for="agree-all">전체 동의하기</label>
+                <p>해당 페이지에 포함되어 있는 모든 약관 사항들에 대해서 동의합니다.</p>
+            </div>
+            <div class="checkbox">
+                <input type="checkbox" class="individual required" id="agree-1" />
+                <label for="agree-1">이용약관 동의 (필수)</label>
+                <div class="agreement-content">
+                    <p>
+                        본 이용약관은 Game Manager 서비스 이용과 관련하여 회사와 이용자 간의 권리, 의무 및 책임 사항을 규정함을 목적으로 합니다.
+                        이용자는 본 약관에 동의함으로써 서비스 이용에 필요한 기본적인 사항들을 준수해야 합니다. 본 약관에는 서비스 이용의 조건,
+                        회사의 책임, 이용자의 권리와 의무, 서비스 이용 제한 등에 관한 내용이 포함되어 있습니다.
+                        이용자는 서비스 이용 중 회사가 제공하는 각종 공지사항 및 관련 정보를 숙지하고 준수해야 합니다. 회사는 이용자에게
+                        보다 나은 서비스를 제공하기 위해 본 약관을 변경할 수 있으며, 변경된 약관은 공지 후 효력이 발생합니다.
+                        이용자는 변경된 약관에 동의하지 않을 경우 서비스 이용을 중단하고 탈퇴할 수 있습니다.
+                        추가적으로, 회사는 이용자에게 더 나은 서비스 경험을 제공하기 위해 다양한 기능을 지속적으로 업데이트하고 있으며, 이에 따라 추가 약관이 발생할 수 있습니다.
+                        회사는 이용자에게 이러한 변경 사항을 사전 고지할 것입니다. 이용자는 변경된 약관에 대해 숙지하고 이를 준수할 의무가 있으며, 약관 변경에 동의하지 않는 경우 서비스 이용을 즉시 중단할 수 있습니다.
+                    </p>
+                    <p>
+                        이용자는 서비스 이용 중 회사가 제공하는 각종 공지사항 및 관련 정보를 숙지하고 준수해야 합니다. 회사는 이용자에게
+                        보다 나은 서비스를 제공하기 위해 본 약관을 변경할 수 있으며, 변경된 약관은 공지 후 효력이 발생합니다.
+                        이용자는 변경된 약관에 동의하지 않을 경우 서비스 이용을 중단하고 탈퇴할 수 있습니다.
+                        또한, 회사는 서비스 품질 향상을 위해 이용자의 피드백을 적극 수렴하고 있으며, 이를 반영한 서비스 개선 작업을 지속적으로 진행하고 있습니다.
+                        이러한 과정에서 서비스 이용 약관의 일부 내용이 변경될 수 있으며, 변경된 약관은 공지된 시점부터 효력을 발휘합니다.
+                        이용자는 변경된 약관에 동의하지 않는 경우 언제든지 서비스 이용을 중단하고 탈퇴할 수 있습니다.
+                    </p>
+                    <p>
+                        회사는 이용자에게 보다 나은 서비스를 제공하기 위해 본 약관을 변경할 수 있으며, 변경된 약관은 공지 후 효력이 발생합니다.
+                        이용자는 변경된 약관에 동의하지 않을 경우 서비스 이용을 중단하고 탈퇴할 수 있습니다.
+                        또한, 회사는 법령 또는 정부 정책 변경으로 인해 부득이하게 약관을 변경해야 할 경우, 이를 사전에 공지하고 이용자의 동의를 받을 것입니다.
+                        이러한 변경 사항은 이용자가 서비스를 계속해서 이용함으로써 동의한 것으로 간주됩니다.
+                        만약 이용자가 변경된 약관에 동의하지 않는 경우, 서비스 이용을 중단하고 회원 탈퇴를 요청할 수 있습니다.
+                    </p>
+                </div>
+            </div>
+            <div class="checkbox">
+                <input type="checkbox" class="individual required" id="agree-2" />
+                <label for="agree-2">개인정보 수집 및 이용 동의 (필수)</label>
+                <div class="agreement-content">
+                    <p>
+                        회사는 서비스 제공을 위해 이용자의 개인정보를 수집 및 이용합니다. 수집된 개인정보는 회원가입, 서비스 이용,
+                        고객 상담, 부정 이용 방지 등을 위해 사용됩니다. 회사는 개인정보 보호를 위해 관련 법령에 따라 안전하게
+                        관리하고 있으며, 이용자의 동의 없이 제3자에게 제공되지 않습니다.
+                        수집되는 개인정보의 항목은 이름, 연락처, 이메일 주소, IP 주소 등이 포함되며, 서비스 이용 과정에서 자동으로
+                        수집되는 정보도 포함됩니다. 이용자는 언제든지 개인정보 제공을 거부할 권리가 있으나, 이 경우 서비스 이용에
+                        제한이 있을 수 있습니다. 회사는 개인정보의 보유 및 이용기간을 최소화하며, 목적이 달성된 후에는 즉시 파기합니다.
+                        추가적으로, 회사는 개인정보의 수집 및 이용 목적을 명확히 하고, 이를 초과하지 않는 범위 내에서만 개인정보를 사용합니다.
+                        회사는 개인정보의 안전한 관리를 위해 최신 보안 기술을 도입하고 있으며, 정기적인 보안 점검을 실시하고 있습니다.
+                        또한, 이용자는 언제든지 개인정보의 열람, 수정, 삭제를 요청할 수 있으며, 회사는 이에 대한 신속한 조치를 약속합니다.
+                    </p>
+                    <p>
+                        수집되는 개인정보의 항목은 이름, 연락처, 이메일 주소, IP 주소 등이 포함되며, 서비스 이용 과정에서 자동으로
+                        수집되는 정보도 포함됩니다. 이용자는 언제든지 개인정보 제공을 거부할 권리가 있으나, 이 경우 서비스 이용에
+                        제한이 있을 수 있습니다. 회사는 개인정보의 보유 및 이용기간을 최소화하며, 목적이 달성된 후에는 즉시 파기합니다.
+                        추가적으로, 회사는 이용자의 개인정보를 보호하기 위해 데이터 암호화, 접근 통제 등의 기술적 조치를 취하고 있으며,
+                        개인정보 보호 책임자를 지정하여 개인정보 관리 체계를 강화하고 있습니다.
+                        또한, 이용자는 개인정보의 처리에 관한 이의를 제기할 수 있으며, 회사는 이에 대해 신속하고 적절한 대응을 할 것입니다.
+                    </p>
+                    <p>
+                        회사는 개인정보의 보유 및 이용기간을 최소화하며, 목적이 달성된 후에는 즉시 파기합니다.
+                        추가적으로, 회사는 개인정보의 불법적 접근, 유출, 변조 등을 방지하기 위해 최선을 다하고 있으며,
+                        개인정보 침해 사고 발생 시 즉시 이용자에게 통보하고 피해 최소화를 위해 노력할 것입니다.
+                        회사는 개인정보 보호를 위해 관련 법령을 준수하며, 개인정보 보호 교육을 정기적으로 실시하여 임직원의 인식을 제고하고 있습니다.
+                    </p>
+                </div>
+            </div>
+            <div class="checkbox">
+                <input type="checkbox" class="individual optional" id="agree-3" />
+                <label for="agree-3">마케팅 정보 수신 동의 (선택)</label>
+                <div class="agreement-content">
+                    <p>
+                        회사는 이용자에게 다양한 이벤트, 프로모션, 신규 서비스 안내 등 유용한 정보를 제공하기 위해 마케팅 정보를 발송할 수 있습니다.
+                        마케팅 정보는 이메일, SMS, 푸시 알림 등의 방법으로 제공될 수 있으며, 이용자는 언제든지 수신을 거부할 수 있습니다.
+                        마케팅 정보 수신 동의는 선택 사항으로, 동의하지 않더라도 서비스 이용에는 제한이 없습니다. 다만, 유용한 정보 및 혜택을
+                        받아보지 못할 수 있습니다. 이용자는 마케팅 정보 수신 동의를 철회하고자 할 경우, 설정 메뉴 또는 고객센터를 통해 요청할 수 있습니다.
+                        회사는 이용자에게 다양한 이벤트, 프로모션, 신규 서비스 안내 등 유용한 정보를 제공하기 위해 마케팅 정보를 발송할 수 있습니다.
+                        마케팅 정보는 이메일, SMS, 푸시 알림 등의 방법으로 제공될 수 있으며, 이용자는 언제든지 수신을 거부할 수 있습니다.
+                        추가적으로, 회사는 이용자의 관심사와 맞춤형 정보를 제공하기 위해 데이터 분석을 통해 개인화된 마케팅 정보를 발송할 수 있습니다.
+                        이를 통해 이용자는 더욱 유용한 정보를 받아볼 수 있으며, 필요하지 않은 정보의 수신을 최소화할 수 있습니다.
+                    </p>
+                    <p>
+                        마케팅 정보 수신 동의는 선택 사항으로, 동의하지 않더라도 서비스 이용에는 제한이 없습니다. 다만, 유용한 정보 및 혜택을
+                        받아보지 못할 수 있습니다. 이용자는 마케팅 정보 수신 동의를 철회하고자 할 경우, 설정 메뉴 또는 고객센터를 통해 요청할 수 있습니다.
+                        또한, 회사는 이용자의 편의를 위해 마케팅 정보 수신 여부를 쉽게 변경할 수 있는 방법을 제공하고 있으며,
+                        이용자는 언제든지 설정 메뉴 또는 고객센터를 통해 수신 동의를 철회할 수 있습니다.
+                        수신 동의를 철회한 이후에도 회사는 법적 의무에 따라 일부 정보 제공을 계속할 수 있습니다.
+                    </p>
+                    <p>
+                        회사는 이용자의 개인 정보를 보호하기 위해 마케팅 정보를 발송할 때도 개인정보 보호 정책을 준수합니다.
+                        추가적으로, 이용자는 마케팅 정보 수신 동의 여부를 변경할 수 있는 권리를 가지며,
+                        이를 통해 언제든지 마케팅 정보 수신을 중단할 수 있습니다.
+                        마케팅 정보 수신 동의를 철회한 경우, 회사는 즉시 해당 이용자에게 마케팅 정보 발송을 중단할 것입니다.
+                    </p>
+                </div>
+            </div>
+            <div class="checkbox">
+                <input type="checkbox" class="individual optional" id="agree-4" />
+                <label for="agree-4">제3자 정보 제공 동의 (선택)</label>
+                <div class="agreement-content">
+                    <p>
+                        회사는 이용자의 동의를 받아 제3자에게 개인정보를 제공할 수 있습니다. 제공된 개인정보는 서비스 제공, 결제 처리,
+                        고객 지원 등을 위해 사용되며, 제3자는 개인정보 보호를 위해 관련 법령을 준수해야 합니다.
+                        제3자에게 제공되는 개인정보 항목은 최소한으로 제한됩니다.
+                        이용자는 언제든지 제3자 정보 제공 동의를 철회할 수 있으며, 철회 시 제공된 정보는 즉시 파기됩니다. 다만,
+                        철회 시 일부 서비스 이용에 제한이 있을 수 있습니다. 제3자 정보 제공 동의는 선택 사항이며, 동의하지 않더라도
+                        기본 서비스 이용에는 제한이 없습니다.
+                        추가적으로, 회사는 제3자에게 제공된 개인정보의 안전한 관리를 위해 정기적으로 점검을 실시하고 있으며,
+                        제3자가 개인정보 보호 관련 법령을 준수하는지 확인하고 있습니다.
+                        이용자는 언제든지 제3자 정보 제공 동의를 철회할 수 있으며, 철회 시 제공된 정보는 즉시 파기됩니다.
+                        다만, 철회 시 일부 서비스 이용에 제한이 있을 수 있습니다.
+                    </p>
+                    <p>
+                        제3자에게 제공되는 개인정보 항목은 최소한으로 제한됩니다.
+                        이용자는 언제든지 제3자 정보 제공 동의를 철회할 수 있으며, 철회 시 제공된 정보는 즉시 파기됩니다. 다만,
+                        철회 시 일부 서비스 이용에 제한이 있을 수 있습니다. 제3자 정보 제공 동의는 선택 사항이며, 동의하지 않더라도
+                        기본 서비스 이용에는 제한이 없습니다.
+                        회사는 제3자와의 협력 관계를 통해 이용자에게 더 나은 서비스를 제공하고 있으며,
+                        이를 위해 필요한 최소한의 개인정보만을 제3자에게 제공하고 있습니다.
+                        제3자는 제공된 개인정보를 안전하게 관리하며, 이용자의 동의 없이 다른 목적으로 사용할 수 없습니다.
+                        이용자는 언제든지 제3자 정보 제공 동의를 철회할 수 있으며, 철회 시 제공된 정보는 즉시 파기됩니다.
+                    </p>
+                    <p>
+                        제3자는 개인정보 보호를 위해 관련 법령을 준수해야 합니다.
+                        회사는 제3자가 개인정보를 안전하게 관리하고, 이를 준수하는지 정기적으로 검토하고 있습니다.
+                        이용자는 언제든지 제3자 정보 제공 동의를 철회할 수 있으며, 철회 시 제공된 정보는 즉시 파기됩니다.
+                        다만, 철회 시 일부 서비스 이용에 제한이 있을 수 있습니다.
+                        제3자 정보 제공 동의는 선택 사항이며, 동의하지 않더라도 기본 서비스 이용에는 제한이 없습니다.
+                    </p>
+                </div>
+            </div>
+            <div class="checkbox">
+                <input type="checkbox" class="individual optional" id="agree-5" />
+                <label for="agree-5">위치 정보 수집 동의 (선택)</label>
+                <div class="agreement-content">
+                    <p>
+                        회사는 이용자의 위치 정보를 수집하여 맞춤형 서비스 제공, 위치 기반 광고, 길 안내 등의 목적으로 사용할 수 있습니다.
+                        수집된 위치 정보는 실시간으로 제공되며, 이용자의 동의 없이 제3자에게 제공되지 않습니다.
+                        위치 정보 수집은 이용자의 기기 설정을 통해 제어할 수 있습니다.
+                        이용자는 언제든지 위치 정보 수집 동의를 철회할 수 있으며, 철회 시 위치 기반 서비스 이용이 제한될 수 있습니다.
+                        위치 정보 수집 동의는 선택 사항으로, 동의하지 않더라도 기본 서비스 이용에는 제한이 없습니다.
+                        회사는 위치 정보를 안전하게 관리하며, 법령에 따라 보호합니다.
+                        추가적으로, 회사는 위치 정보를 이용하여 이용자에게 보다 편리한 서비스를 제공하고 있으며,
+                        이를 통해 사용자 경험을 향상시키고 있습니다. 위치 기반 서비스는 사용자의 편의를 위해 제공되며,
+                        이용자의 위치 정보는 철저히 보호됩니다. 회사는 이용자의 동의 없이 위치 정보를 제3자에게 제공하지 않습니다.
+                    </p>
+                    <p>
+                        위치 정보 수집은 이용자의 기기 설정을 통해 제어할 수 있습니다.
+                        이용자는 언제든지 위치 정보 수집 동의를 철회할 수 있으며, 철회 시 위치 기반 서비스 이용이 제한될 수 있습니다.
+                        위치 정보 수집 동의는 선택 사항으로, 동의하지 않더라도 기본 서비스 이용에는 제한이 없습니다.
+                        또한, 회사는 위치 정보를 안전하게 관리하며, 법령에 따라 보호합니다.
+                        회사는 위치 정보의 안전한 관리를 위해 최신 보안 기술을 적용하고 있으며,
+                        이용자의 위치 정보가 불법적으로 접근되거나 유출되지 않도록 최선을 다하고 있습니다.
+                        위치 정보는 이용자의 동의 하에만 수집되며, 수집된 정보는 이용자의 동의 없이 다른 목적으로 사용되지 않습니다.
+                    </p>
+                    <p>
+                        회사는 이용자의 위치 정보를 수집하여 맞춤형 서비스 제공, 위치 기반 광고, 길 안내 등의 목적으로 사용할 수 있습니다.
+                        수집된 위치 정보는 실시간으로 제공되며, 이용자의 동의 없이 제3자에게 제공되지 않습니다.
+                        위치 정보 수집은 이용자의 기기 설정을 통해 제어할 수 있습니다.
+                        이용자는 언제든지 위치 정보 수집 동의를 철회할 수 있으며, 철회 시 위치 기반 서비스 이용이 제한될 수 있습니다.
+                        위치 정보 수집 동의는 선택 사항으로, 동의하지 않더라도 기본 서비스 이용에는 제한이 없습니다.
+                        회사는 위치 정보를 안전하게 관리하며, 법령에 따라 보호합니다.
+                        회사는 이용자의 위치 정보를 안전하게 관리하기 위해 데이터 암호화, 접근 통제 등의 기술적 조치를 취하고 있으며,
+                        정기적인 보안 점검을 통해 위치 정보의 안전성을 지속적으로 확인하고 있습니다.
+                        이용자는 언제든지 위치 정보 수집 동의를 철회할 수 있으며, 철회 시 해당 정보는 즉시 파기됩니다.
+                    </p>
+                </div>
+            </div>
+            <button type="button" id="nextButton" onclick="goToNextPage()" class="submit-button" disabled>다음</button>
+
+        </form>
+    </main>
+    <aside class="sidebar-right">
+        <!-- 우측 사이드바 내용 -->
+    </aside>
+</div>
+<footer class="footer">
+    <!-- 푸터 내용 -->
+</footer>
+<script src="join_intro.js"></script>
+</body>
+</html>
+
+<script>
+
+    const BASE_URL = window.BASE_URL;
+
+    function isLoggedIn() {
+        return fetch(`${BASE_URL}/isLoggedIn`, {
+            method: 'GET',
+            credentials: 'include',
+        })
+            .then(response => {
+                if (!response.ok) {
+                    console.error('로그인 상태 확인 실패');
+                    throw new Error('서버 오류');
+                }
+                return response.json();
+            })
+            .then(data => {
+                return data.loggedIn;  // data의 loggedIn 프로퍼티 값을 반환
+            })
+            .catch(error => {
+                console.error('오류 발생: ', error);
+                return false;
+            });
+    }
+
+    document.addEventListener('DOMContentLoaded', async () => {
+        try {
+            const loggedIn = await isLoggedIn();
+
+            if (loggedIn) {
+                alert('이미 로그인되어있습니다.');
+                window.location.href = 'index.html';
+            }
+        } catch (error) {
+            console.error('로그인 확인 중 오류 발생: ', error);
+        }
+    });
+
+
+    window.addEventListener('pageshow',  async () => {
+        try {
+            const loggedIn = await isLoggedIn();
+
+            if (loggedIn) {
+                alert('이미 로그인되어있습니다.');
+                window.location.href = 'index.html';
+            }
+        } catch (error) {
+            console.error('로그인 확인 중 오류 발생: ', error);
+        }
+    });
+
+    document.addEventListener('DOMContentLoaded', () => {
+        const agreeAllCheckbox = document.getElementById('agree-all');
+        const individualCheckboxes = document.querySelectorAll('.individual');
+        const requiredCheckboxes = document.querySelectorAll('.individual.required');
+        const optionalCheckboxes = document.querySelectorAll('.individual.optional');
+        const submitButton = document.querySelector('.submit-button');
+
+        const checkFormValidity = () => {
+            // 필수 항목이 모두 선택되었는지 확인
+            const allRequiredChecked = document.querySelectorAll('.individual.required:checked').length === requiredCheckboxes.length;
+            submitButton.disabled = !allRequiredChecked;
+
+            // 필수 항목이 모두 선택되었을 때 버튼 색상 변경
+            if (allRequiredChecked) {
+                submitButton.style.backgroundColor = ''; // 원래 색상
+                submitButton.style.color = ''; // 원래 글자 색상
+            } else {
+                submitButton.style.backgroundColor = '#ccc'; // 비활성화 색상
+                submitButton.style.color = '#666'; // 비활성화 글자 색상
+            }
+        };
+
+        agreeAllCheckbox.addEventListener('change', () => {
+            individualCheckboxes.forEach(checkbox => {
+                checkbox.checked = agreeAllCheckbox.checked;
+            });
+            checkFormValidity();
+        });
+
+        individualCheckboxes.forEach(checkbox => {
+            checkbox.addEventListener('change', () => {
+                if (document.querySelectorAll('.individual.required:checked').length === requiredCheckboxes.length && document.querySelectorAll('.individual.optional:checked').length === optionalCheckboxes.length) {
+                    agreeAllCheckbox.checked = true;
+                } else {
+                    agreeAllCheckbox.checked = false;
+                }
+                checkFormValidity();
+            });
+        });
+
+        // 초기 상태 확인
+        checkFormValidity();
+    });
+
+    function goToNextPage() {
+        const submitButton = document.getElementById('nextButton');
+        if (submitButton.disabled) {
+            alert('모든 약관에 동의해야 다음 단계로 진행할 수 있습니다.');
+        } else {
+            // 세션 스토리지에 플래그 설정
+            sessionStorage.setItem('agreedToTerms', 'true');
+            window.location.href = 'join.html';
+        }
+    }
+</script>
+

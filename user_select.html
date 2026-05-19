@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GM User Search</title>
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <script src="config.js"></script>
+<script src="api-compat.js?v=20260513-2"></script>
+  <link rel="icon" href="./assets/images/img.png" type="image/png">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nico+Moji:wght@400&display=swap" />
+  <link rel="stylesheet" href="user_select.css?v=20260513-2" />
+</head>
+<body>
+<div class="new-container">
+  <!-- 검색창과 버튼 -->
+  <div id="main-container" class="main-container">
+    <span id="gm" class="gm">GM</span><span id="user" class="user">User</span>
+    <div id="rectangle" class="rectangle">
+      <input id="searchInput" class="search-input" />
+      <button id="pic-a" class="pic-a" type="button" aria-label="검색"></button>
+    </div>
+  </div>
+
+  <!-- 페이지네이션 컨테이너 -->
+  <div id="pagination-container"></div>
+
+  <!-- 선수 상세 정보 표시 컨테이너 -->
+  <div id="player-details" style="display: none;"></div> <!-- 처음에는 숨김 상태 -->
+</div>
+
+<script>
+  const BASE_URL = window.BASE_URL;
+  const CARDS_PER_PAGE = 6;
+
+  function resolveGameImageUrl(rawUrl) {
+    const trimmedUrl = (rawUrl || '').trim();
+
+    if (!trimmedUrl) {
+      return 'assets/images/img.png';
+    }
+
+    if (/^(https?:)?\/\//i.test(trimmedUrl) || trimmedUrl.startsWith('/')) {
+      return trimmedUrl;
+    }
+
+    if (trimmedUrl.includes('/')) {
+      return encodeURI(trimmedUrl);
+    }
+
+    const fileName = /\.[a-z0-9]+$/i.test(trimmedUrl) ? trimmedUrl : `${trimmedUrl}.png`;
+    return `assets/images/${encodeURIComponent(fileName)}`;
+  }
+
+  function createPagination(totalCards, currentPage) {
+    const paginationContainer = document.getElementById("pagination-container");
+    paginationContainer.innerHTML = ""; // 페이지네이션 초기화
+
+    const totalPages = Math.ceil(totalCards / CARDS_PER_PAGE);
+    if (totalPages < 1) {
+      paginationContainer.style.display = "none";
+      return;
+    }
+
+    paginationContainer.style.display = "flex";
+    const startPage = Math.floor((currentPage - 1) / 5) * 5 + 1;
+    const endPage = Math.min(startPage + 4, totalPages);
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const searchInput = storedSearch || urlParams.get("search") || urlParams.get("nickname") || "";
+
+    const firstButton = document.createElement("button");
+    firstButton.innerText = "<<<";
+    firstButton.className = "pagination-button2";
+    firstButton.onclick = () => fetchData(searchInput, 1);
+    paginationContainer.appendChild(firstButton);
+
+    const prev5Button = document.createElement("button");
+    prev5Button.innerText = "<<";
+    prev5Button.className = "pagination-button2";
+    prev5Button.onclick = () => fetchData(searchInput, Math.max(1, currentPage - 5));
+    paginationContainer.appendChild(prev5Button);
+
+    for (let i = startPage; i <= endPage; i++) {
+      const button = document.createElement("button");
+      button.innerText = i;
+      button.className = "pagination-button";
+      if (i === currentPage) {
+        button.style.backgroundColor = "black";
+        button.style.color = "white";
+      }
+      button.onclick = () => fetchData(searchInput, i);
+      paginationContainer.appendChild(button);
+    }
+
+    const next5Button = document.createElement("button");
+    next5Button.innerText = ">>";
+    next5Button.className = "pagination-button2";
+    next5Button.onclick = () => fetchData(searchInput, Math.min(totalPages, currentPage + 5));
+    paginationContainer.appendChild(next5Button);
+
+    const lastButton = document.createElement("button");
+    lastButton.innerText = ">>>";
+    lastButton.className = "pagination-button2";
+    lastButton.onclick = () => fetchData(searchInput, totalPages);
+    paginationContainer.appendChild(lastButton);
+  }
+
+  let storedSearch = '';
+  let storedPage = 1;
+
+  function showPlayerDetails(player) {
+    document.getElementById("main-container").style.display = "none";
+    document.getElementById("pagination-container").style.display = "none";
+
+    const detailsContainer = document.getElementById("player-details");
+    detailsContainer.style.display = "block";
+    detailsContainer.innerHTML = `
+    <h2>${player.nickname}</h2>
+    <p>Game: ${player.game.name}</p>
+    <button onclick="goBackToList()">Back</button>
+  `;
+
+    const newUrl = `${window.location.pathname}?gameuser=${player.id}`;
+    window.history.pushState({ path: newUrl }, '', newUrl);
+  }
+
+  function fetchPlayerDetailsByGameUser(gameuser) {
+    $.ajax({
+      type: "GET",
+      url: `${BASE_URL}/game_user/id?id=${gameuser}`,
+      success: function (response) {
+        showPlayerDetails(response);
+      },
+      error: function (e) {
+        console.error("Error fetching player details:", e);
+      }
+    });
+  }
+
+  async function fetchData(searchInput, page = 1) {
+    const keyword = String(searchInput || "").trim();
+    storedSearch = keyword;
+    storedPage = page;
+
+    if (!keyword) {
+      // searchInput이 비어있을 때 파라미터 없는 URL로 이동
+      const newUrl = `${window.location.pathname}`;
+      window.history.replaceState({ path: newUrl }, '', newUrl);
+
+      // 입력창 초기화
+      document.getElementById("searchInput").value = "";
+
+      // mainContainer 초기화 (필요시 추가)
+      const mainContainer = document.getElementById("main-container");
+      while (mainContainer.children.length > 3) {
+        mainContainer.lastChild.remove();
+      }
+
+      // 검색 결과 없음 메시지 삭제 (필요시 추가)
+      const noResultsMessage = document.querySelector(".no-results");
+      if (noResultsMessage) noResultsMessage.remove();
+
+      // 페이지네이션 숨김
+      document.getElementById("pagination-container").style.display = "none";
+      return; // 함수 종료
+    }
+
+    const params = new URLSearchParams({
+      search: keyword,
+      page: String(page),
+    });
+    const newUrl = `${window.location.pathname}?${params.toString()}`;
+    window.history.replaceState({ path: newUrl }, '', newUrl);
+
+    // 입력창의 값을 search 파라미터로 동기화
+    document.getElementById("searchInput").value = keyword;
+
+    try {
+      const response = await $.ajax({
+        type: "GET",
+        url: `${BASE_URL}/game_user/${encodeURIComponent(keyword)}?page=${page}&size=${CARDS_PER_PAGE}`,
+      });
+
+      const userData = response.gameUsers;
+      const totalCards = response.totalCount;
+
+      const mainContainer = document.getElementById("main-container");
+
+      // 기존 카드/메시지 제거
+      while (mainContainer.children.length > 3) {
+        mainContainer.lastChild.remove();
+      }
+
+      // 검색 결과가 없을 때
+      if (userData.length === 0) {
+        // 페이지네이션 숨김
+        document.getElementById("pagination-container").style.display = "none";
+
+        // 검색결과 없음 메시지 표시
+        const noResultsMessage = document.createElement('div');
+        noResultsMessage.className = 'no-results';
+        noResultsMessage.innerText = '검색 결과가 존재하지 않습니다.';
+
+        mainContainer.appendChild(noResultsMessage);
+        return; // 더 이상 처리하지 않고 함수 종료
+      }
+
+      // 검색결과가 있을 때 페이지네이션 표시
+      document.getElementById("pagination-container").style.display = "block";
+
+      for (let i = 0; i < Math.min(CARDS_PER_PAGE, userData.length); i++) {
+        const user = userData[i];
+        const card = document.createElement('div');
+        card.className = (i % 6) === 0 ? 'user-card-first' : 'user-card';
+
+        const frame = document.createElement('div');
+        frame.className = 'frame';
+
+        const frame2 = document.createElement('div');
+        frame2.className = 'frame-2';
+
+        const gameUrl = document.createElement('div');
+        gameUrl.className = 'game-url';
+        gameUrl.style.backgroundImage = `url("${resolveGameImageUrl(user.game.url)}")`;
+
+        const frame3 = document.createElement('div');
+        frame3.className = 'frame-3';
+
+        const userName = document.createElement('div');
+        userName.className = 'game-nickname';
+        userName.innerText = user.nickname;
+
+        const gameName = document.createElement('div');
+        gameName.className = 'game-name';
+        gameName.innerText = user.game.name;
+
+        const group4 = document.createElement('div');
+        group4.className = 'group-4';
+
+        const rectangle5 = document.createElement('div');
+        rectangle5.className = 'rectangle-5';
+
+        const rectangle6 = document.createElement('div');
+        rectangle6.className = 'rectangle-6';
+
+        const talk = document.createElement('span');
+        talk.className = 'talk';
+        talk.innerText = 'Talk';
+
+        const vector = document.createElement('div');
+        vector.className = 'vector';
+
+        frame3.appendChild(userName);
+        frame3.appendChild(gameName);
+
+        frame2.appendChild(gameUrl);
+        frame2.appendChild(frame3);
+
+        group4.appendChild(rectangle5);
+        group4.appendChild(rectangle6);
+        group4.appendChild(talk);
+
+        frame.appendChild(frame2);
+        frame.appendChild(group4);
+
+        card.appendChild(frame);
+        mainContainer.appendChild(card);
+
+        card.addEventListener("click", () => showPlayerDetails(user));
+      }
+
+      createPagination(totalCards, page);
+    } catch (error) {
+      console.error("Error fetching data:", error);
+      document.getElementById("pagination-container").style.display = "none";
+      const mainContainer = document.getElementById("main-container");
+      while (mainContainer.children.length > 3) {
+        mainContainer.lastChild.remove();
+      }
+
+      const errorMessage = document.createElement('div');
+      errorMessage.className = 'no-results';
+      const errorText = error && error.message ? error.message : '';
+      errorMessage.innerText = errorText.includes('인증')
+        ? '로그인 후 회원 검색을 이용할 수 있습니다.'
+        : '회원 검색 중 오류가 발생했습니다.';
+      mainContainer.appendChild(errorMessage);
+    }
+  }
+
+  // pic-a 클릭 이벤트 핸들러에서 검색어 체크
+  document.getElementById('pic-a').addEventListener('click', function () {
+    const searchInput = document.querySelector('.search-input').value.trim();
+    if (!searchInput) {
+      alert("아무것도 입력하지 않으셨습니다."); // 검색어가 없을 때만 알림 띄우기
+    } else {
+      fetchData(searchInput, 1); // 검색어가 있을 때 데이터 가져오기
+    }
+  });
+
+  window.addEventListener("popstate", function (event) {
+    const urlParams = new URLSearchParams(window.location.search);
+    const search = urlParams.get("search") || urlParams.get("nickname") || '';
+    const page = parseInt(urlParams.get("page")) || 1;  // page 값은 정수로 변환
+    const gameuser = urlParams.get("gameuser");
+
+    // storedSearch와 storedPage 업데이트
+    storedSearch = search;
+    storedPage = page;
+
+    // URL 파라미터의 search 값을 입력창에 동기화
+    document.getElementById("searchInput").value = search;
+
+    if (gameuser) {
+      fetchPlayerDetailsByGameUser(gameuser);
+    } else {
+      document.getElementById("main-container").style.display = "block";
+      document.getElementById("pagination-container").style.display = "block";
+      document.getElementById("player-details").style.display = "none";
+      fetchData(search, page);
+    }
+  });
+
+
+
+  function goBackToList() {
+    let newUrl = `${window.location.pathname}`;
+
+    if (storedSearch) {
+      newUrl += `?search=${storedSearch}&page=${storedPage}`;
+    }
+
+    window.history.pushState({ path: newUrl }, '', newUrl);
+
+    document.getElementById("main-container").style.display = "block";
+    document.getElementById("pagination-container").style.display = "block";
+    document.getElementById("player-details").style.display = "none";
+
+    if (storedSearch) {
+      // 검색어와 페이지가 있는 경우 데이터를 다시 가져옴
+      fetchData(storedSearch, storedPage);
+    }
+  }
+
+
+  // popstate 이벤트를 처리하여 뒤로 가기/앞으로 가기 시 URL을 처리
+
+
+  // 페이지가 로드될 때 URL 파라미터를 사용하여 올바른 상태로 복원
+  window.onload = function () {
+    const urlParams = new URLSearchParams(window.location.search);
+    const search = urlParams.get("search") || urlParams.get("nickname") || '';
+    const page = parseInt(urlParams.get("page")) || 1;
+    const gameuser = urlParams.get("gameuser");
+
+    // searchInput 값에 URL의 search 파라미터 값을 설정
+    document.getElementById("searchInput").value = search;
+
+    if (gameuser) {
+      fetchPlayerDetailsByGameUser(gameuser);
+    } else {
+      // 페이지네이션과 데이터 fetch
+      fetchData(search, page);
+    }
+  };
+
+  // 검색창에서 Enter 키를 눌렀을 때도 검색을 실행하도록 이벤트 추가
+  document.getElementById('searchInput').addEventListener('keydown', function(event) {
+    if (event.key === 'Enter') {
+      const searchInput = document.querySelector('.search-input').value.trim();
+      if (!searchInput) {
+        alert("아무것도 입력하지 않으셨습니다."); // 검색어가 없을 때만 알림 띄우기
+      } else {
+        fetchData(searchInput, 1); // 검색어가 있을 때 데이터 가져오기
+      }
+    }
+  });
+
+
+</script>
+
+</body>
+</html>
